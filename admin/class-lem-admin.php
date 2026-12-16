@@ -26,8 +26,8 @@ class CLEM_Admin {
 
     public function register_menu() {
         $hook = add_menu_page(
-            __('Маркировка', 'chekazoid-legal-entity-marks'),
-            __('Маркировка', 'chekazoid-legal-entity-marks'),
+            __('Marking', 'chekazoid-legal-entity-marks'),
+            __('Marking', 'chekazoid-legal-entity-marks'),
             'manage_options',
             'clem-dashboard',
             [$this, 'page_dashboard'],
@@ -37,18 +37,18 @@ class CLEM_Admin {
 
         $this->screens[$hook] = 'dashboard';
 
-        add_submenu_page('clem-dashboard', __('Обзор', 'chekazoid-legal-entity-marks'), __('Обзор', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-dashboard', [$this, 'page_dashboard']);
-        $hook = add_submenu_page('clem-dashboard', __('Реестр', 'chekazoid-legal-entity-marks'), __('Реестр', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-entities', [$this, 'page_entities']);
+        add_submenu_page('clem-dashboard', __('Overview', 'chekazoid-legal-entity-marks'), __('Overview', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-dashboard', [$this, 'page_dashboard']);
+        $hook = add_submenu_page('clem-dashboard', __('Registry', 'chekazoid-legal-entity-marks'), __('Registry', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-entities', [$this, 'page_entities']);
         $this->screens[$hook] = 'entities';
-        $hook = add_submenu_page('clem-dashboard', __('Сканер', 'chekazoid-legal-entity-marks'), __('Сканер', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-scanner', [$this, 'page_scanner']);
+        $hook = add_submenu_page('clem-dashboard', __('Scanner', 'chekazoid-legal-entity-marks'), __('Scanner', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-scanner', [$this, 'page_scanner']);
         $this->screens[$hook] = 'scanner';
-        $hook = add_submenu_page('clem-dashboard', __('Ссылки', 'chekazoid-legal-entity-marks'), __('Ссылки', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-banned-links', [$this, 'page_banned_links']);
+        $hook = add_submenu_page('clem-dashboard', __('Links', 'chekazoid-legal-entity-marks'), __('Links', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-banned-links', [$this, 'page_banned_links']);
         $this->screens[$hook] = 'banned-links';
-        $hook = add_submenu_page('clem-dashboard', __('Упоминания', 'chekazoid-legal-entity-marks'), __('Упоминания', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-report', [$this, 'page_report']);
+        $hook = add_submenu_page('clem-dashboard', __('Mentions', 'chekazoid-legal-entity-marks'), __('Mentions', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-report', [$this, 'page_report']);
         $this->screens[$hook] = 'report';
-        $hook = add_submenu_page('clem-dashboard', __('Бренды СМИ', 'chekazoid-legal-entity-marks'), __('Бренды СМИ', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-brands', [$this, 'page_brands']);
+        $hook = add_submenu_page('clem-dashboard', __('Media Brands', 'chekazoid-legal-entity-marks'), __('Media Brands', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-brands', [$this, 'page_brands']);
         $this->screens[$hook] = 'brands';
-        $hook = add_submenu_page('clem-dashboard', __('Настройки', 'chekazoid-legal-entity-marks'), __('Настройки', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-settings', [$this, 'page_settings']);
+        $hook = add_submenu_page('clem-dashboard', __('Settings', 'chekazoid-legal-entity-marks'), __('Settings', 'chekazoid-legal-entity-marks'), 'manage_options', 'clem-settings', [$this, 'page_settings']);
         $this->screens[$hook] = 'settings';
     }
 
@@ -180,12 +180,12 @@ class CLEM_Admin {
         $result = clem_plugin()->importer->apply_brand_aliases();
 
         add_settings_error('clem_brands', 'saved',
-            __('Правила сохранены. Алиасов применено: ', 'chekazoid-legal-entity-marks') . (int) $result['applied']
-            . __('. Не забудьте пересканировать статьи.', 'chekazoid-legal-entity-marks'), 'success');
+            __('Rules saved. Aliases applied: ', 'chekazoid-legal-entity-marks') . (int) $result['applied']
+            . __('. Rescan your articles to apply the changes.', 'chekazoid-legal-entity-marks'), 'success');
 
         if (!empty($result['unmatched'])) {
             add_settings_error('clem_brands', 'unmatched',
-                __('Не нашли ни одной записи в реестре (проверьте текст в «Искать в названии»): ', 'chekazoid-legal-entity-marks')
+                __('No registry entries were found. Check the text in "Search in Name": ', 'chekazoid-legal-entity-marks')
                 . implode('; ', array_map('esc_html', $result['unmatched'])), 'warning');
         }
     }
@@ -198,8 +198,8 @@ class CLEM_Admin {
         $error = get_option('clem_last_fetch_error', '');
         if (clem_plugin()->channel->is_enabled() && !empty($error)) {
             $last = get_option('clem_last_fetch_time', '');
-            echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Маркировка:', 'chekazoid-legal-entity-marks') . '</strong> '
-                . esc_html__('Реестры обновились не полностью. ', 'chekazoid-legal-entity-marks') . esc_html($error)
+            echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Marking:', 'chekazoid-legal-entity-marks') . '</strong> '
+                . esc_html__('Some registries could not be updated. ', 'chekazoid-legal-entity-marks') . esc_html($error)
                 . ($last ? ' (' . esc_html($last) . ')' : '')
                 . '</p></div>';
         }
@@ -211,8 +211,8 @@ class CLEM_Admin {
             $count = (int) $wpdb->get_var("SELECT COUNT(*) FROM $table WHERE is_active = 1") ;
             /* phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared */
             if ($count === 0) {
-                echo '<div class="notice notice-error"><p><strong>' . esc_html__('Маркировка:', 'chekazoid-legal-entity-marks') . '</strong> '
-                    . esc_html__('Реестр сущностей пуст! Перейдите в Маркировка > Обзор для импорта данных.', 'chekazoid-legal-entity-marks')
+                echo '<div class="notice notice-error"><p><strong>' . esc_html__('Marking:', 'chekazoid-legal-entity-marks') . '</strong> '
+                    . esc_html__('The entity registry is empty. Go to Marking > Overview to import data.', 'chekazoid-legal-entity-marks')
                     . '</p></div>';
             }
         }
@@ -243,14 +243,14 @@ class CLEM_Admin {
             'clem_hide_update'
         );
 
-        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Маркировка:', 'chekazoid-legal-entity-marks') . '</strong> ';
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Marking:', 'chekazoid-legal-entity-marks') . '</strong> ';
         printf(
             /* translators: 1: newly mentioned registry entries, 2: number of articles. */
-            esc_html__('После обновления реестров в материалах сайта нашлись новые организации: %1$d в %2$d публикациях.', 'chekazoid-legal-entity-marks'),
+            esc_html__('The registry update found %1$d newly listed organizations in %2$d posts.', 'chekazoid-legal-entity-marks'),
             (int) $report['mentioned'], (int) $report['mentioned_in']
         );
-        echo ' <a href="' . esc_url($report_url) . '">' . esc_html__('Посмотреть список', 'chekazoid-legal-entity-marks') . '</a> · '
-            . '<a href="' . esc_url($hide_url) . '">' . esc_html__('Скрыть', 'chekazoid-legal-entity-marks') . '</a></p></div>';
+        echo ' <a href="' . esc_url($report_url) . '">' . esc_html__('View List', 'chekazoid-legal-entity-marks') . '</a> · '
+            . '<a href="' . esc_url($hide_url) . '">' . esc_html__('Dismiss', 'chekazoid-legal-entity-marks') . '</a></p></div>';
     }
 
     /**
@@ -276,15 +276,15 @@ class CLEM_Admin {
             $installed = get_option('clem_installed_at', '');
             $since     = $installed ? strtotime($installed) : 0;
             if ($since && ($now - $since) > 2 * DAY_IN_SECONDS) {
-                $message = __('Реестры ни разу не обновлялись из источников, а плагин установлен ', 'chekazoid-legal-entity-marks')
+                $message = __('The registries have never been updated from their sources. The plugin was installed ', 'chekazoid-legal-entity-marks')
                     . human_time_diff($since, $now)
-                    . __(' назад. Скорее всего не работает WP-Cron, и списки останутся на дате сборки плагина.', 'chekazoid-legal-entity-marks');
+                    . __(' ago. WP-Cron may be unavailable, so the registries may still contain data from the plugin release.', 'chekazoid-legal-entity-marks');
             }
         } else {
             $ts = strtotime($last);
             if ($ts && ($now - $ts) > $stale_days * DAY_IN_SECONDS) {
-                $message = __('Реестры не обновлялись ', 'chekazoid-legal-entity-marks') . human_time_diff($ts, $now)
-                    . __('. Обычно это значит, что не работает WP-Cron.', 'chekazoid-legal-entity-marks');
+                $message = __('The registries were last updated ', 'chekazoid-legal-entity-marks') . human_time_diff($ts, $now)
+                    . __('. This usually means WP-Cron is unavailable.', 'chekazoid-legal-entity-marks');
             }
         }
 
@@ -292,9 +292,9 @@ class CLEM_Admin {
             return;
         }
 
-        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Маркировка:', 'chekazoid-legal-entity-marks') . '</strong> '
-            . esc_html($message) . ' <a href="' . esc_url($dashboard) . '">' . esc_html__('Обновить сейчас', 'chekazoid-legal-entity-marks')
-            . '</a> ' . esc_html__('или запустите', 'chekazoid-legal-entity-marks') . ' <code>wp clem fetch --source=all</code>.</p></div>';
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Marking:', 'chekazoid-legal-entity-marks') . '</strong> '
+            . esc_html($message) . ' <a href="' . esc_url($dashboard) . '">' . esc_html__('Update Now', 'chekazoid-legal-entity-marks')
+            . '</a> ' . esc_html__('or run', 'chekazoid-legal-entity-marks') . ' <code>wp clem fetch --source=all</code>.</p></div>';
     }
 
     public function handle_actions() {
@@ -463,15 +463,15 @@ class CLEM_Admin {
         // Кеш страниц держит старую разметку дисклеймеров
         clem_plugin()->cache->purge_all_marked();
 
-        add_settings_error('clem_settings', 'saved', __('Настройки сохранены.', 'chekazoid-legal-entity-marks'), 'success');
+        add_settings_error('clem_settings', 'saved', __('Settings saved.', 'chekazoid-legal-entity-marks'), 'success');
 
         if ($morphology_changed
             || ($new_triggers !== $old_triggers && $settings['inoagent_context_only'])) {
             add_settings_error(
                 'clem_settings',
                 'rescan',
-                __('Правила поиска изменились. Запустите пересканирование в разделе «Сканер», ', 'chekazoid-legal-entity-marks')
-                . __('иначе для ранее отсканированных статей останется прежний результат.', 'chekazoid-legal-entity-marks'),
+                __('Matching rules changed. Rescan your articles on the Scanner page, ', 'chekazoid-legal-entity-marks')
+                . __('since previously scanned articles still have their old results.', 'chekazoid-legal-entity-marks'),
                 'warning'
             );
         }
@@ -481,14 +481,14 @@ class CLEM_Admin {
             add_settings_error(
                 'clem_settings',
                 'no_registries',
-                __('Не выбран ни один реестр: плагин ничего не будет ни маркировать, ни отслеживать.', 'chekazoid-legal-entity-marks'),
+                __('Select a registry to start marking or monitoring mentions.', 'chekazoid-legal-entity-marks'),
                 'warning'
             );
         } elseif (empty($fresh['mark_registries'])) {
             add_settings_error(
                 'clem_settings',
                 'track_only',
-                __('Маркировка отключена полностью. Упоминания будут видны только в разделе «Упоминания».', 'chekazoid-legal-entity-marks'),
+                __('Marking is disabled. You can still find results on the Mentions page.', 'chekazoid-legal-entity-marks'),
                 'info'
             );
         }
@@ -497,7 +497,7 @@ class CLEM_Admin {
     public function ajax_save_entity() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $id   = absint(wp_unslash($_POST['id'] ?? 0));
@@ -511,7 +511,7 @@ class CLEM_Admin {
         ];
 
         if (empty($data['name'])) {
-            wp_send_json_error(__('Укажите название', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Enter a name', 'chekazoid-legal-entity-marks'));
         }
 
         if ($id > 0) {
@@ -522,7 +522,7 @@ class CLEM_Admin {
             if ($new_id) {
                 wp_send_json_success(['id' => $new_id, 'action' => 'created']);
             } else {
-                wp_send_json_error(__('Не удалось создать запись', 'chekazoid-legal-entity-marks'));
+                wp_send_json_error(__('Could not create the entry', 'chekazoid-legal-entity-marks'));
             }
         }
     }
@@ -530,7 +530,7 @@ class CLEM_Admin {
     public function ajax_delete_entity() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $id = absint(wp_unslash($_POST['id'] ?? 0));
@@ -538,14 +538,14 @@ class CLEM_Admin {
             clem_plugin()->entities->delete($id);
             wp_send_json_success(['id' => $id]);
         } else {
-            wp_send_json_error(__('Неверный ID', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Invalid ID', 'chekazoid-legal-entity-marks'));
         }
     }
 
     public function ajax_fetch_registries() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         if (!clem_plugin()->channel->is_enabled()) {
@@ -555,25 +555,25 @@ class CLEM_Admin {
         $errors  = clem_plugin()->importer->fetch_all();
         $domains = (int) clem_plugin()->importer->last_fetch_domains;
         $extra   = $domains > 0
-            ? __('. Из записей реестра добавлено доменов: ', 'chekazoid-legal-entity-marks') . $domains
+            ? __('. Domains added from registry entries: ', 'chekazoid-legal-entity-marks') . $domains
             : '';
 
         if (clem_plugin()->importer->last_fetch_updated) {
-            $extra .= __('. Проверка архива запущена в фоне', 'chekazoid-legal-entity-marks');
+            $extra .= __('. The archive scan is running in the background', 'chekazoid-legal-entity-marks');
         }
-        $success_message = __('Все реестры обновлены', 'chekazoid-legal-entity-marks');
+        $success_message = __('All registries updated', 'chekazoid-legal-entity-marks');
         if (CLEM_People::enabled(clem_plugin()->get_settings())) {
-            $success_message = __('Основные реестры обновлены', 'chekazoid-legal-entity-marks');
+            $success_message = __('Main registries updated', 'chekazoid-legal-entity-marks');
             $people_state = (array) get_option(CLEM_People::STATE, []);
             $extra .= !empty($people_state['error'])
-                ? __('. Физлица Росфинмониторинга не обновлены: ', 'chekazoid-legal-entity-marks') . $people_state['error']
-                : __('. Физлица Росфинмониторинга загружаются отдельно в фоне', 'chekazoid-legal-entity-marks');
+                ? __('. The Rosfinmonitoring list of individuals could not be updated: ', 'chekazoid-legal-entity-marks') . $people_state['error']
+                : __('. The Rosfinmonitoring list of individuals updates separately in the background', 'chekazoid-legal-entity-marks');
         }
 
         if (empty($errors)) {
             wp_send_json_success(['message' => $success_message . $extra]);
         } else {
-            wp_send_json_success(['message' => __('Завершено с ошибками', 'chekazoid-legal-entity-marks') . $extra, 'errors' => $errors]);
+            wp_send_json_success(['message' => __('Completed with errors', 'chekazoid-legal-entity-marks') . $extra, 'errors' => $errors]);
         }
     }
 
@@ -587,7 +587,7 @@ class CLEM_Admin {
     public function ajax_rescan_step() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         if (!empty($_POST['start'])) {
@@ -612,7 +612,7 @@ class CLEM_Admin {
     public function ajax_check_channel() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         if (!clem_plugin()->channel->is_enabled()) {
@@ -624,20 +624,20 @@ class CLEM_Admin {
         if ($health['ok']) {
             $snapshot = $health['last_snapshot'] !== ''
                 ? date_i18n('d.m.Y H:i', strtotime($health['last_snapshot']))
-                : __('дата не указана', 'chekazoid-legal-entity-marks');
-            $lines[] = __('Канал доступен, последний срез: ', 'chekazoid-legal-entity-marks') . $snapshot;
+                : __('No date specified', 'chekazoid-legal-entity-marks');
+            $lines[] = __('Service available. Latest snapshot: ', 'chekazoid-legal-entity-marks') . $snapshot;
         } else {
-            $lines[] = __('Канал недоступен: ', 'chekazoid-legal-entity-marks') . $health['error'];
+            $lines[] = __('Service unavailable: ', 'chekazoid-legal-entity-marks') . $health['error'];
         }
 
         // Пробуем самый маленький реестр: выгрузки открыты, токен для них не нужен
         $probe = clem_plugin()->channel->fetch('terrorist');
         $lines[] = isset($probe['error'])
-            ? __('Выгрузка не удалась: ', 'chekazoid-legal-entity-marks') . $probe['error']
-            : __('Тестовая выгрузка: ', 'chekazoid-legal-entity-marks') . (int) $probe['count'] . __(' записей', 'chekazoid-legal-entity-marks');
+            ? __('Export failed: ', 'chekazoid-legal-entity-marks') . $probe['error']
+            : __('Test export: ', 'chekazoid-legal-entity-marks') . (int) $probe['count'] . __(' entries', 'chekazoid-legal-entity-marks');
 
         if (!clem_plugin()->channel->has_token()) {
-            $lines[] = __('Токен не задан, и для этих реестров он не нужен', 'chekazoid-legal-entity-marks');
+            $lines[] = __('These registries do not require a token', 'chekazoid-legal-entity-marks');
         }
 
         wp_send_json_success(['message' => implode('. ', $lines)]);
@@ -650,7 +650,7 @@ class CLEM_Admin {
     public function ajax_register_site() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $email  = sanitize_email(wp_unslash($_POST['email'] ?? ''));
@@ -665,7 +665,7 @@ class CLEM_Admin {
     public function ajax_purge_cache() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         clem_plugin()->entities->flush_cache();
@@ -676,7 +676,7 @@ class CLEM_Admin {
     public function ajax_save_banned_site() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $id   = absint(wp_unslash($_POST['id'] ?? 0));
@@ -688,17 +688,17 @@ class CLEM_Admin {
         ];
 
         if (empty($data['domain'])) {
-            wp_send_json_error(__('Укажите домен', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Enter a domain', 'chekazoid-legal-entity-marks'));
         }
 
         $target = CLEM_Banned_Sites::split_target($data['domain']);
         if ($target['account'] === '' && CLEM_Banned_Sites::requires_account($target['domain'])) {
-            wp_send_json_error(__('Укажите ссылку на конкретный аккаунт на площадке.', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Enter a link to a specific account on the platform.', 'chekazoid-legal-entity-marks'));
         }
 
         if ($id > 0) {
             if (clem_plugin()->banned_sites->update($id, $data) === false) {
-                wp_send_json_error(__('Не удалось сохранить запись', 'chekazoid-legal-entity-marks'));
+                wp_send_json_error(__('Could not save the entry', 'chekazoid-legal-entity-marks'));
             }
             wp_send_json_success(['id' => $id, 'action' => 'updated']);
         } else {
@@ -706,7 +706,7 @@ class CLEM_Admin {
             if ($new_id) {
                 wp_send_json_success(['id' => $new_id, 'action' => 'created']);
             } else {
-                wp_send_json_error(__('Не удалось создать запись (возможно, домен уже существует)', 'chekazoid-legal-entity-marks'));
+                wp_send_json_error(__('Could not create the entry. The domain may already exist.', 'chekazoid-legal-entity-marks'));
             }
         }
     }
@@ -714,7 +714,7 @@ class CLEM_Admin {
     public function ajax_delete_banned_site() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $id = absint(wp_unslash($_POST['id'] ?? 0));
@@ -722,14 +722,14 @@ class CLEM_Admin {
             clem_plugin()->banned_sites->delete($id);
             wp_send_json_success(['id' => $id]);
         } else {
-            wp_send_json_error(__('Неверный ID', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Invalid ID', 'chekazoid-legal-entity-marks'));
         }
     }
 
     public function ajax_import_banned_sites() {
         check_ajax_referer('clem_crud_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Нет доступа', 'chekazoid-legal-entity-marks'));
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $raw   = sanitize_textarea_field(wp_unslash($_POST['domains'] ?? ''));
@@ -760,7 +760,12 @@ class CLEM_Admin {
         wp_send_json_success([
             'added'   => $added,
             'skipped' => $skipped,
-            'message' => "Добавлено: $added, пропущено: $skipped",
+            'message' => sprintf(
+                /* translators: 1: Number of domains added, 2: Number skipped. */
+                __('Added: %1$d, skipped: %2$d', 'chekazoid-legal-entity-marks'),
+                $added,
+                $skipped
+            ),
         ]);
     }
 }

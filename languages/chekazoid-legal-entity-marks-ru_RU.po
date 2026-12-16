@@ -1,0 +1,2442 @@
+# Russian translations for Chekazoid Legal Entity Marks.
+# This file is distributed under the same license as the plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Chekazoid Legal Entity Marks\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chekazoid-legal-"
+"entity-marks\n"
+"POT-Creation-Date: 2026-11-30T10:23:24+00:00\n"
+"PO-Revision-Date: 2026-11-30 00:00+0000\n"
+"Last-Translator: Chekazoid Legal Entity Marks contributors\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % "
+"10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: legal-entity-marks.php
+msgid "Chekazoid Legal Entity Marks"
+msgstr "Chekazoid Legal Entity Marks"
+
+#. Plugin URI of the plugin
+#: legal-entity-marks.php
+msgid "https://github.com/chekazoid/legal-entity-marks"
+msgstr "https://github.com/chekazoid/legal-entity-marks"
+
+#. Description of the plugin
+#: legal-entity-marks.php
+msgid ""
+"Mark and monitor mentions of foreign agents and extremist, terrorist, and "
+"undesirable organizations. Add footnotes and disclosures, and report "
+"mentions and links."
+msgstr ""
+"Маркировка и отслеживание упоминаний иноагентов, экстремистских, "
+"террористических и нежелательных организаций. Сноски и дисклеймеры для СМИ, "
+"отчёт по упоминаниям и ссылкам для остальных сайтов."
+
+#. Author of the plugin
+#: legal-entity-marks.php
+msgid "Alexey Shliapuzhnikov"
+msgstr "Алексей Шляпужников"
+
+#. Author URI of the plugin
+#: legal-entity-marks.php
+msgid "https://shliapuzhnikov.com"
+msgstr "https://shliapuzhnikov.com"
+
+#: admin/class-lem-admin.php:29 admin/class-lem-admin.php:30
+#: includes/class-lem-metabox.php:42 includes/class-lem-postlist.php:98
+msgid "Marking"
+msgstr "Маркировка"
+
+#: admin/class-lem-admin.php:40
+msgid "Overview"
+msgstr "Обзор"
+
+#: admin/class-lem-admin.php:41 admin/views/banned-links.php:111
+#: admin/views/banned-links.php:248 admin/views/banned-links.php:311
+#: admin/views/report.php:129 admin/views/settings.php:59
+msgid "Registry"
+msgstr "Реестр"
+
+#: admin/class-lem-admin.php:43 admin/views/scanner.php:6
+msgid "Scanner"
+msgstr "Сканер"
+
+#: admin/class-lem-admin.php:45
+msgid "Links"
+msgstr "Ссылки"
+
+#: admin/class-lem-admin.php:47 admin/views/report.php:48
+msgid "Mentions"
+msgstr "Упоминания"
+
+#: admin/class-lem-admin.php:49 admin/views/brands.php:7
+msgid "Media Brands"
+msgstr "Бренды СМИ"
+
+#: admin/class-lem-admin.php:51
+msgid "Settings"
+msgstr "Настройки"
+
+#: admin/class-lem-admin.php:183
+msgid "Rules saved. Aliases applied: "
+msgstr "Правила сохранены. Алиасов применено: "
+
+#: admin/class-lem-admin.php:184
+msgid ". Rescan your articles to apply the changes."
+msgstr ". Не забудьте пересканировать статьи."
+
+#: admin/class-lem-admin.php:188
+msgid "No registry entries were found. Check the text in \"Search in Name\": "
+msgstr ""
+"Не нашли ни одной записи в реестре (проверьте текст в «Искать в названии»): "
+
+#: admin/class-lem-admin.php:201 admin/class-lem-admin.php:214
+#: admin/class-lem-admin.php:246 admin/class-lem-admin.php:295
+msgid "Marking:"
+msgstr "Маркировка:"
+
+#: admin/class-lem-admin.php:202
+msgid "Some registries could not be updated. "
+msgstr "Реестры обновились не полностью. "
+
+#: admin/class-lem-admin.php:215
+msgid "The entity registry is empty. Go to Marking > Overview to import data."
+msgstr ""
+"Реестр сущностей пуст! Перейдите в Маркировка > Обзор для импорта данных."
+
+#. translators: 1: newly mentioned registry entries, 2: number of articles.
+#: admin/class-lem-admin.php:249
+#, php-format
+msgid ""
+"The registry update found %1$d newly listed organizations in %2$d posts."
+msgstr ""
+"После обновления реестров в материалах сайта нашлись новые организации: %1$d "
+"в %2$d публикациях."
+
+#: admin/class-lem-admin.php:252
+msgid "View List"
+msgstr "Посмотреть список"
+
+#: admin/class-lem-admin.php:253
+msgid "Dismiss"
+msgstr "Скрыть"
+
+#: admin/class-lem-admin.php:279
+msgid ""
+"The registries have never been updated from their sources. The plugin was "
+"installed "
+msgstr "Реестры ни разу не обновлялись из источников, а плагин установлен "
+
+#: admin/class-lem-admin.php:281
+msgid ""
+" ago. WP-Cron may be unavailable, so the registries may still contain data "
+"from the plugin release."
+msgstr ""
+" назад. Скорее всего не работает WP-Cron, и списки останутся на дате сборки "
+"плагина."
+
+#: admin/class-lem-admin.php:286
+msgid "The registries were last updated "
+msgstr "Реестры не обновлялись "
+
+#: admin/class-lem-admin.php:287
+msgid ". This usually means WP-Cron is unavailable."
+msgstr ". Обычно это значит, что не работает WP-Cron."
+
+#: admin/class-lem-admin.php:296
+msgid "Update Now"
+msgstr "Обновить сейчас"
+
+#: admin/class-lem-admin.php:297
+msgid "or run"
+msgstr "или запустите"
+
+#: admin/class-lem-admin.php:466
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+#: admin/class-lem-admin.php:473
+msgid "Matching rules changed. Rescan your articles on the Scanner page, "
+msgstr ""
+"Правила поиска изменились. Запустите пересканирование в разделе «Сканер», "
+
+#: admin/class-lem-admin.php:474
+msgid "since previously scanned articles still have their old results."
+msgstr "иначе для ранее отсканированных статей останется прежний результат."
+
+#: admin/class-lem-admin.php:484
+msgid "Select a registry to start marking or monitoring mentions."
+msgstr ""
+"Не выбран ни один реестр: плагин ничего не будет ни маркировать, ни "
+"отслеживать."
+
+#: admin/class-lem-admin.php:491
+msgid "Marking is disabled. You can still find results on the Mentions page."
+msgstr ""
+"Маркировка отключена полностью. Упоминания будут видны только в разделе "
+"«Упоминания»."
+
+#: admin/class-lem-admin.php:500 admin/class-lem-admin.php:533
+#: admin/class-lem-admin.php:548 admin/class-lem-admin.php:590
+#: admin/class-lem-admin.php:615 admin/class-lem-admin.php:653
+#: admin/class-lem-admin.php:668 admin/class-lem-admin.php:679
+#: admin/class-lem-admin.php:717 admin/class-lem-admin.php:732
+#: includes/class-lem-link-scanner.php:219
+#: includes/class-lem-link-scanner.php:255
+#: includes/class-lem-link-scanner.php:338
+#: includes/class-lem-link-scanner.php:356
+#: includes/class-lem-link-scanner.php:378
+#: includes/class-lem-link-scanner.php:423
+msgid "Access denied"
+msgstr "Нет доступа"
+
+#: admin/class-lem-admin.php:514
+msgid "Enter a name"
+msgstr "Укажите название"
+
+#: admin/class-lem-admin.php:525
+msgid "Could not create the entry"
+msgstr "Не удалось создать запись"
+
+#: admin/class-lem-admin.php:541 admin/class-lem-admin.php:725
+msgid "Invalid ID"
+msgstr "Неверный ID"
+
+#: admin/class-lem-admin.php:558
+msgid ". Domains added from registry entries: "
+msgstr ". Из записей реестра добавлено доменов: "
+
+#: admin/class-lem-admin.php:562
+msgid ". The archive scan is running in the background"
+msgstr ". Проверка архива запущена в фоне"
+
+#: admin/class-lem-admin.php:564
+msgid "All registries updated"
+msgstr "Все реестры обновлены"
+
+#: admin/class-lem-admin.php:566
+msgid "Main registries updated"
+msgstr "Основные реестры обновлены"
+
+#: admin/class-lem-admin.php:569
+msgid ". The Rosfinmonitoring list of individuals could not be updated: "
+msgstr ". Физлица Росфинмониторинга не обновлены: "
+
+#: admin/class-lem-admin.php:570
+msgid ""
+". The Rosfinmonitoring list of individuals updates separately in the "
+"background"
+msgstr ". Физлица Росфинмониторинга загружаются отдельно в фоне"
+
+#: admin/class-lem-admin.php:576
+msgid "Completed with errors"
+msgstr "Завершено с ошибками"
+
+#: admin/class-lem-admin.php:627
+msgid "No date specified"
+msgstr "дата не указана"
+
+#: admin/class-lem-admin.php:628
+msgid "Service available. Latest snapshot: "
+msgstr "Канал доступен, последний срез: "
+
+#: admin/class-lem-admin.php:630
+msgid "Service unavailable: "
+msgstr "Канал недоступен: "
+
+#: admin/class-lem-admin.php:636
+msgid "Export failed: "
+msgstr "Выгрузка не удалась: "
+
+#: admin/class-lem-admin.php:637
+msgid "Test export: "
+msgstr "Тестовая выгрузка: "
+
+#: admin/class-lem-admin.php:637
+msgid " entries"
+msgstr " записей"
+
+#: admin/class-lem-admin.php:640
+msgid "These registries do not require a token"
+msgstr "Токен не задан, и для этих реестров он не нужен"
+
+#: admin/class-lem-admin.php:691
+msgid "Enter a domain"
+msgstr "Укажите домен"
+
+#: admin/class-lem-admin.php:696
+msgid "Enter a link to a specific account on the platform."
+msgstr "Укажите ссылку на конкретный аккаунт на площадке."
+
+#: admin/class-lem-admin.php:701
+msgid "Could not save the entry"
+msgstr "Не удалось сохранить запись"
+
+#: admin/class-lem-admin.php:709
+msgid "Could not create the entry. The domain may already exist."
+msgstr "Не удалось создать запись (возможно, домен уже существует)"
+
+#. translators: 1: Number of domains added, 2: Number skipped.
+#: admin/class-lem-admin.php:765
+#, php-format
+msgid "Added: %1$d, skipped: %2$d"
+msgstr "Добавлено: %1$d, пропущено: %2$d"
+
+#: admin/views/banned-links.php:13 admin/views/report.php:39
+#: includes/class-lem-metabox.php:78
+msgid "foreign agent"
+msgstr "иноагент"
+
+#: admin/views/banned-links.php:14 admin/views/report.php:40
+#: includes/class-lem-metabox.php:79
+msgid "extremist organization"
+msgstr "экстремистская"
+
+#: admin/views/banned-links.php:15 admin/views/report.php:41
+#: includes/class-lem-metabox.php:80
+msgid "terrorist organization"
+msgstr "террористическая"
+
+#: admin/views/banned-links.php:16 admin/views/report.php:42
+#: includes/class-lem-metabox.php:81
+msgid "undesirable organization"
+msgstr "нежелательная"
+
+#: admin/views/banned-links.php:17
+msgid "added manually"
+msgstr "добавлен вручную"
+
+#: admin/views/banned-links.php:71
+msgid "Links to Listed Resources"
+msgstr "Ссылки на ресурсы из реестров"
+
+#: admin/views/banned-links.php:75
+msgid "Resource Registry"
+msgstr "Реестр ресурсов"
+
+#: admin/views/banned-links.php:77
+msgid ""
+"Resources linked to organizations in the registries. Some links are added "
+"automatically from Ministry of Justice records for foreign agents. To list a "
+"particular account on a platform, enter its full URL ("
+msgstr ""
+"Ресурсы организаций из реестров. Часть приезжает автоматически: у записей\n"
+"            об иноагентах Минюст публикует ссылки на их сайты и аккаунты.\n"
+"            Для площадок, где у организации только аккаунт, указывайте "
+"ссылку целиком\n"
+"            ("
+
+#: admin/views/banned-links.php:77
+msgid ""
+"). Only that account will be flagged on platforms such as Telegram or "
+"YouTube."
+msgstr ""
+"): помечен\n"
+"            будет этот аккаунт, а не весь телеграм или YouTube."
+
+#: admin/views/banned-links.php:80
+msgid "Link removal depends on the source registry."
+msgstr "Удаляются из текста не все."
+
+#: admin/views/banned-links.php:80
+msgid ""
+"A link to an undesirable organization's resource can be interpreted as "
+"participation in its activities and can be removed. Links to foreign agent "
+"sites can be marked and are excluded from cleanup. Choose the registries "
+"eligible for removal in Settings."
+msgstr ""
+"Ссылка на ресурс нежелательной\n"
+"            организации может толковаться как участие в её деятельности, её "
+"убирают.\n"
+"            Ссылка на сайт иноагента ничем не запрещена, ей достаточно "
+"маркировки,\n"
+"            и чистка её не трогает. Список удаляемых реестров задаётся в "
+"настройках."
+
+#: admin/views/banned-links.php:94
+msgid "Add Resource"
+msgstr "Добавить ресурс"
+
+#: admin/views/banned-links.php:95
+msgid "Bulk Import"
+msgstr "Массовый импорт"
+
+#: admin/views/banned-links.php:96
+msgid "Total resources:"
+msgstr "Всего ресурсов:"
+
+#: admin/views/banned-links.php:101 admin/views/banned-links.php:103
+msgid "Search Resources"
+msgstr "Найти ресурс"
+
+#: admin/views/banned-links.php:110
+msgid "Resource"
+msgstr "Ресурс"
+
+#: admin/views/banned-links.php:112 admin/views/banned-links.php:326
+msgid "Organization Name"
+msgstr "Название организации"
+
+#: admin/views/banned-links.php:113
+msgid "Date Added"
+msgstr "Добавлен"
+
+#: admin/views/banned-links.php:114 admin/views/entities.php:58
+msgid "Actions"
+msgstr "Действия"
+
+#: admin/views/banned-links.php:129 admin/views/banned-links.php:273
+msgid "excluded from cleanup"
+msgstr "не удаляется"
+
+#: admin/views/banned-links.php:136 admin/views/entities.php:73
+msgid "Edit"
+msgstr "Изменить"
+
+#: admin/views/banned-links.php:138 admin/views/brands.php:42
+#: admin/views/entities.php:74
+msgid "Delete"
+msgstr "Удалить"
+
+#: admin/views/banned-links.php:153
+msgid "No resources found. Adjust your search or add entries manually."
+msgstr "Ресурсы не найдены. Измените поиск или добавьте записи вручную."
+
+#: admin/views/banned-links.php:159
+msgid "Link Scanner"
+msgstr "Сканер ссылок"
+
+#: admin/views/banned-links.php:161
+msgid ""
+"Scans all published articles and flags links to resources from the "
+"registries."
+msgstr ""
+"Сканирует все опубликованные статьи и отмечает ссылки на ресурсы организаций "
+"из реестров."
+
+#: admin/views/banned-links.php:167 admin/views/scanner.php:16
+msgid "Scan All Articles"
+msgstr "Сканировать все статьи"
+
+#: admin/views/banned-links.php:177 admin/views/scanner.php:30
+msgid "Cancel Scan"
+msgstr "Отменить"
+
+#. translators: 1: scan date, 2: articles with links, 3: total links.
+#: admin/views/banned-links.php:192
+#, php-format
+msgid "Last scan on %1$s found %3$d links across %2$d articles"
+msgstr "Последний скан: %1$s - %2$d статей со ссылками, %3$d ссылок всего"
+
+#: admin/views/banned-links.php:210
+msgid "Links Found to Listed Resources"
+msgstr "Найденные ссылки на ресурсы из реестров"
+
+#: admin/views/banned-links.php:212
+msgid "Found"
+msgstr "Найдено"
+
+#: admin/views/banned-links.php:212
+msgid "links in"
+msgstr ""
+"ссылок\n"
+"            в"
+
+#: admin/views/banned-links.php:212
+msgid "articles. Eligible for removal:"
+msgstr ""
+"статьях.\n"
+"            Из них подлежат удалению:"
+
+#: admin/views/banned-links.php:213 admin/views/dashboard.php:62
+#: admin/views/dashboard.php:75 admin/views/dashboard.php:87
+msgid "in"
+msgstr "в"
+
+#: admin/views/banned-links.php:213
+msgid "articles."
+msgstr "статьях."
+
+#: admin/views/banned-links.php:215
+msgid ""
+"The remaining links point to foreign agent resources and are excluded from "
+"cleanup."
+msgstr ""
+"Остальные - ресурсы иноагентов, ссылаться на них не запрещено,\n"
+"                чистка их не тронет."
+
+#: admin/views/banned-links.php:223
+msgid "Remove Eligible Links ("
+msgstr "Удалить ссылки, подлежащие удалению ("
+
+#: admin/views/banned-links.php:244
+msgid "Article"
+msgstr "Статья"
+
+#: admin/views/banned-links.php:245
+msgid "Link URL"
+msgstr "URL ссылки"
+
+#: admin/views/banned-links.php:246
+msgid "Link Text"
+msgstr "Текст ссылки"
+
+#: admin/views/banned-links.php:247
+msgid "Matching Resource"
+msgstr "Совпавший ресурс"
+
+#: admin/views/banned-links.php:249
+msgid "Action"
+msgstr "Действие"
+
+#: admin/views/banned-links.php:279
+msgid "Remove Links"
+msgstr "Удалить ссылки"
+
+#: admin/views/banned-links.php:289
+msgid "Results"
+msgstr "Результаты"
+
+#: admin/views/banned-links.php:290
+msgid "No links to listed resources were found."
+msgstr "Ссылок на ресурсы из реестров не найдено."
+
+#: admin/views/banned-links.php:298 admin/js/banned-links.js:11
+msgid "Add Domain"
+msgstr "Добавить домен"
+
+#: admin/views/banned-links.php:302
+msgid "Domain or Account"
+msgstr "Домен или аккаунт"
+
+#: admin/views/banned-links.php:304
+msgid "example.org or t.me/doxajournal"
+msgstr "example.org или t.me/doxajournal"
+
+#: admin/views/banned-links.php:306
+msgid ""
+"You can enter a full URL. For websites, the whole domain is flagged. For "
+"Telegram, YouTube, and other social platforms, only the specific account is "
+"flagged."
+msgstr ""
+"Можно указать URL целиком. Для обычного сайта помечается весь домен,\n"
+"                        для телеграма, YouTube и соцсетей - только указанный "
+"аккаунт."
+
+#: admin/views/banned-links.php:314
+msgid "Unspecified"
+msgstr "Не указан"
+
+#: admin/views/banned-links.php:315 admin/views/dashboard.php:132
+#: admin/views/settings.php:49
+msgid "Foreign Agents"
+msgstr "Иностранные агенты"
+
+#: admin/views/banned-links.php:316 admin/views/settings.php:50
+msgid "Extremist Organizations"
+msgstr "Экстремистские организации"
+
+#: admin/views/banned-links.php:317 admin/views/settings.php:51
+msgid "Terrorist Organizations"
+msgstr "Террористические организации"
+
+#: admin/views/banned-links.php:318 admin/views/settings.php:52
+msgid "Undesirable Organizations"
+msgstr "Нежелательные организации"
+
+#: admin/views/banned-links.php:321
+msgid ""
+"The selected registry determines whether links can be removed. If you add a "
+"domain without selecting a registry, links to it are eligible for removal."
+msgstr ""
+"От реестра зависит, убирать ли такие ссылки из текста.\n"
+"                        Без указания ссылки на домен считаются подлежащими "
+"удалению: раз внесли руками,\n"
+"                        значит, ссылаться на него не собираетесь."
+
+#: admin/views/banned-links.php:331 admin/views/entities.php:134
+msgid "Save"
+msgstr "Сохранить"
+
+#: admin/views/banned-links.php:332 admin/views/banned-links.php:347
+#: admin/views/entities.php:135
+msgid "Cancel"
+msgstr "Отмена"
+
+#: admin/views/banned-links.php:341
+msgid "Bulk Import Domains"
+msgstr "Массовый импорт доменов"
+
+#: admin/views/banned-links.php:342
+msgid "Enter one domain per line. Use this format:"
+msgstr "По одному домену на строку. Формат:"
+
+#: admin/views/banned-links.php:342
+msgid "domain | Organization Name"
+msgstr "домен | Название организации"
+
+#: admin/views/banned-links.php:342
+msgid "(the name is optional)."
+msgstr "(название необязательно)."
+
+#: admin/views/banned-links.php:343
+msgid ""
+"example.org | Organization X\n"
+"another-site.com"
+msgstr ""
+"example.org | Организация X\n"
+"another-site.com"
+
+#: admin/views/banned-links.php:346
+msgid "Import"
+msgstr "Импортировать"
+
+#: admin/views/brands.php:10
+msgid ""
+"The Ministry of Justice lists media outlets by their legal names, such as "
+"\"Online Publication Verstka Media.\" Articles often use a brand name such "
+"as \"Verstka.\" Use these rules to map brands to registry names. You can "
+"edit the built-in rules and add your own."
+msgstr ""
+"В реестре Минюста издания записаны юридическими названиями («Интернет-"
+"издание \"Вёрстка Медиа\"»),\n"
+"        а в статьях их называют брендом («Вёрстки»). Здесь задаётся "
+"соответствие. Список предзаполнен\n"
+"        очевидными случаями, вы можете его дополнять и править под свою "
+"редакцию."
+
+#: admin/views/brands.php:16 admin/views/brands.php:36
+msgid "Search in Name"
+msgstr "Искать в названии"
+
+#: admin/views/brands.php:17
+msgid "Enter a part of the official name to match a registry entry. A count of"
+msgstr ""
+"Кусок официального названия из реестра, по которому находится запись.\n"
+"                    Если справа стоит"
+
+#: admin/views/brands.php:17
+msgid "0 entries"
+msgstr "0 записей"
+
+#: admin/views/brands.php:17
+msgid "means the rule matches no registry entries."
+msgstr ", правило не работает: текст не совпадает с реестром."
+
+#: admin/views/brands.php:20 admin/views/brands.php:37
+msgid "General Aliases"
+msgstr "Обычные алиасы"
+
+#: admin/views/brands.php:21
+msgid ""
+"Matches quoted and unquoted names. Use these for distinctive brands such as "
+"DOXA, Meduza, and Radio Liberty."
+msgstr ""
+"Ловятся и с кавычками, и без. Годятся для различимых имён: DOXA, Медуза, "
+"Радио Свобода."
+
+#: admin/views/brands.php:24 admin/views/brands.php:38
+msgid "Quoted Only"
+msgstr "Только в кавычках"
+
+#: admin/views/brands.php:25
+msgid ""
+"Matches names in quotation marks. Use this for brand names that are common "
+"words, such as \"Kholod\" (Russian for \"cold\"). Inflected forms of names "
+"such as \"Verstka\" are matched in quotes."
+msgstr ""
+"Ловятся, только если написаны в кавычках. Для брендов-обычных слов:\n"
+"                    издание «Холод» пометится, «на улице холод» нет. Падежи "
+"внутри кавычек\n"
+"                    подхватываются сами: «Вёрстки», «Вёрстке»."
+
+#: admin/views/brands.php:39
+msgid "Note"
+msgstr "Заметка"
+
+#: admin/views/brands.php:40
+msgid "Entries"
+msgstr "Записей"
+
+#: admin/views/brands.php:41
+msgid "Enabled"
+msgstr "Вкл."
+
+#: admin/views/brands.php:56 admin/views/brands.php:61
+#: admin/views/brands.php:92 admin/views/brands.php:93
+msgid "separated by commas"
+msgstr "через запятую"
+
+#: admin/views/brands.php:69 admin/views/brands.php:98
+msgid "custom footnote wording (optional)"
+msgstr "своя формулировка сноски (необязательно)"
+
+#: admin/views/brands.php:73
+msgid "This rule matches no registry entries"
+msgstr "Правило ничего не находит в реестре"
+
+#: admin/views/brands.php:91
+msgid "portion of the registry name"
+msgstr "кусок названия из реестра"
+
+#: admin/views/brands.php:108
+msgid "Save and Apply"
+msgstr "Сохранить и применить"
+
+#: admin/views/brands.php:110
+msgid ""
+"Rescan your articles on the Scanner page after saving. Aliases affect which "
+"mentions are found."
+msgstr ""
+"После сохранения запустите пересканирование в разделе «Сканер»: алиасы "
+"влияют на то,\n"
+"            что находит сканер."
+
+#: admin/views/dashboard.php:3
+msgid "Marking for Foreign Agents and Listed Organizations"
+msgstr "Маркировка иноагентов и запрещённых организаций"
+
+#: admin/views/dashboard.php:20
+msgid "Scanning the archive after a registry update."
+msgstr "Идёт проверка архива после обновления реестров."
+
+#: admin/views/dashboard.php:21
+msgid "Reviewed"
+msgstr "Просмотрено"
+
+#: admin/views/dashboard.php:22 admin/views/dashboard.php:208
+#: admin/views/settings.php:122
+msgid "of"
+msgstr "из"
+
+#: admin/views/dashboard.php:25
+msgid "The scheduler may be stalled"
+msgstr "Планировщик не подаёт признаков жизни"
+
+#: admin/views/dashboard.php:25
+msgid ""
+": no jobs have run in more than two hours. Start the scan below or configure "
+"system cron to run WordPress jobs."
+msgstr ""
+": задачи\n"
+"                    не выполнялись больше двух часов. Запустите проверку "
+"кнопкой ниже\n"
+"                    или настройте системный cron на выполнение задач "
+"WordPress."
+
+#: admin/views/dashboard.php:27
+msgid "Next batch:"
+msgstr "Следующая порция:"
+
+#: admin/views/dashboard.php:27
+msgid ". The scan runs in the background. You can close this page."
+msgstr ""
+".\n"
+"                    Работа идёт частями в фоне, страницу можно закрыть."
+
+#: admin/views/dashboard.php:29
+msgid "The scheduler is running. Last job:"
+msgstr "Планировщик работает, последняя задача:"
+
+#: admin/views/dashboard.php:30
+msgid " ago"
+msgstr " назад"
+
+#: admin/views/dashboard.php:33
+msgid "No scheduled job was found. Start the scan manually."
+msgstr "Задача в расписании не найдена, запустите проверку вручную."
+
+#: admin/views/dashboard.php:40
+msgid "Attempts:"
+msgstr "Попыток было"
+
+#: admin/views/dashboard.php:40
+msgid ", with no progress."
+msgstr ", а прогресса нет."
+
+#: admin/views/dashboard.php:41
+msgid ""
+"The scan appears to stop at the first batch, usually due to insufficient "
+"memory. Try increasing"
+msgstr ""
+"Похоже, проверка обрывается на первой же порции: обычно это нехватка\n"
+"                    памяти. Помогает увеличение"
+
+#: admin/views/dashboard.php:41
+msgid ". Marking continues to use the previous scan results in the meantime."
+msgstr ""
+", а до того\n"
+"                    маркировка продолжает работать по прежним результатам."
+
+#: admin/views/dashboard.php:46
+msgid "Scan Archive Now"
+msgstr "Проверить архив сейчас"
+
+#: admin/views/dashboard.php:58 admin/views/dashboard.php:71
+msgid "Archive scan completed"
+msgstr "Проверка архива завершена"
+
+#: admin/views/dashboard.php:59 admin/views/report.php:60
+msgid "Posts reviewed:"
+msgstr "Просмотрено материалов:"
+
+#: admin/views/dashboard.php:59
+msgid ", with mentions in:"
+msgstr ""
+",\n"
+"                из них с упоминаниями:"
+
+#: admin/views/dashboard.php:61 admin/views/dashboard.php:86
+msgid "Links to listed resources found in:"
+msgstr "Ссылок на ресурсы из реестров:"
+
+#: admin/views/dashboard.php:62 admin/views/dashboard.php:75
+#: admin/views/dashboard.php:87
+msgid "posts."
+msgstr "материалах."
+
+#: admin/views/dashboard.php:64
+msgid "New mentions found after the next registry update will appear here."
+msgstr ""
+"Кого принесло очередным обновлением реестров, будет показано здесь же\n"
+"                после ближайшего обновления."
+
+#: admin/views/dashboard.php:72
+msgid "New registry entries:"
+msgstr "Новых записей в реестрах:"
+
+#: admin/views/dashboard.php:74
+msgid "Mentioned on this site:"
+msgstr "Из них встречаются на сайте:"
+
+#: admin/views/dashboard.php:76 admin/views/dashboard.php:88
+msgid "View"
+msgstr "Посмотреть"
+
+#: admin/views/dashboard.php:78
+msgid "None of the new entries appear in the site's articles."
+msgstr "В материалах сайта ни одна из них не встречается."
+
+#: admin/views/dashboard.php:81
+msgid "New entries:"
+msgstr "Новички:"
+
+#: admin/views/dashboard.php:83
+msgid " and others"
+msgstr " и другие"
+
+#: admin/views/dashboard.php:97
+msgid "never"
+msgstr "никогда"
+
+#: admin/views/dashboard.php:98
+msgid "not set"
+msgstr "не задана"
+
+#: admin/views/dashboard.php:120 admin/views/settings.php:45
+msgid "Registries"
+msgstr "Реестры"
+
+#: admin/views/dashboard.php:124 admin/views/entities.php:55
+#: admin/views/entities.php:110
+msgid "Type"
+msgstr "Тип"
+
+#: admin/views/dashboard.php:125
+msgid "Active"
+msgstr "Активных"
+
+#: admin/views/dashboard.php:126
+msgid "Delisted"
+msgstr "Исключённых"
+
+#: admin/views/dashboard.php:133
+msgid "Extremist Orgs."
+msgstr "Экстремистские орг."
+
+#: admin/views/dashboard.php:134
+msgid "Terrorist Orgs."
+msgstr "Террористические орг."
+
+#: admin/views/dashboard.php:135
+msgid "Undesirable Orgs."
+msgstr "Нежелательные орг."
+
+#: admin/views/dashboard.php:136 admin/views/entities.php:30
+#: admin/views/report.php:43 includes/class-lem-metabox.php:82
+msgid "Individuals (Rosfinmonitoring)"
+msgstr "Физлица: Росфинмониторинг"
+
+#: admin/views/dashboard.php:151
+msgid "Total"
+msgstr "Итого"
+
+#: admin/views/dashboard.php:160
+msgid "Status"
+msgstr "Статус"
+
+#: admin/views/dashboard.php:163
+msgid "Articles with marks:"
+msgstr "Статей с маркировкой:"
+
+#: admin/views/dashboard.php:167
+msgid "Listed resources:"
+msgstr "Ресурсов в реестре:"
+
+#: admin/views/dashboard.php:171
+msgid "Articles linking to listed resources:"
+msgstr "Статей со ссылками на них:"
+
+#: admin/views/dashboard.php:174
+msgid ", with links eligible for removal:"
+msgstr ", из них подлежат чистке:"
+
+#: admin/views/dashboard.php:179
+msgid "Registry version:"
+msgstr "Версия списков:"
+
+#: admin/views/dashboard.php:183
+msgid "Last updated:"
+msgstr "Последнее обновление:"
+
+#: admin/views/dashboard.php:190
+msgid "Registry service:"
+msgstr "Канал реестров:"
+
+#: admin/views/dashboard.php:192
+msgid "available"
+msgstr "доступен"
+
+#: admin/views/dashboard.php:192 admin/views/dashboard.php:210
+msgid ", snapshot from"
+msgstr ""
+",\n"
+"                        срез от"
+
+#: admin/views/dashboard.php:195
+msgid "unavailable"
+msgstr "недоступен"
+
+#: admin/views/dashboard.php:204
+msgid "Rosfinmonitoring list of individuals:"
+msgstr "Физлица Росфинмониторинга:"
+
+#: admin/views/dashboard.php:208
+msgid "loading in the background:"
+msgstr "загружаются в фоне:"
+
+#: admin/views/dashboard.php:208
+msgid "full names"
+msgstr "ФИО"
+
+#: admin/views/dashboard.php:210
+msgid "loaded"
+msgstr "загружены"
+
+#: admin/views/dashboard.php:212
+msgid "not yet loaded"
+msgstr "ещё не загружены"
+
+#: admin/views/dashboard.php:220
+msgid "official registry"
+msgstr "официальный реестр"
+
+#: admin/views/dashboard.php:221
+msgid "registry mirror"
+msgstr "зеркало перечня"
+
+#: admin/views/dashboard.php:222
+msgid "registry service"
+msgstr "канал реестров"
+
+#: admin/views/dashboard.php:223
+msgid "local data"
+msgstr "локальные данные"
+
+#: admin/views/dashboard.php:224
+msgid "bundled registry"
+msgstr "встроенный перечень"
+
+#: admin/views/dashboard.php:225
+msgid "last verified list"
+msgstr "прежний подтверждённый список"
+
+#: admin/views/dashboard.php:226
+msgid "no data"
+msgstr "данных нет"
+
+#: admin/views/dashboard.php:233
+msgid "Data source:"
+msgstr "Источник данных:"
+
+#: admin/views/dashboard.php:235
+msgid "official registries"
+msgstr "официальные реестры"
+
+#: admin/views/dashboard.php:251
+msgid "Source Diagnostics"
+msgstr "Диагностика источников"
+
+#: admin/views/dashboard.php:263
+msgid "The last update was incomplete:"
+msgstr "Последнее обновление прошло не полностью:"
+
+#: admin/views/dashboard.php:271
+msgid "Quick Actions"
+msgstr "Быстрые действия"
+
+#: admin/views/dashboard.php:275
+msgid "Update Registries"
+msgstr "Обновить реестры"
+
+#: admin/views/dashboard.php:280
+msgid "Enable Registry Service"
+msgstr "Подключить канал обновлений"
+
+#: admin/views/dashboard.php:286
+msgid "Run Scanner"
+msgstr "Запустить сканер"
+
+#: admin/views/dashboard.php:291
+msgid "Scan Links"
+msgstr "Проверить ссылки"
+
+#: admin/views/dashboard.php:296
+msgid "Clear Cache"
+msgstr "Очистить кеш"
+
+#: admin/views/dashboard.php:302
+msgid "Scan Archive"
+msgstr "Проверить архив"
+
+#: admin/views/entities.php:26
+msgid "Foreign Agent"
+msgstr "Иноагент"
+
+#: admin/views/entities.php:27
+msgid "Extremist"
+msgstr "Экстремист."
+
+#: admin/views/entities.php:28
+msgid "Terrorist"
+msgstr "Террорист."
+
+#: admin/views/entities.php:29
+msgid "Undesirable"
+msgstr "Нежелат."
+
+#: admin/views/entities.php:34
+msgid "Entity Registry"
+msgstr "Реестр сущностей"
+
+#: admin/views/entities.php:35
+msgid "Add"
+msgstr "Добавить"
+
+#: admin/views/entities.php:40
+msgid "All Types"
+msgstr "Все типы"
+
+#: admin/views/entities.php:41 admin/views/entities.php:113
+msgid "Foreign Agent (Registry)"
+msgstr "Иностранный агент"
+
+#: admin/views/entities.php:42 admin/views/entities.php:114
+msgid "Extremist Org."
+msgstr "Экстремистская орг."
+
+#: admin/views/entities.php:43 admin/views/entities.php:115
+msgid "Terrorist Org."
+msgstr "Террористическая орг."
+
+#: admin/views/entities.php:44 admin/views/entities.php:116
+msgid "Undesirable Org."
+msgstr "Нежелательная орг."
+
+#: admin/views/entities.php:46
+msgid "Search..."
+msgstr "Поиск..."
+
+#: admin/views/entities.php:47 admin/views/report.php:106
+msgid "Filter"
+msgstr "Фильтр"
+
+#: admin/views/entities.php:54 admin/views/entities.php:106
+msgid "Name"
+msgstr "Название"
+
+#: admin/views/entities.php:56 admin/views/entities.php:121
+msgid "Individual"
+msgstr "Физлицо"
+
+#: admin/views/entities.php:57
+msgid "Aliases"
+msgstr "Алиасы"
+
+#: admin/views/entities.php:63
+msgid "No entries found."
+msgstr "Записи не найдены."
+
+#. translators: Formatted number of registry entries.
+#: admin/views/entities.php:85
+#, php-format
+msgid "%1$s entries"
+msgstr "%1$s записей"
+
+#: admin/views/entities.php:102 admin/js/entities.js:7
+msgid "Add Entry"
+msgstr "Добавить запись"
+
+#: admin/views/entities.php:125
+msgid "Aliases (one per line)"
+msgstr "Алиасы (по одному в строке)"
+
+#: admin/views/entities.php:129
+msgid "Custom Disclosure Text"
+msgstr "Свой текст дисклеймера"
+
+#: admin/views/report.php:51
+msgid ""
+"Posts with mentions of entities from monitored registries. See the Marked "
+"column to check whether readers see a mark. Mentions and links from "
+"monitored registries also appear here when automatic marking is disabled."
+msgstr ""
+"Все материалы, где сканер нашёл организации из отслеживаемых реестров.\n"
+"        Маркируемые показаны вместе с остальными: столбец «Маркируется» "
+"показывает,\n"
+"        видит ли метку читатель. Реестры, которые только отслеживаются, "
+"меток на сайте\n"
+"        не оставляют, но их упоминания и ссылки видны здесь."
+
+#: admin/views/report.php:56
+msgid "Last archive scan:"
+msgstr "Последняя проверка архива:"
+
+#: admin/views/report.php:58
+msgid "New registry entries since the last update:"
+msgstr "Реестры пополнились на"
+
+#: admin/views/report.php:58
+msgid "entries, of which the following are mentioned on this site:"
+msgstr ""
+"записей,\n"
+"                из них в материалах сайта встречается"
+
+#: admin/views/report.php:58
+msgid ". Select \"New Since Last Registry Update\" to see those mentions."
+msgstr ""
+".\n"
+"                Отбор «новое с последнего обновления» показывает именно их."
+
+#: admin/views/report.php:60
+msgid ""
+". The \"New Since Last Registry Update\" filter will be available after the "
+"next registry update."
+msgstr ""
+".\n"
+"                Отбор «новое с последнего обновления» заработает после "
+"ближайшего\n"
+"                обновления реестров."
+
+#. translators: 1: number of mentions, 2: number of articles.
+#: admin/views/report.php:73
+#, php-format
+msgid "%1$d mentions in %2$d posts"
+msgstr "%1$d упоминаний в %2$d материалах"
+
+#: admin/views/report.php:83
+msgid "All Registries"
+msgstr "Все реестры"
+
+#: admin/views/report.php:92
+msgid "All Matches"
+msgstr "Все находки"
+
+#: admin/views/report.php:93
+msgid "Marked Only"
+msgstr "Только маркируемые"
+
+#: admin/views/report.php:94
+msgid "Unmarked Only"
+msgstr "Только без меток"
+
+#: admin/views/report.php:97
+msgid "All Time"
+msgstr "За всё время"
+
+#: admin/views/report.php:98
+msgid "New Since Last Registry Update"
+msgstr "Новое с последнего обновления реестров"
+
+#: admin/views/report.php:99
+msgid "New in the Last 30 Days"
+msgstr "Новое за 30 дней"
+
+#: admin/views/report.php:103
+msgid "links only"
+msgstr "только со ссылками"
+
+#: admin/views/report.php:105
+msgid "organization or post title"
+msgstr "организация или заголовок"
+
+#: admin/views/report.php:119
+msgid "Export CSV"
+msgstr "Выгрузить CSV"
+
+#: admin/views/report.php:122
+msgid "Results:"
+msgstr "Найдено:"
+
+#: admin/views/report.php:127
+msgid "Post"
+msgstr "Материал"
+
+#: admin/views/report.php:128
+msgid "Organization"
+msgstr "Организация"
+
+#: admin/views/report.php:130
+msgid "Listed Since"
+msgstr "В реестре с"
+
+#: admin/views/report.php:131
+msgid "Matched Text"
+msgstr "Найдено как"
+
+#: admin/views/report.php:132
+msgid "Marked"
+msgstr "Маркируется"
+
+#: admin/views/report.php:133
+msgid "Resource Links"
+msgstr "Ссылки на ресурсы"
+
+#: admin/views/report.php:138
+msgid ""
+"No matches found. If you haven't scanned your posts recently, run a scan on "
+"the Scanner page."
+msgstr ""
+"Ничего не найдено. Если материалы давно не сканировались,\n"
+"                запустите сканирование в разделе «Сканер»."
+
+#: admin/views/report.php:144
+msgid "(no title)"
+msgstr "(без заголовка)"
+
+#: admin/views/report.php:147
+msgid "open"
+msgstr "открыть"
+
+#: admin/views/report.php:157
+msgid "(delisted)"
+msgstr "(исключена из реестра)"
+
+#: admin/views/report.php:170
+msgid "found recently"
+msgstr "найдено недавно"
+
+#: admin/views/report.php:176
+msgid "yes"
+msgstr "да"
+
+#: admin/views/report.php:178
+msgid "no"
+msgstr "нет"
+
+#: admin/views/scanner.php:9
+msgid "Find Mentions in Articles"
+msgstr "Поиск упоминаний в статьях"
+
+#: admin/views/scanner.php:11
+msgid ""
+"Scans published articles for mentions of listed entities and updates "
+"existing scan results."
+msgstr ""
+"Сканирует все опубликованные статьи и отмечает те, в которых упоминаются "
+"сущности из реестров.\n"
+"            Существующие результаты сканирования будут обновлены."
+
+#: admin/views/scanner.php:19
+msgid "Last 7 Days Only"
+msgstr "Только за 7 дней"
+
+#. translators: 1: scan date, 2: articles with matches, 3: total mentions.
+#: admin/views/scanner.php:46
+#, php-format
+msgid "Last scan on %1$s found %3$d mentions across %2$d articles"
+msgstr ""
+"Последний скан: %1$s - %2$d статей с совпадениями, %3$d упоминаний всего"
+
+#: admin/views/settings.php:9
+msgid "Marking Settings"
+msgstr "Настройки маркировки"
+
+#: admin/views/settings.php:16
+msgid "Registry Categories"
+msgstr "Типы записей"
+
+#: admin/views/settings.php:26
+msgid "Choose which types of entries to scan for and mark."
+msgstr "Какие типы записей сканировать и маркировать."
+
+#: admin/views/settings.php:31
+msgid "Site Profile"
+msgstr "Профиль сайта"
+
+#: admin/views/settings.php:60 admin/views/settings.php:89
+#: admin/views/settings.php:105
+msgid "Mark"
+msgstr "Маркировать"
+
+#: admin/views/settings.php:61 admin/views/settings.php:90
+msgid "Monitor"
+msgstr "Отслеживать"
+
+#: admin/views/settings.php:89
+msgid "- show a footnote in the article and an entry in the disclosure block."
+msgstr "- сноска в тексте и строка в блоке дисклеймеров."
+
+#: admin/views/settings.php:90
+msgid ""
+"- show mentions and links in the report. To add a mark to a specific "
+"article, choose \"Always Mark\" in its editor."
+msgstr ""
+"- упоминания и ссылки видны в отчёте. Автоматических меток нет. Чтобы "
+"поставить метку в отдельной статье, выберите «Всегда помечать» в её "
+"редакторе."
+
+#: admin/views/settings.php:91
+msgid ""
+"Marked registries are monitored automatically. Changes take effect "
+"immediately without rescanning."
+msgstr ""
+"Маркируемый реестр отслеживается автоматически. Изменения действуют сразу,\n"
+"                        пересканирование не требуется."
+
+#: admin/views/settings.php:92
+msgid ""
+"Your selected profile controls these checkboxes. Choose \"Manual\" to change "
+"them individually."
+msgstr ""
+"Галочки\n"
+"                        расставляет выбранный профиль. Чтобы менять "
+"вручную,\n"
+"                        выберите профиль «Вручную»."
+
+#: admin/views/settings.php:102
+msgid "Individuals: Rosfinmonitoring"
+msgstr "Физические лица: Росфинмониторинг"
+
+#: admin/views/settings.php:105
+msgid "Disabled"
+msgstr "Выключено"
+
+#: admin/views/settings.php:105
+msgid "Monitor Only"
+msgstr "Только отслеживать"
+
+#: admin/views/settings.php:110
+msgid ""
+"Optional list of individuals from Observer. It is disabled by default for "
+"all site profiles. To download it, enable the registry service and enter a "
+"token. The list loads in background batches, followed by a scan of the "
+"article archive."
+msgstr ""
+"Дополнительный перечень физических лиц из «Наблюдателя». По умолчанию "
+"выключен,\n"
+"                        профили сайта его не включают. Для загрузки нужны "
+"включённый канал и токен канала.\n"
+"                        Загрузка идёт в фоне, порциями; после завершения "
+"проверяется архив публикаций."
+
+#: admin/views/settings.php:113
+msgid ""
+"Matches require a full name, including a patronymic if listed. Surnames "
+"alone, initials, and partial names are excluded. Editors should verify "
+"matches because different people can share the same full name."
+msgstr ""
+"Ищется полное ФИО, включая отчество, если оно есть в перечне.\n"
+"                        Совпадения по одной фамилии, инициалам и неполному "
+"имени не маркируются.\n"
+"                        У разных людей могут совпадать даже полные ФИО: "
+"такие случаи проверяет редакция."
+
+#: admin/views/settings.php:120
+msgid ""
+"To retry, save the settings or choose \"Update Registries\" on the Overview "
+"page."
+msgstr ""
+"Для повторной попытки сохраните настройки или нажмите «Обновить реестры» на "
+"«Обзоре»."
+
+#: admin/views/settings.php:122
+msgid "Loading:"
+msgstr "Идёт загрузка:"
+
+#: admin/views/settings.php:122
+msgid "full names."
+msgstr "ФИО."
+
+#: admin/views/settings.php:125
+msgid "Last successful sync:"
+msgstr "Последняя успешная сверка:"
+
+#: admin/views/settings.php:125
+msgid ". Service snapshot:"
+msgstr ". Срез канала:"
+
+#: admin/views/settings.php:125
+msgid ". Full names:"
+msgstr ". ФИО:"
+
+#: admin/views/settings.php:132
+msgid "Links Eligible for Removal"
+msgstr "Ссылки, подлежащие удалению"
+
+#: admin/views/settings.php:135
+msgid ""
+"A link to an undesirable organization's resource can be interpreted as "
+"participation in its activities. Links to foreign agent sites can be marked. "
+"Choose which registries qualify for link removal."
+msgstr ""
+"Ссылка на ресурс нежелательной организации может толковаться как\n"
+"                        участие в её деятельности, такие ссылки убирают из "
+"текста.\n"
+"                        Ссылка на сайт иноагента ничем не запрещена, ей "
+"достаточно маркировки.\n"
+"                        Отметьте реестры, ссылки на ресурсы которых считать "
+"подлежащими удалению."
+
+#: admin/views/settings.php:146
+msgid ""
+"Detected links always appear on the Links page. This setting controls which "
+"links can be removed."
+msgstr ""
+"Найденные ссылки видны в разделе «Ссылки» в любом случае, отметка\n"
+"                        влияет только на то, что удаляется из текста."
+
+#: admin/views/settings.php:152
+msgid "Registry Service"
+msgstr "Канал реестров"
+
+#: admin/views/settings.php:155
+msgid ""
+"Observer collects four public registries and supplies them to the plugin. "
+"The default service is run by plugin author Alexey Shliapuzhnikov. Registry "
+"updates and service checks send the server IP address and standard HTTP "
+"headers. Article content and detected mentions stay on your site."
+msgstr ""
+"Наблюдатель получает четыре публичных перечня и отдаёт их плагину. Сервис по "
+"умолчанию ведёт автор плагина, Алексей Шляпужников. При обновлении и "
+"проверке канала сервис получает IP-адрес сервера и обычные HTTP-заголовки. "
+"Содержимое публикаций и найденные упоминания остаются на вашем сайте."
+
+#: admin/views/settings.php:156
+msgid "Terms of Use"
+msgstr "Условия использования"
+
+#: admin/views/settings.php:157
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+#: admin/views/settings.php:162
+msgid "Allow scheduled and manual requests to the service at this address"
+msgstr "Разрешить плановые и ручные запросы к каналу по указанному адресу"
+
+#: admin/views/settings.php:165
+msgid ""
+"The plugin uses local data until you save your consent. To change the "
+"address, save the new HTTPS address first, then enable requests. A different "
+"server is subject to its operator's terms."
+msgstr ""
+"Пока согласие не сохранено, плагин работает с локальными данными. При смене "
+"адреса сначала сохраните новый HTTPS-адрес, затем включите запросы. Для "
+"другого сервера действуют условия его оператора."
+
+#: admin/views/settings.php:169
+msgid "Address"
+msgstr "Адрес"
+
+#: admin/views/settings.php:182
+msgid "Token"
+msgstr "Токен"
+
+#: admin/views/settings.php:185
+msgid "saved, leave blank to keep it"
+msgstr "сохранён, оставьте пустым"
+
+#: admin/views/settings.php:185
+msgid "optional"
+msgstr "не требуется"
+
+#: admin/views/settings.php:190
+msgid "remove"
+msgstr "удалить"
+
+#: admin/views/settings.php:195
+msgid "The four main registries do not require a token"
+msgstr "Для четырёх основных реестров токен не нужен"
+
+#: admin/views/settings.php:195
+msgid ""
+". Their exports are public. Only the optional list of individuals from "
+"Rosfinmonitoring requires a token. The list downloads when you enable it."
+msgstr ""
+", выгрузки открыты.\n"
+"                        Токен требуется для добровольной загрузки физических "
+"лиц из перечня\n"
+"                        Росфинмониторинга. Без её включения этот перечень не "
+"скачивается."
+
+#: admin/views/settings.php:197
+msgid "The token is set by the constant"
+msgstr "Сейчас токен задан константой"
+
+#: admin/views/settings.php:198
+msgid "in wp-config.php and takes precedence over this setting."
+msgstr "в wp-config.php и настройкой не перекрывается."
+
+#: admin/views/settings.php:200
+msgid ""
+"The token is stored in the site settings and is hidden on this page. To keep "
+"it outside the database, add this line to wp-config.php:"
+msgstr ""
+"Токен хранится в настройках сайта и на страницу не выводится.\n"
+"                            Его можно держать вне базы, добавив в wp-"
+"config.php строку"
+
+#: admin/views/settings.php:206
+msgid "Test Service Connection"
+msgstr "Проверить канал"
+
+#: admin/views/settings.php:213
+msgid "Updating and Uninstalling"
+msgstr "Обновление и удаление"
+
+#: admin/views/settings.php:216
+msgid "To update in place, upload the ZIP over the installed version."
+msgstr ""
+"Для обновления в той же папке загрузите ZIP поверх установленной версии."
+
+#: admin/views/settings.php:216
+msgid ""
+"Go to Plugins > Add New > Upload Plugin, select the ZIP, and choose "
+"\"Replace current with uploaded.\" Your settings, registries, and scan "
+"results are retained."
+msgstr ""
+"«Плагины → Добавить новый →\n"
+"                        Загрузить плагин», выбрать архив, на вопрос об уже "
+"установленной версии\n"
+"                        ответить «Заменить текущей версией». Настройки, "
+"реестры и результаты\n"
+"                        сканирования при этом сохраняются."
+
+#: admin/views/settings.php:217
+msgid ""
+"When moving from an older GitHub ZIP to the directory version, deactivate "
+"the old plugin first. The new version migrates existing data on activation."
+msgstr ""
+"При переходе со старого ZIP из GitHub на версию из каталога сначала "
+"деактивируйте прежний плагин. Новая версия перенесёт данные при активации."
+
+#: admin/views/settings.php:222
+msgid "Remove all plugin data when deleting the plugin from WordPress"
+msgstr "Удалить все данные плагина, если его удалят из WordPress"
+
+#: admin/views/settings.php:225
+msgid ""
+"This is off by default. When you delete the plugin, registry entries, "
+"settings, and scan results stay in the database for a future reinstall. "
+"Enable this only to remove the plugin and all of its data."
+msgstr ""
+"По умолчанию выключено: при удалении плагина реестры, настройки\n"
+"                        и результаты сканирования остаются в базе, и "
+"повторная установка\n"
+"                        подхватывает их как были. Включайте, если убираете "
+"плагин насовсем\n"
+"                        и хотите, чтобы после него ничего не осталось."
+
+#: admin/views/settings.php:231
+msgid "Support Plugin Development"
+msgstr "Помочь развитию плагина"
+
+#: admin/views/settings.php:238
+msgid ""
+"The plugin is free. Sharing usage statistics or registering your site is "
+"optional. Registry updates work whenever the registry service is enabled."
+msgstr ""
+"Плагин раздаётся бесплатно, и понять, сколько людей им пользуется,\n"
+"                        можно только с вашей помощью. Ничего обязательного "
+"тут нет:\n"
+"                        Счётчик и регистрацию можно оставить выключенными.\n"
+"                        Подключённый канал всё равно будет обновлять списки."
+
+#: admin/views/settings.php:244
+msgid ""
+"Allow the plugin to send a random identifier and version to count "
+"installations"
+msgstr ""
+"Разрешить отправку случайного идентификатора и версии для подсчёта установок"
+
+#: admin/views/settings.php:247
+msgid ""
+"The installation counter is off by default. If you enable it along with the "
+"registry service, updates and service checks send a random installation "
+"identifier"
+msgstr ""
+"Счётчик по умолчанию выключен. Если включить его вместе с каналом, запросы к "
+"перечням и проверка канала будут передавать случайный идентификатор установки"
+
+#: admin/views/settings.php:249
+msgid ""
+"and the plugin version. Clear the checkbox to stop sending the identifier."
+msgstr "и версию плагина. Снятие галочки прекращает отправку идентификатора."
+
+#: admin/views/settings.php:250
+msgid "Data Stored by the Counter"
+msgstr "Какие данные хранит счётчик"
+
+#: admin/views/settings.php:253
+msgid "Register Site"
+msgstr "Зарегистрировать сайт"
+
+#: admin/views/settings.php:255
+msgid ""
+"Site registration identifies your site so the author can notify you about "
+"important updates or registry problems. It sends these fields"
+msgstr ""
+"Это уже не анонимно. Регистрация нужна, чтобы автор мог предупредить\n"
+"                        о важном обновлении или о поломке в реестрах. "
+"Отправляется"
+
+#: admin/views/settings.php:256
+msgid "only when you click the button"
+msgstr "только по нажатию кнопки"
+
+#: admin/views/settings.php:256
+msgid ":"
+msgstr "и ровно в таком составе:"
+
+#: admin/views/settings.php:260
+msgid "Site URL"
+msgstr "Адрес сайта"
+
+#: admin/views/settings.php:262
+msgid "Site Title"
+msgstr "Название сайта"
+
+#: admin/views/settings.php:264
+msgid "Plugin Version"
+msgstr "Версия плагина"
+
+#: admin/views/settings.php:266
+msgid "WordPress Version"
+msgstr "Версия WordPress"
+
+#: admin/views/settings.php:268
+msgid "PHP Version"
+msgstr "Версия PHP"
+
+#: admin/views/settings.php:270
+msgid "Installation ID"
+msgstr "Идентификатор установки"
+
+#: admin/views/settings.php:272
+msgid "Contact Email"
+msgstr "Почта для связи"
+
+#: admin/views/settings.php:274
+msgid "optional field"
+msgstr "необязательно"
+
+#: admin/views/settings.php:278
+msgid ""
+"Article content, matching results, and editorial data stay on your site."
+msgstr ""
+"Больше ничего не уходит: ни содержимое статей, ни списки найденных\n"
+"                        организаций, ни данные редакции."
+
+#: admin/views/settings.php:282
+msgid "Send Again"
+msgstr "Отправить ещё раз"
+
+#: admin/views/settings.php:282
+msgid "Send"
+msgstr "Отправить"
+
+#: admin/views/settings.php:286
+msgid "Site registered successfully"
+msgstr "Сайт зарегистрирован"
+
+#: admin/views/settings.php:294
+msgid "Name Matching"
+msgstr "Поиск имён"
+
+#: admin/views/settings.php:299
+msgid "Match inflected forms of names and surnames"
+msgstr "Искать фамилии и имена во всех падежах"
+
+#: admin/views/settings.php:302
+msgid ""
+"With this disabled, only the exact name in the registry is matched. Russian "
+"phrases such as \"according to Ivanov\" use inflected forms. Gender is "
+"accounted for, so women's surnames ending in a consonant are treated as "
+"invariable."
+msgstr ""
+"Без этого найдётся только «Иванов Иван» из реестра, а «по словам Иванова»\n"
+"                        или «интервью с Ивановым» пройдут мимо. Учитывается "
+"род: женские фамилии\n"
+"                        на согласную не склоняются."
+
+#: admin/views/settings.php:304
+msgid "Surname-Only Mentions"
+msgstr "Упоминание одной фамилии без имени"
+
+#: admin/views/settings.php:307
+msgid "Only if the full name also appears in the article (recommended)"
+msgstr "Только если в статье есть полное имя (рекомендуется)"
+
+#: admin/views/settings.php:310
+msgid "Require a full first and last name"
+msgstr "Не искать, нужно полное «Имя Фамилия»"
+
+#: admin/views/settings.php:313
+msgid "Always match surnames"
+msgstr "Искать всегда"
+
+#: admin/views/settings.php:317
+msgid ""
+"Articles typically give the full name on first mention and use the surname "
+"after that. The recommended setting marks both \"Lev Ponomarev said...\" and "
+"\"Ponomarev added...\" when they appear together. It avoids marking an "
+"article about a different person named Ponomarev."
+msgstr ""
+"В статьях принято называть человека полностью при первом упоминании,\n"
+"                        а дальше по фамилии. Рекомендуемый режим это "
+"учитывает: «Лев Пономарев\n"
+"                        заявил… Пономарев добавил…» будет размечено целиком, "
+"а заметка про\n"
+"                        однофамильца-чиновника не попадёт под маркировку."
+
+#: admin/views/settings.php:319
+msgid ""
+"Always matching surnames can flag unrelated people. The foreign agent "
+"registry contains 13 of the 24 most common Russian surnames. Rescan after "
+"changing this setting."
+msgstr ""
+"Режим «искать всегда» даёт ложные срабатывания на однофамильцах:\n"
+"                        13 из 24 самых частых русских фамилий есть в реестре "
+"иноагентов.\n"
+"                        После изменения запустите пересканирование."
+
+#: admin/views/settings.php:325
+msgid "Foreign Agents in Quotes Only"
+msgstr "Иноагенты: только в цитатах"
+
+#: admin/views/settings.php:330
+msgid "Mark foreign agents only when quoted or linked"
+msgstr "Маркировать иноагентов только там, где их цитируют или дают ссылку"
+
+#: admin/views/settings.php:333
+msgid ""
+"Plain surname mentions are left unmarked. This rule applies only to foreign "
+"agents."
+msgstr ""
+"Обычное упоминание фамилии в тексте маркироваться не будет.\n"
+"                        Остальные три реестра правило не затрагивает."
+
+#: admin/views/settings.php:337
+msgid "What triggers a mark:"
+msgstr "Что считать поводом для маркировки:"
+
+#: admin/views/settings.php:340
+msgid "A blockquote or q element, including its introduction and caption"
+msgstr "Блок цитаты (blockquote, q) вместе с подводкой и подписью"
+
+#: admin/views/settings.php:341
+msgid "A paragraph containing a link, including its text and URL"
+msgstr "Абзац с гиперссылкой, текст и адрес ссылки"
+
+#: admin/views/settings.php:342
+msgid "A paragraph with direct speech in quotation marks"
+msgstr "Абзац с прямой речью в кавычках «…»"
+
+#: admin/views/settings.php:343
+msgid "An embedded social media post, including its introduction and caption"
+msgstr "Встроенный пост из соцсети вместе с подводкой и подписью"
+
+#: admin/views/settings.php:354
+msgid ""
+"Rescan after changing these rules. Matches are classified as quotes during "
+"scanning."
+msgstr ""
+"После изменения этих условий запустите пересканирование:\n"
+"                            признак «упомянут в цитате» вычисляется во время "
+"сканирования."
+
+#: admin/views/settings.php:361
+msgid "Custom Fields"
+msgstr "Дополнительные поля"
+
+#: admin/views/settings.php:366
+msgid "Scan only the post title and body"
+msgstr "Не сканировать (только заголовок и текст записи)"
+
+#: admin/views/settings.php:370
+msgid "Scan selected fields"
+msgstr "Сканировать выбранные поля"
+
+#: admin/views/settings.php:374
+msgid "Scan all custom fields"
+msgstr "Сканировать все произвольные поля"
+
+#: admin/views/settings.php:379
+msgid "No text fields were found on this site."
+msgstr "Полей с текстом на сайте не найдено."
+
+#: admin/views/settings.php:395
+msgid ""
+"Themes often show a subtitle or lead outside the main article body, where "
+"the scanner cannot see them. Select any of the listed custom fields to "
+"include in the scan. Rescan after changing this setting."
+msgstr ""
+"Темы часто выводят подзаголовок или лид отдельным блоком, мимо основного\n"
+"                        текста записи - такие упоминания сканер не видит. "
+"Здесь показаны\n"
+"                        произвольные поля этого сайта, в которых лежит "
+"текст: отметьте нужные.\n"
+"                        После изменения запустите пересканирование."
+
+#: admin/views/settings.php:397
+msgid ""
+"If the theme generates text without storing it in the database, use the "
+"filter"
+msgstr ""
+"Если текст собирается темой на лету и в базе его нет, используйте фильтр"
+
+#: admin/views/settings.php:404
+msgid "Delisted Entries"
+msgstr "Исключённые из реестра"
+
+#: admin/views/settings.php:409
+msgid "Also mark people and organizations removed from a registry"
+msgstr "Маркировать и тех, кого уже исключили из реестра"
+
+#: admin/views/settings.php:412
+msgid ""
+"By default, only current entries are marked. When this option is enabled, "
+"disclosures for delisted entries indicate their previous status, for example "
+"\"formerly designated as a foreign agent (delisted on April 12, 2024).\" "
+"Rescan after changing this setting."
+msgstr ""
+"По закону после исключения из реестра маркировка не требуется, поэтому\n"
+"                        по умолчанию плагин помечает только действующих. "
+"Если включить, исключённые\n"
+"                        помечаются формулировкой в прошедшем времени, "
+"например «ранее признан(а)\n"
+"                        иностранным агентом (исключён из реестра "
+"12.04.2024)».\n"
+"                        После изменения запустите пересканирование."
+
+#: admin/views/settings.php:419
+msgid "Filter Priority"
+msgstr "Приоритет фильтра"
+
+#: admin/views/settings.php:425
+msgid ""
+"Priority for the_content filter. Higher numbers run later. Default: 9999."
+msgstr ""
+"Приоритет фильтра the_content. Чем больше - тем позже выполняется. По "
+"умолчанию: 9999."
+
+#: admin/views/settings.php:431
+msgid "Marker Color"
+msgstr "Цвет маркера"
+
+#: admin/views/settings.php:436
+msgid "Color of the footnote markers in the article."
+msgstr "Цвет сносок-маркеров в тексте статьи."
+
+#: admin/views/settings.php:442
+msgid "Disclosure Background"
+msgstr "Фон дисклеймера"
+
+#: admin/views/settings.php:452
+msgid "Disclosure Border"
+msgstr "Рамка дисклеймера"
+
+#: admin/views/settings.php:462
+msgid "Update Frequency"
+msgstr "Интервал обновления"
+
+#: admin/views/settings.php:466
+msgid "Daily"
+msgstr "Ежедневно"
+
+#: admin/views/settings.php:467
+msgid "Twice Daily"
+msgstr "Дважды в день"
+
+#: admin/views/settings.php:468
+msgid "Weekly"
+msgstr "Еженедельно"
+
+#: admin/views/settings.php:470
+msgid "How often the plugin automatically checks for registry updates."
+msgstr "Как часто автоматически проверять обновления реестров."
+
+#: admin/views/settings.php:475
+msgid "Scan on Publication"
+msgstr "Автоскан при публикации"
+
+#: admin/views/settings.php:480
+msgid "Automatically scan articles when they are published."
+msgstr "Автоматически сканировать статьи при публикации."
+
+#: admin/views/settings.php:486
+msgid "Save Settings"
+msgstr "Сохранить настройки"
+
+#: includes/class-lem-channel.php:76
+msgid ""
+"To update the registries, allow service requests in Settings and save your "
+"changes."
+msgstr ""
+"Чтобы обновлять реестры, разрешите запросы к каналу в настройках и сохраните "
+"изменения."
+
+#: includes/class-lem-channel.php:128
+msgid "the service does not maintain this registry"
+msgstr "канал такой реестр не ведёт"
+
+#: includes/class-lem-channel.php:149 includes/class-lem-channel.php:272
+msgid "could not connect: "
+msgstr "соединение не удалось: "
+
+#: includes/class-lem-channel.php:159
+msgid "the service returned an unexpected response"
+msgstr "канал вернул неожиданный ответ"
+
+#: includes/class-lem-channel.php:167
+msgid "the service did not confirm the list version or completeness"
+msgstr "канал не подтвердил полноту и версию списка"
+
+#: includes/class-lem-channel.php:179
+msgid "The list of individuals requires an enabled service and a token."
+msgstr "Для физических лиц нужен включённый канал и его токен."
+
+#: includes/class-lem-channel.php:189
+msgid "The service for the list of individuals is unavailable: "
+msgstr "Канал физических лиц недоступен: "
+
+#: includes/class-lem-channel.php:201
+msgid "The service returned the list of individuals in an unsupported format."
+msgstr "Канал вернул неподходящий формат перечня физических лиц."
+
+#: includes/class-lem-channel.php:219
+msgid "this registry requires a token. Enter one in Settings"
+msgstr "канал требует токен для этого реестра: укажите его в настройках"
+
+#: includes/class-lem-channel.php:221
+msgid "the token is invalid or has been revoked. Enter a new token"
+msgstr "токен не признан или отозван: нужен новый"
+
+#: includes/class-lem-channel.php:223
+msgid "this registry is not available from the service"
+msgstr "в канале нет такого реестра"
+
+#: includes/class-lem-channel.php:225
+msgid "too many requests to the service. Try again later"
+msgstr "слишком частые запросы к каналу, попробуйте позже"
+
+#. translators: %d: HTTP response code.
+#: includes/class-lem-channel.php:229
+#, php-format
+msgid "The service returned HTTP %d"
+msgstr "канал ответил HTTP %d"
+
+#: includes/class-lem-channel.php:277
+msgid "the server is not accepting registrations. Try again later"
+msgstr "сервер пока не принимает регистрации, попробуйте позже"
+
+#: includes/class-lem-channel.php:284
+msgid "site registered"
+msgstr "сайт зарегистрирован"
+
+#: includes/class-lem-cron.php:16
+msgid "Once Weekly"
+msgstr "Раз в неделю"
+
+#: includes/class-lem-link-scanner.php:224
+msgid "The resource registry is empty. Add domains before scanning."
+msgstr "Реестр ресурсов пуст. Добавьте домены перед сканированием."
+
+#: includes/class-lem-link-scanner.php:260
+msgid "There is no active scan"
+msgstr "Нет активного сканирования"
+
+#: includes/class-lem-link-scanner.php:318
+msgid "An error occurred while scanning links: "
+msgstr "Ошибка при сканировании ссылок: "
+
+#: includes/class-lem-link-scanner.php:362
+msgid "No articles contain links eligible for removal"
+msgstr "Нет статей со ссылками, которые нужно убирать"
+
+#: includes/class-lem-link-scanner.php:383
+msgid "Link removal is not running"
+msgstr "Нет активного процесса удаления"
+
+#: includes/class-lem-link-scanner.php:428
+msgid "Invalid article ID"
+msgstr "Неверный ID статьи"
+
+#: includes/class-lem-metabox.php:62 includes/class-lem-metabox.php:136
+msgid "No mentions of listed entities found."
+msgstr "Упоминаний из реестров не найдено."
+
+#: includes/class-lem-metabox.php:64
+msgid "This article has not been scanned. It will be checked when you save it."
+msgstr "Статья ещё не сканировалась. Она будет проверена при сохранении."
+
+#: includes/class-lem-metabox.php:109
+msgid "Automatic (currently marked)"
+msgstr "Автоматически (сейчас помечается)"
+
+#: includes/class-lem-metabox.php:110
+msgid "Automatic (currently unmarked: "
+msgstr "Автоматически (сейчас не помечается: "
+
+#: includes/class-lem-metabox.php:121
+msgid "Always Mark"
+msgstr "Всегда помечать"
+
+#: includes/class-lem-metabox.php:123
+msgid "Never Mark"
+msgstr "Не помечать"
+
+#: includes/class-lem-metabox.php:140
+msgid ""
+"\"Automatic\" follows the plugin settings. A manual choice applies only to "
+"this article. For the four main registries, \"Always Mark\" also works when "
+"monitoring is enabled and automatic marking is off."
+msgstr ""
+"«Автоматически» подчиняется общим правилам плагина. Ручной выбор действует "
+"только в этой статье. Для четырёх основных реестров «Всегда помечать» "
+"работает и при включённом отслеживании без автоматической маркировки."
+
+#: includes/class-lem-metabox.php:143
+msgid ""
+"Foreign agents are marked only in quotes, links, and embedded posts because "
+"that rule is enabled in Settings."
+msgstr ""
+"Иноагенты маркируются только в цитатах, ссылках и встроенных постах (режим "
+"включён в настройках плагина)."
+
+#: includes/class-lem-metabox.php:152
+msgid "automatic marking is off for this registry"
+msgstr "автоматическая маркировка реестра выключена"
+
+#: includes/class-lem-metabox.php:158
+msgid "no quote or link"
+msgstr "нет цитаты или ссылки"
+
+#: includes/class-lem-metabox.php:160
+msgid "under the plugin settings"
+msgstr "по правилам плагина"
+
+#: includes/class-lem-people.php:50
+msgid ""
+"To download the list of individuals, enable the service and enter its token."
+msgstr "Для загрузки физических лиц включите канал и укажите его токен."
+
+#: includes/class-lem-people.php:120
+msgid ""
+"The service returned inconsistent pages of the list. The previous data was "
+"kept."
+msgstr ""
+"Канал вернул несогласованные страницы перечня. Прежние данные сохранены."
+
+#: includes/class-lem-people.php:146
+msgid ""
+"The service returned an invalid entry in the list of individuals. The "
+"previous data was kept."
+msgstr ""
+"Канал вернул неподходящую запись физических лиц. Прежние данные сохранены."
+
+#: includes/class-lem-people.php:155
+msgid ""
+"A page of the list contains duplicate full names. Download the list again."
+msgstr "В странице перечня повторяются ФИО. Загрузите перечень заново."
+
+#: includes/class-lem-people.php:162
+msgid "A batch could not be saved. The previous entry statuses were kept."
+msgstr "Не удалось сохранить порцию перечня. Прежние статусы сохранены."
+
+#: includes/class-lem-people.php:180
+msgid "A batch could not be saved. No previous entries were delisted."
+msgstr ""
+"Не удалось сохранить порцию перечня. Исключение прежних записей не "
+"выполнялось."
+
+#: includes/class-lem-people.php:221 includes/class-lem-registry-sync.php:150
+msgid ""
+"The plugin and options tables must use InnoDB for a safe sync. The previous "
+"data was kept."
+msgstr ""
+"Для безопасной сверки таблицы плагина и настроек должны использовать InnoDB. "
+"Данные сохранены."
+
+#: includes/class-lem-people.php:251
+msgid ""
+"The list of individuals could not be fully synced. The previous entry "
+"statuses were kept."
+msgstr ""
+"Не удалось завершить полную сверку физических лиц. Прежние статусы сохранены."
+
+#: includes/class-lem-plugin.php:245
+msgid "Media Outlet"
+msgstr "СМИ"
+
+#: includes/class-lem-plugin.php:246
+msgid "Enable marking for all four registries under the media rules."
+msgstr "Маркируются все четыре реестра, как требует закон о СМИ."
+
+#: includes/class-lem-plugin.php:247
+msgid "Other Website"
+msgstr "Не СМИ"
+
+#: includes/class-lem-plugin.php:248
+msgid ""
+"Mark extremist and terrorist organizations. Monitor undesirable "
+"organizations so mentions and links appear in the report without marks on "
+"the site. Leave foreign agents disabled."
+msgstr ""
+"Маркируются экстремистские и террористические. Нежелательные только "
+"отслеживаются: упоминания и ссылки видны в отчёте, но меток на сайте нет. "
+"Иноагенты не затрагиваются."
+
+#: includes/class-lem-plugin.php:249
+msgid "Manual"
+msgstr "Вручную"
+
+#: includes/class-lem-plugin.php:250
+msgid "Select which categories to mark or monitor."
+msgstr "Отмечайте галочками сами."
+
+#: includes/class-lem-postlist.php:31
+msgid "With Marks"
+msgstr "С маркировкой"
+
+#: includes/class-lem-postlist.php:32
+msgid "With Monitored Mentions"
+msgstr "С отслеживаемыми упоминаниями"
+
+#: includes/class-lem-postlist.php:33
+msgid "With Links to Listed Resources"
+msgstr "Со ссылками на ресурсы из реестров"
+
+#: includes/class-lem-postlist.php:34
+msgid "No Matches"
+msgstr "Без находок"
+
+#: includes/class-lem-postlist.php:45
+msgid "Marking: Any"
+msgstr "Маркировка: любая"
+
+#: includes/class-lem-postlist.php:147
+msgid "marked: "
+msgstr "меток: "
+
+#: includes/class-lem-postlist.php:150
+msgid "<span style=\"color:#996800\">unmarked: "
+msgstr "<span style=\"color:#996800\">без меток: "
+
+#: includes/class-lem-postlist.php:153
+msgid "<span style=\"color:#b32d2e\">links: "
+msgstr "<span style=\"color:#b32d2e\">ссылок: "
+
+#: includes/class-lem-registry-sync.php:23
+msgid "The update lock was lost. The previous data was kept."
+msgstr "Блокировка обновления потеряна. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:29
+msgid "A registry update is already running. The previous data was kept."
+msgstr "Обновление реестров уже выполняется. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:70
+msgid ""
+"The list version or completeness could not be verified. The previous data "
+"was kept."
+msgstr "Полнота или версия списка не подтверждена. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:79
+msgid "The list contains a corrupted entry. The previous data was kept."
+msgstr "В списке есть повреждённая запись. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:83
+msgid "The list contains an invalid name. The previous data was kept."
+msgstr "В списке есть неподходящее наименование. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:88
+msgid "The list contains an invalid date. The previous data was kept."
+msgstr "В списке есть неподходящая дата. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:96
+msgid "The list contains an invalid status. The previous data was kept."
+msgstr "В списке есть неподходящий статус. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:109
+msgid ""
+"The full list contains no recognized entries. The previous data was kept."
+msgstr ""
+"Полный список не содержит распознанных записей. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:141
+msgid "The source returned an older snapshot. The previous data was kept."
+msgstr "Источник вернул более старый срез. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:158
+msgid "A safe sync could not be started. The previous data was kept."
+msgstr "Не удалось начать безопасную сверку. Прежние данные сохранены."
+
+#: includes/class-lem-registry-sync.php:190
+msgid "The full snapshot could not be saved. The previous data was kept."
+msgstr "Не удалось сохранить полный срез. Прежние данные сохранены."
+
+#: includes/class-lem-scanner.php:1241
+msgid "An error occurred while scanning: "
+msgstr "Ошибка при сканировании: "
+
+#: legal-entity-marks.php:38
+msgid ""
+"Chekazoid Legal Entity Marks requires PHP 7.4 or later and WordPress 6.1 or "
+"later."
+msgstr ""
+"Для Chekazoid Legal Entity Marks нужны PHP 7.4 и WordPress 6.1 или более "
+"новые версии."
+
+#: legal-entity-marks.php:41
+msgid "Chekazoid Legal Entity Marks requires the PHP mbstring extension."
+msgstr "Для Chekazoid Legal Entity Marks требуется расширение PHP mbstring."
+
+#: legal-entity-marks.php:44
+msgid ""
+"Deactivate the older Legal Entity Marks plugin before switching to Chekazoid "
+"Legal Entity Marks."
+msgstr ""
+"Деактивируйте прежнюю версию Legal Entity Marks перед переходом на Chekazoid "
+"Legal Entity Marks."
+
+#: legal-entity-marks.php:49
+msgid ""
+"Legal Entity Marks data could not be migrated. Check database access and "
+"confirm that tables with both prefixes are present."
+msgstr ""
+"Не удалось перенести данные Legal Entity Marks. Проверьте доступ к базе и "
+"наличие таблиц с обоими префиксами."
+
+#: admin/js/banned-links.js:11 admin/js/entities.js:7
+msgid "Edit Entry"
+msgstr "Редактирование"
+
+#: admin/js/banned-links.js:32 admin/js/entities.js:30
+msgid "Saving..."
+msgstr "Сохранение..."
+
+#: admin/js/banned-links.js:47 admin/js/banned-links.js:93
+#: admin/js/banned-links.js:139 admin/js/banned-links.js:196
+#: admin/js/banned-links.js:199 admin/js/banned-links.js:246
+#: admin/js/dashboard.js:16 admin/js/dashboard.js:20 admin/js/dashboard.js:40
+#: admin/js/dashboard.js:77 admin/js/dashboard.js:80 admin/js/entities.js:49
+#: admin/js/entities.js:51 admin/js/scanner.js:45
+msgid "Error"
+msgstr "Ошибка"
+
+#: admin/js/banned-links.js:49 admin/js/banned-links.js:96
+#: admin/js/dashboard.js:51 admin/js/settings.js:23 admin/js/settings.js:42
+msgid "Network Error"
+msgstr "Ошибка сети"
+
+#: admin/js/banned-links.js:54
+msgid "Remove this domain from the registry?"
+msgstr "Удалить этот домен из реестра?"
+
+#: admin/js/banned-links.js:77
+msgid "Enter at least one domain"
+msgstr "Введите хотя бы один домен"
+
+#: admin/js/banned-links.js:79
+msgid "Importing..."
+msgstr "Импорт..."
+
+#: admin/js/banned-links.js:114 admin/js/scanner.js:20
+msgid "Starting..."
+msgstr "Инициализация..."
+
+#: admin/js/banned-links.js:123 admin/js/banned-links.js:126
+#: admin/js/banned-links.js:164 admin/js/banned-links.js:230
+#: admin/js/banned-links.js:233 admin/js/banned-links.js:264
+#: admin/js/scanner.js:29 admin/js/scanner.js:32 admin/js/scanner.js:69
+msgid "Error: "
+msgstr "Ошибка: "
+
+#: admin/js/banned-links.js:123 admin/js/banned-links.js:230
+#: admin/js/scanner.js:29
+msgid "Unknown"
+msgstr "Неизвестная"
+
+#: admin/js/banned-links.js:144 admin/js/banned-links.js:251
+#: admin/js/scanner.js:50
+msgid " articles ("
+msgstr " статей ("
+
+#: admin/js/banned-links.js:145
+msgid " with links, "
+msgstr " со ссылками, "
+
+#: admin/js/banned-links.js:145 admin/js/banned-links.js:153
+msgid " links"
+msgstr " ссылок"
+
+#: admin/js/banned-links.js:152 admin/js/scanner.js:58
+msgid "Scan complete: "
+msgstr "Сканирование завершено: "
+
+#: admin/js/banned-links.js:152
+msgid " articles with links, "
+msgstr " статей со ссылками, "
+
+#: admin/js/banned-links.js:157 admin/js/scanner.js:62
+msgid "Canceled."
+msgstr "Отменено."
+
+#: admin/js/banned-links.js:181
+msgid ""
+"Remove eligible links from this article? Each <a> tag will be replaced with "
+"its link text. Links to foreign agent resources will stay in place."
+msgstr ""
+"Удалить из этой статьи ссылки, подлежащие удалению? Тег <a> будет заменён "
+"текстом ссылки. Ресурсы иноагентов останутся."
+
+#: admin/js/banned-links.js:194 admin/js/dashboard.js:16
+msgid "Done"
+msgstr "Готово"
+
+#: admin/js/banned-links.js:208
+msgid "This will remove "
+msgstr "Будут удалены "
+
+#: admin/js/banned-links.js:208
+msgid " links from "
+msgstr " ссылок из "
+
+#: admin/js/banned-links.js:208
+msgid ""
+" articles.\n"
+"Each <a> tag will be replaced with its link text.\n"
+"Links to foreign agent resources will stay in place.\n"
+"\n"
+"Continue?"
+msgstr ""
+" статей.\n"
+"Тег <a> будет заменён текстом ссылки.\n"
+"Ссылки на ресурсы иноагентов не затрагиваются.\n"
+"\n"
+"Продолжить?"
+
+#: admin/js/banned-links.js:221
+msgid "Starting link removal..."
+msgstr "Инициализация удаления..."
+
+#: admin/js/banned-links.js:251
+msgid "Processed "
+msgstr "Очищено "
+
+#: admin/js/banned-links.js:257
+msgid "Link removal complete. Cleaned "
+msgstr "Удаление завершено: очищено "
+
+#: admin/js/banned-links.js:257
+msgid " articles."
+msgstr " статей."
+
+#: admin/js/dashboard.js:8
+msgid "Updating..."
+msgstr "Обновление..."
+
+#: admin/js/dashboard.js:41
+msgid " out of "
+msgstr " из "
+
+#: admin/js/dashboard.js:45
+msgid "Check complete"
+msgstr "Проверка завершена"
+
+#: admin/js/dashboard.js:61
+msgid "Scan the full archive for mentions and links to listed resources? "
+msgstr "Проверить весь архив на упоминания и ссылки на ресурсы из реестров? "
+
+#: admin/js/dashboard.js:62
+msgid "This can take a few minutes. Keep this tab open."
+msgstr "Это может занять несколько минут, вкладку надо держать открытой."
+
+#: admin/js/dashboard.js:69
+msgid "Clearing..."
+msgstr "Очистка..."
+
+#: admin/js/dashboard.js:77
+msgid "Cleared for "
+msgstr "Очищено для "
+
+#: admin/js/dashboard.js:77
+msgid " articles"
+msgstr " статей"
+
+#: admin/js/entities.js:56
+msgid "Delete this entry?"
+msgstr "Удалить эту запись?"
+
+#: admin/js/scanner.js:51
+msgid " matches, "
+msgstr " совпадений, "
+
+#: admin/js/scanner.js:51 admin/js/scanner.js:59
+msgid " mentions"
+msgstr " упоминаний"
+
+#: admin/js/scanner.js:58
+msgid " articles with matches, "
+msgstr " статей с совпадениями, "
+
+#: admin/js/settings.js:8
+msgid ""
+"Send the site's URL, title, versions, and email address to the plugin "
+"author?\n"
+msgstr "Отправить автору плагина адрес сайта, его название, версии и почту?\n"
+
+#: admin/js/settings.js:9
+msgid "Article content and search results stay on this site."
+msgstr "Содержимое статей и результаты поиска не отправляются."
+
+#: admin/js/settings.js:12
+msgid "Sending..."
+msgstr "Отправляем..."
+
+#: admin/js/settings.js:21
+msgid "failed"
+msgstr "не получилось"
+
+#: admin/js/settings.js:31
+msgid "Checking..."
+msgstr "Проверяем..."
+
+#: admin/js/settings.js:40
+msgid "Check failed"
+msgstr "Ошибка проверки"

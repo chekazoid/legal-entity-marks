@@ -20,13 +20,13 @@ class CLEM_Registry_Sync {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Connection-owned advisory locks are live state and must never be cached.
             $owned = (int) $wpdb->get_var($wpdb->prepare('SELECT IS_USED_LOCK(%s) = CONNECTION_ID()', $name));
             if ($owned !== 1) {
-                return ['error' => __('Блокировка обновления потеряна. Прежние данные сохранены.', 'chekazoid-legal-entity-marks'), 'busy' => true];
+                return ['error' => __('The update lock was lost. The previous data was kept.', 'chekazoid-legal-entity-marks'), 'busy' => true];
             }
             return $callback();
         }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Connection-owned advisory locks are live state and must never be cached.
         if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $name)) !== 1) {
-            return ['error' => __('Обновление реестров уже выполняется. Прежние данные сохранены.', 'chekazoid-legal-entity-marks'), 'busy' => true];
+            return ['error' => __('A registry update is already running. The previous data was kept.', 'chekazoid-legal-entity-marks'), 'busy' => true];
         }
         self::$lock_depth++;
         try {
@@ -67,7 +67,7 @@ class CLEM_Registry_Sync {
                 || ($meta['source_modified'] !== '' && !strtotime($meta['source_modified']))))
             || !is_string($meta['fetched_at'] ?? null) || !strtotime($meta['fetched_at'])
             || strtotime($meta['fetched_at']) > time() + DAY_IN_SECONDS) {
-            return ['error' => __('Полнота или версия списка не подтверждена. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('The list version or completeness could not be verified. The previous data was kept.', 'chekazoid-legal-entity-marks')];
         }
         $unique = [];
         $skipped = 0;
@@ -76,16 +76,16 @@ class CLEM_Registry_Sync {
                 || (($entry['type'] ?? $type) !== $type)
                 || (isset($entry['aliases']) && (!is_array($entry['aliases'])
                     || count(array_filter($entry['aliases'], 'is_string')) !== count($entry['aliases'])))) {
-                return ['error' => __('В списке есть повреждённая запись. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The list contains a corrupted entry. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             $name = trim($entry['name']);
             if (mb_strlen($name) < 3 || mb_strlen($name) > 16384) {
-                return ['error' => __('В списке есть неподходящее наименование. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The list contains an invalid name. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             $date_in = self::date($entry['date_included'] ?? $entry['dateIn'] ?? null);
             $date_out = self::date($entry['date_excluded'] ?? $entry['dateOut'] ?? null);
             if ($date_in === false || $date_out === false) {
-                return ['error' => __('В списке есть неподходящая дата. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The list contains an invalid date. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             if (CLEM_Importer::is_junk_name($name)) { $skipped++; continue; }
             $entry['name'] = $name;
@@ -93,7 +93,7 @@ class CLEM_Registry_Sync {
             $entry['date_included'] = $date_in;
             $entry['date_excluded'] = $date_out;
             if (isset($entry['is_active']) && !in_array($entry['is_active'], [0, 1, false, true], true)) {
-                return ['error' => __('В списке есть неподходящий статус. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The list contains an invalid status. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             $entry['is_active'] = $date_out === null && (!isset($entry['is_active']) || (bool) $entry['is_active']) ? 1 : 0;
             // Multiple rows with the same displayed name are one name match:
@@ -106,7 +106,7 @@ class CLEM_Registry_Sync {
             $unique[$name] = $entry;
         }
         if (!$unique) {
-            return ['error' => __('Полный список не содержит распознанных записей. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('The full list contains no recognized entries. The previous data was kept.', 'chekazoid-legal-entity-marks')];
         }
         ksort($unique, SORT_STRING);
         $identity = [];
@@ -138,7 +138,7 @@ class CLEM_Registry_Sync {
                     return ['added'=>0, 'updated'=>0, 'skipped'=>$checked['skipped'], 'domains'=>0,
                         'total'=>count($entries), 'removed'=>0, 'same_snapshot'=>true];
                 }
-                return ['error' => __('Источник вернул более старый срез. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The source returned an older snapshot. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             $table = $wpdb->prefix . CLEM_TABLE;
             foreach ([$table, $wpdb->prefix . 'clem_banned_sites', $wpdb->options] as $target) {
@@ -147,7 +147,7 @@ class CLEM_Registry_Sync {
                     'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s', $target
                 ));
                 if (strtolower((string) $engine) !== 'innodb') {
-                    return ['error' => __('Для безопасной сверки таблицы плагина и настроек должны использовать InnoDB. Данные сохранены.', 'chekazoid-legal-entity-marks')];
+                    return ['error' => __('The plugin and options tables must use InnoDB for a safe sync. The previous data was kept.', 'chekazoid-legal-entity-marks')];
                 }
             }
             $generation = wp_generate_password(24, false, false);
@@ -155,7 +155,7 @@ class CLEM_Registry_Sync {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Transaction control must run on the same live connection as the snapshot writes.
             if ($wpdb->query('START TRANSACTION') === false) {
                 $wpdb->suppress_errors($quiet);
-                return ['error' => __('Не удалось начать безопасную сверку. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('A safe sync could not be started. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
             try {
                 $result = $importer->import_verified_entries($checked['entries'], $type, $generation);
@@ -187,7 +187,7 @@ class CLEM_Registry_Sync {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Transaction control must run on the same live connection as the snapshot writes.
                 $wpdb->query('ROLLBACK');
                 self::option_cache_clear($option);
-                return ['error' => __('Не удалось сохранить полный срез. Прежние данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The full snapshot could not be saved. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             } finally {
                 $wpdb->suppress_errors($quiet);
                 clem_plugin()->entities->flush_cache();

@@ -47,7 +47,7 @@ class CLEM_People {
         ];
         if (!clem_plugin()->channel->is_enabled() || !clem_plugin()->channel->has_token()) {
             $state['running'] = false;
-            $state['error'] = __('Для загрузки физических лиц включите канал и укажите его токен.', 'chekazoid-legal-entity-marks');
+            $state['error'] = __('To download the list of individuals, enable the service and enter its token.', 'chekazoid-legal-entity-marks');
         }
         update_option(self::STATE, $state, false);
         if ($state['running']) {
@@ -117,7 +117,7 @@ class CLEM_People {
                 || $state['offset'] + count($entries) > $page['total']
                 || ($state['version'] !== '' && ($state['version'] !== $page['version']
                     || $state['total'] !== $page['total']))) {
-                $this->fail($state, __('Канал вернул несогласованные страницы перечня. Прежние данные сохранены.', 'chekazoid-legal-entity-marks'));
+                $this->fail($state, __('The service returned inconsistent pages of the list. The previous data was kept.', 'chekazoid-legal-entity-marks'));
                 return;
             }
             global $wpdb;
@@ -143,7 +143,7 @@ class CLEM_People {
                 if (!is_array($entry) || !is_string($entry['name'] ?? null)
                     || mb_strlen(trim($entry['name'])) < 3 || mb_strlen($entry['name']) > 500
                     || ($entry['type'] ?? '') !== self::TYPE || empty($entry['is_person'])) {
-                    $this->fail($state, __('Канал вернул неподходящую запись физических лиц. Прежние данные сохранены.', 'chekazoid-legal-entity-marks'));
+                    $this->fail($state, __('The service returned an invalid entry in the list of individuals. The previous data was kept.', 'chekazoid-legal-entity-marks'));
                     return;
                 }
                 $entry = ['name' => trim($entry['name']), 'type' => self::TYPE,
@@ -152,14 +152,14 @@ class CLEM_People {
             }
             unset($entry);
             if (count(array_unique($names)) !== count($names)) {
-                $this->fail($state, __('В странице перечня повторяются ФИО. Загрузите перечень заново.', 'chekazoid-legal-entity-marks'));
+                $this->fail($state, __('A page of the list contains duplicate full names. Download the list again.', 'chekazoid-legal-entity-marks'));
                 return;
             }
             try {
                 $imported = clem_plugin()->importer->import_verified_entries($entries, self::TYPE, $state['generation'], true);
                 if (isset($imported['error'])) { throw new RuntimeException('people page write failed'); }
             } catch (Throwable $error) {
-                $this->fail($state, __('Не удалось сохранить порцию перечня. Прежние статусы сохранены.', 'chekazoid-legal-entity-marks'));
+                $this->fail($state, __('A batch could not be saved. The previous entry statuses were kept.', 'chekazoid-legal-entity-marks'));
                 return;
             }
             $in = implode(',', array_fill(0, count($names), '%s'));
@@ -177,7 +177,7 @@ class CLEM_People {
             )) ;
             /* phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber */
             if ($saved === false || $present !== count($names)) {
-                $this->fail($state, __('Не удалось сохранить порцию перечня. Исключение прежних записей не выполнялось.', 'chekazoid-legal-entity-marks'));
+                $this->fail($state, __('A batch could not be saved. No previous entries were delisted.', 'chekazoid-legal-entity-marks'));
                 return;
             }
             $fresh = get_option(self::STATE, []);
@@ -218,7 +218,7 @@ class CLEM_People {
                 'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s', $target
             ));
             if (strtolower((string) $engine) !== 'innodb') {
-                return ['error' => __('Для безопасной сверки таблицы плагина и настроек должны использовать InnoDB. Данные сохранены.', 'chekazoid-legal-entity-marks')];
+                return ['error' => __('The plugin and options tables must use InnoDB for a safe sync. The previous data was kept.', 'chekazoid-legal-entity-marks')];
             }
         }
         $quiet = $wpdb->suppress_errors(true);
@@ -248,7 +248,7 @@ class CLEM_People {
         } catch (Throwable $error) {
             $wpdb->query('ROLLBACK');
             foreach ([self::SUCCESS, self::STATE, 'alloptions', 'notoptions'] as $key) { wp_cache_delete($key, 'options'); }
-            return ['error' => __('Не удалось завершить полную сверку физических лиц. Прежние статусы сохранены.', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('The list of individuals could not be fully synced. The previous entry statuses were kept.', 'chekazoid-legal-entity-marks')];
         } finally {
             $wpdb->suppress_errors($quiet);
         }

@@ -47,6 +47,33 @@ foreach ($real as $r) {
     eq($r, CLEM_Importer::is_junk_name($r) ? 'мусор' : 'название', 'название');
 }
 
+echo "\n=== сохранённые служебные строки реестра ===\n";
+$law = 'О свободе совести и о религиозных объединениях';
+$legacy = [
+    'id' => 314,
+    'type' => 'extremist',
+    'name' => 'Организация исключена в связи с ликвидацией и запретом деятельности по основаниям, '
+        . 'предусмотренным статьей 14 Федерального закона от 26.09.1997 № 125-ФЗ «' . $law . '»',
+    'aliases' => [$law],
+];
+$settings = ['match_word_forms' => true];
+$article = 'Публикация запрещена статьей 3 Закона «' . $law . '».';
+eq('название закона без ложного совпадения', CLEM_Scanner::match_entity($article, $legacy, $settings), null);
+eq('звёздочка не подтверждает служебную строку',
+    CLEM_Scanner::asterisk_hit($law . '*', $legacy, $settings), null);
+$saved_match = $legacy + ['matched_as' => $law];
+eq('сохранённое совпадение скрывается', CLEM_Scanner::is_current_mention($saved_match, $settings), false);
+
+$organization = ['id' => 315, 'type' => 'extremist', 'name' => 'Международное религиозное объединение «Свидетели Иеговы»'];
+eq('подлинное название находится рядом с названием закона',
+    CLEM_Scanner::match_entity($article . ' В реестре есть ' . $organization['name'] . '.', $organization, $settings) !== null,
+    true);
+
+$manually_added = ['id' => 316, 'type' => 'extremist', 'name' => 'Флаг свободы', 'is_manual' => 1];
+eq('название записи, добавленной вручную, находится',
+    CLEM_Scanner::match_entity('Об организации «Флаг свободы».', $manually_added, $settings)['matched_as'] ?? '',
+    $manually_added['name']);
+
 echo "\n=== свои домены из поля со ссылками (field_6_s) ===\n";
 eq('DOXA: сайт + соцсети',
     CLEM_Importer::extract_own_domains('https://doxa.team/; https://www.instagram.com/doxa_journal/; https://t.me/doxajournal'),

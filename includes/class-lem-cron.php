@@ -13,7 +13,7 @@ class CLEM_Cron {
         if (!isset($schedules['weekly'])) {
             $schedules['weekly'] = [
                 'interval' => WEEK_IN_SECONDS,
-                'display'  => __('Раз в неделю', 'chekazoid-legal-entity-marks'),
+                'display'  => __('Once Weekly', 'chekazoid-legal-entity-marks'),
             ];
         }
         return $schedules;

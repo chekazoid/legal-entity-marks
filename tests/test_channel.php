@@ -60,14 +60,14 @@ $say = static function ($code, $body = '') use ($explain) {
 // Администратор должен различать «не настроено» и «доступ отозван»
 // 401 приходит только от перечня Росфинмониторинга: выгрузки трёх реестров открыты
 $e401 = $say(401, '{"detail":"нужен заголовок Authorization: Bearer <токен>"}');
-eq('401 говорит, что реестру нужен токен', mb_strpos($e401, 'требует токен') !== false, true);
+eq('401 говорит, что реестру нужен токен', mb_strpos($e401, 'requires a token') !== false, true);
 $e403 = $say(403, '{"detail":"токен не признан"}');
-eq('403 говорит о токене',    mb_strpos($e403, 'токен не признан или отозван') !== false, true);
+eq('403 говорит о токене',    mb_strpos($e403, 'the token is invalid or has been revoked') !== false, true);
 eq('403 приводит ответ канала', mb_strpos($e403, 'токен не признан') !== false, true);
 $e404 = $say(404, '{"detail":"нет такого реестра"}');
-eq('404 про отсутствие реестра', mb_strpos($e404, 'нет такого реестра') !== false, true);
+eq('404 про отсутствие реестра', mb_strpos($e404, 'this registry is not available from the service') !== false, true);
 $e429 = $say(429);
-eq('429 про частоту',          mb_strpos($e429, 'слишком частые') !== false, true);
+eq('429 про частоту',          mb_strpos($e429, 'too many requests') !== false, true);
 $e500 = $say(500);
 eq('прочее показывает код',    mb_strpos($e500, '500') !== false, true);
 // Мусор вместо JSON не должен ломать сообщение

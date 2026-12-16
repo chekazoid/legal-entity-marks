@@ -17,7 +17,7 @@
         result.style.display = 'none';
         cancel.style.display = 'inline-block';
         fill.style.width = '0%';
-        status.textContent = __( "Инициализация...", 'chekazoid-legal-entity-marks' );
+        status.textContent = __( "Starting...", 'chekazoid-legal-entity-marks' );
 
         fetch(cfg.ajaxUrl, {
             method: 'POST',
@@ -26,10 +26,10 @@
         })
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            if (!d.success) { status.textContent = __( "Ошибка: ", 'chekazoid-legal-entity-marks' ) + (d.data || __( "Неизвестная", 'chekazoid-legal-entity-marks' )); scanning = false; return; }
+            if (!d.success) { status.textContent = __( "Error: ", 'chekazoid-legal-entity-marks' ) + (d.data || __( "Unknown", 'chekazoid-legal-entity-marks' )); scanning = false; return; }
             processBatch();
         })
-        .catch(function(e) { status.textContent = __( "Ошибка: ", 'chekazoid-legal-entity-marks' ) + e.message; scanning = false; });
+        .catch(function(e) { status.textContent = __( "Error: ", 'chekazoid-legal-entity-marks' ) + e.message; scanning = false; });
     }
 
     function processBatch() {
@@ -42,31 +42,31 @@
         })
         .then(function(r) { return r.json(); })
         .then(function(d) {
-            if (!d.success) { document.getElementById('clem-scan-status').textContent = __( "Ошибка", 'chekazoid-legal-entity-marks' ); scanning = false; return; }
+            if (!d.success) { document.getElementById('clem-scan-status').textContent = __( "Error", 'chekazoid-legal-entity-marks' ); scanning = false; return; }
             var state = d.data;
             var pct = state.total > 0 ? Math.round(state.offset / state.total * 100) : 0;
             document.getElementById('clem-progress-fill').style.width = pct + '%';
             document.getElementById('clem-scan-status').textContent =
-                state.offset + ' / ' + state.total + __( " статей (", 'chekazoid-legal-entity-marks' ) + pct + '%) - ' +
-                state.posts_with_matches + __( " совпадений, ", 'chekazoid-legal-entity-marks' ) + state.total_mentions + __( " упоминаний", 'chekazoid-legal-entity-marks' );
+                state.offset + ' / ' + state.total + __( " articles (", 'chekazoid-legal-entity-marks' ) + pct + '%) - ' +
+                state.posts_with_matches + __( " matches, ", 'chekazoid-legal-entity-marks' ) + state.total_mentions + __( " mentions", 'chekazoid-legal-entity-marks' );
 
             if (state.status === 'complete') {
                 document.getElementById('clem-progress-fill').style.width = '100%';
                 document.getElementById('clem-scan-cancel').style.display = 'none';
                 document.getElementById('clem-scan-result').style.display = 'block';
                 document.getElementById('clem-scan-result-text').textContent =
-                    __( "Сканирование завершено: ", 'chekazoid-legal-entity-marks' ) + state.posts_with_matches + __( " статей с совпадениями, ", 'chekazoid-legal-entity-marks' ) +
-                    state.total_mentions + __( " упоминаний", 'chekazoid-legal-entity-marks' );
+                    __( "Scan complete: ", 'chekazoid-legal-entity-marks' ) + state.posts_with_matches + __( " articles with matches, ", 'chekazoid-legal-entity-marks' ) +
+                    state.total_mentions + __( " mentions", 'chekazoid-legal-entity-marks' );
                 scanning = false;
             } else if (state.status === 'cancelled') {
-                document.getElementById('clem-scan-status').textContent = __( "Отменено.", 'chekazoid-legal-entity-marks' );
+                document.getElementById('clem-scan-status').textContent = __( "Canceled.", 'chekazoid-legal-entity-marks' );
                 document.getElementById('clem-scan-cancel').style.display = 'none';
                 scanning = false;
             } else {
                 setTimeout(processBatch, 100);
             }
         })
-        .catch(function(e) { document.getElementById('clem-scan-status').textContent = __( "Ошибка: ", 'chekazoid-legal-entity-marks' ) + e.message; scanning = false; });
+        .catch(function(e) { document.getElementById('clem-scan-status').textContent = __( "Error: ", 'chekazoid-legal-entity-marks' ) + e.message; scanning = false; });
     }
 
     document.getElementById('clem-scan-all')?.addEventListener('click', function() { startScan('all'); });

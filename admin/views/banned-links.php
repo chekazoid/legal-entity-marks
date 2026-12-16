@@ -10,11 +10,11 @@ $clem_sites = $clem_sites_result['items'];
 $clem_total_pages = (int) ceil($clem_sites_result['total'] / $per_page);
 
 $clem_type_labels = [
-    'inoagent'    => __('иноагент', 'chekazoid-legal-entity-marks'),
-    'extremist'   => __('экстремистская', 'chekazoid-legal-entity-marks'),
-    'terrorist'   => __('террористическая', 'chekazoid-legal-entity-marks'),
-    'undesirable' => __('нежелательная', 'chekazoid-legal-entity-marks'),
-    'manual'      => __('добавлен вручную', 'chekazoid-legal-entity-marks'),
+    'inoagent'    => __('foreign agent', 'chekazoid-legal-entity-marks'),
+    'extremist'   => __('extremist organization', 'chekazoid-legal-entity-marks'),
+    'terrorist'   => __('terrorist organization', 'chekazoid-legal-entity-marks'),
+    'undesirable' => __('undesirable organization', 'chekazoid-legal-entity-marks'),
+    'manual'      => __('added manually', 'chekazoid-legal-entity-marks'),
 ];
 $clem_by_type   = clem_plugin()->banned_sites->count_by_type();
 $clem_site_index = clem_plugin()->banned_sites->get_index();
@@ -68,23 +68,16 @@ foreach ($clem_flagged_posts as $clem_fp) {
 $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
 ?>
 <div class="wrap">
-    <h1><?php echo esc_html__('Ссылки на ресурсы из реестров', 'chekazoid-legal-entity-marks'); ?></h1>
+    <h1><?php echo esc_html__('Links to Listed Resources', 'chekazoid-legal-entity-marks'); ?></h1>
 
     <!-- Секция 1: Реестр доменов -->
     <div class="clem-card" style="margin-bottom:20px">
-        <h2><?php echo esc_html__('Реестр ресурсов', 'chekazoid-legal-entity-marks'); ?></h2>
+        <h2><?php echo esc_html__('Resource Registry', 'chekazoid-legal-entity-marks'); ?></h2>
         <p class="description" style="max-width:820px">
-            <?php echo esc_html__('Ресурсы организаций из реестров. Часть приезжает автоматически: у записей
-            об иноагентах Минюст публикует ссылки на их сайты и аккаунты.
-            Для площадок, где у организации только аккаунт, указывайте ссылку целиком
-            (', 'chekazoid-legal-entity-marks'); ?><code>t.me/doxajournal</code>, <code>youtube.com/@channel</code><?php echo esc_html__('): помечен
-            будет этот аккаунт, а не весь телеграм или YouTube.', 'chekazoid-legal-entity-marks'); ?>
+            <?php echo esc_html__('Resources linked to organizations in the registries. Some links are added automatically from Ministry of Justice records for foreign agents. To list a particular account on a platform, enter its full URL (', 'chekazoid-legal-entity-marks'); ?><code>t.me/doxajournal</code>, <code>youtube.com/@channel</code><?php echo esc_html__('). Only that account will be flagged on platforms such as Telegram or YouTube.', 'chekazoid-legal-entity-marks'); ?>
         </p>
         <p class="description" style="max-width:820px">
-            <strong><?php echo esc_html__('Удаляются из текста не все.', 'chekazoid-legal-entity-marks'); ?></strong> <?php echo esc_html__('Ссылка на ресурс нежелательной
-            организации может толковаться как участие в её деятельности, её убирают.
-            Ссылка на сайт иноагента ничем не запрещена, ей достаточно маркировки,
-            и чистка её не трогает. Список удаляемых реестров задаётся в настройках.', 'chekazoid-legal-entity-marks'); ?>
+            <strong><?php echo esc_html__('Link removal depends on the source registry.', 'chekazoid-legal-entity-marks'); ?></strong> <?php echo esc_html__('A link to an undesirable organization\'s resource can be interpreted as participation in its activities and can be removed. Links to foreign agent sites can be marked and are excluded from cleanup. Choose the registries eligible for removal in Settings.', 'chekazoid-legal-entity-marks'); ?>
         </p>
         <?php if (!empty($clem_by_type)) : ?>
             <p>
@@ -98,27 +91,27 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
         <?php endif; ?>
 
         <p>
-            <button type="button" class="button button-primary" id="clem-add-site"><?php echo esc_html__('Добавить ресурс', 'chekazoid-legal-entity-marks'); ?></button>
-            <button type="button" class="button" id="clem-import-sites"><?php echo esc_html__('Массовый импорт', 'chekazoid-legal-entity-marks'); ?></button>
-            <span style="margin-left:10px;color:#666"><?php echo esc_html__('Всего ресурсов:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html(number_format_i18n($clem_sites_result['total'])); ?></strong></span>
+            <button type="button" class="button button-primary" id="clem-add-site"><?php echo esc_html__('Add Resource', 'chekazoid-legal-entity-marks'); ?></button>
+            <button type="button" class="button" id="clem-import-sites"><?php echo esc_html__('Bulk Import', 'chekazoid-legal-entity-marks'); ?></button>
+            <span style="margin-left:10px;color:#666"><?php echo esc_html__('Total resources:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html(number_format_i18n($clem_sites_result['total'])); ?></strong></span>
         </p>
 
         <form method="get" style="margin:12px 0">
             <input type="hidden" name="page" value="clem-banned-links">
-            <label class="screen-reader-text" for="clem-site-search"><?php echo esc_html__('Найти ресурс', 'chekazoid-legal-entity-marks'); ?></label>
+            <label class="screen-reader-text" for="clem-site-search"><?php echo esc_html__('Search Resources', 'chekazoid-legal-entity-marks'); ?></label>
             <input type="search" id="clem-site-search" name="s" value="<?php echo esc_attr($search); ?>">
-            <?php submit_button(__('Найти ресурс', 'chekazoid-legal-entity-marks'), 'secondary', '', false); ?>
+            <?php submit_button(__('Search Resources', 'chekazoid-legal-entity-marks'), 'secondary', '', false); ?>
         </form>
         <?php if (!empty($clem_sites)) : ?>
         <table class="wp-list-table widefat fixed striped" style="margin-top:10px">
             <thead>
                 <tr>
                     <th style="width:40px">ID</th>
-                    <th><?php echo esc_html__('Ресурс', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:130px"><?php echo esc_html__('Реестр', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th><?php echo esc_html__('Название организации', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:140px"><?php echo esc_html__('Добавлен', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:140px"><?php echo esc_html__('Действия', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th><?php echo esc_html__('Resource', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:130px"><?php echo esc_html__('Registry', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th><?php echo esc_html__('Organization Name', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:140px"><?php echo esc_html__('Date Added', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:140px"><?php echo esc_html__('Actions', 'chekazoid-legal-entity-marks'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -133,16 +126,16 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
                     <td>
                         <?php echo esc_html($clem_type_labels[$clem_site_type ?: 'manual'] ?? $clem_site_type); ?>
                         <?php if (!clem_plugin()->banned_sites->is_removable($clem_site_type)) : ?>
-                            <br><span style="color:#777;font-size:11px"><?php echo esc_html__('не удаляется', 'chekazoid-legal-entity-marks'); ?></span>
+                            <br><span style="color:#777;font-size:11px"><?php echo esc_html__('excluded from cleanup', 'chekazoid-legal-entity-marks'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td><?php echo esc_html($clem_site['label']); ?></td>
                     <td><?php echo esc_html($clem_site['added_at'] ? date_i18n('d.m.Y', strtotime($clem_site['added_at'])) : ''); ?></td>
                     <td>
                         <button type="button" class="button button-small clem-edit-site"
-                                data-site="<?php echo esc_attr(wp_json_encode($clem_site)); ?>"><?php echo esc_html__('Изменить', 'chekazoid-legal-entity-marks'); ?></button>
+                                data-site="<?php echo esc_attr(wp_json_encode($clem_site)); ?>"><?php echo esc_html__('Edit', 'chekazoid-legal-entity-marks'); ?></button>
                         <button type="button" class="button button-small button-link-delete clem-delete-site"
-                                data-id="<?php echo esc_attr($clem_site['id']); ?>"><?php echo esc_html__('Удалить', 'chekazoid-legal-entity-marks'); ?></button>
+                                data-id="<?php echo esc_attr($clem_site['id']); ?>"><?php echo esc_html__('Delete', 'chekazoid-legal-entity-marks'); ?></button>
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -157,21 +150,21 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
             </div></div>
         <?php endif; ?>
         <?php else : ?>
-        <p><?php echo esc_html__('Ресурсы не найдены. Измените поиск или добавьте записи вручную.', 'chekazoid-legal-entity-marks'); ?></p>
+        <p><?php echo esc_html__('No resources found. Adjust your search or add entries manually.', 'chekazoid-legal-entity-marks'); ?></p>
         <?php endif; ?>
     </div>
 
     <!-- Секция 2: Сканер ссылок -->
     <div class="clem-card" style="margin-bottom:20px">
-        <h2><?php echo esc_html__('Сканер ссылок', 'chekazoid-legal-entity-marks'); ?></h2>
+        <h2><?php echo esc_html__('Link Scanner', 'chekazoid-legal-entity-marks'); ?></h2>
         <p class="description">
-            <?php echo esc_html__('Сканирует все опубликованные статьи и отмечает ссылки на ресурсы организаций из реестров.', 'chekazoid-legal-entity-marks'); ?>
+            <?php echo esc_html__('Scans all published articles and flags links to resources from the registries.', 'chekazoid-legal-entity-marks'); ?>
         </p>
 
         <p>
             <button type="button" class="button button-primary button-hero" id="clem-link-scan-all"
                     <?php echo empty($clem_sites) ? 'disabled' : ''; ?>>
-                <?php echo esc_html__('Сканировать все статьи', 'chekazoid-legal-entity-marks'); ?>
+                <?php echo esc_html__('Scan All Articles', 'chekazoid-legal-entity-marks'); ?>
             </button>
         </p>
 
@@ -181,7 +174,7 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
             </div>
             <p id="clem-link-scan-status" class="description"></p>
             <p>
-                <button type="button" class="button" id="clem-link-scan-cancel" style="display:none"><?php echo esc_html__('Отменить', 'chekazoid-legal-entity-marks'); ?></button>
+                <button type="button" class="button" id="clem-link-scan-cancel" style="display:none"><?php echo esc_html__('Cancel Scan', 'chekazoid-legal-entity-marks'); ?></button>
             </p>
         </div>
 
@@ -196,7 +189,7 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
             <p>
                 <?php printf(
                     /* translators: 1: scan date, 2: articles with links, 3: total links. */
-                    esc_html__('Последний скан: %1$s - %2$d статей со ссылками, %3$d ссылок всего', 'chekazoid-legal-entity-marks'),
+                    esc_html__('Last scan on %1$s found %3$d links across %2$d articles', 'chekazoid-legal-entity-marks'),
                     esc_html($clem_scan_state['finished_at'] ?? $clem_scan_state['started_at']),
                     (int) $clem_scan_state['posts_with_links'],
                     (int) $clem_scan_state['total_links']
@@ -214,15 +207,12 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
     $clem_removable_posts = count(array_unique(array_column($clem_removable_rows, 'post_id')));
     ?>
     <div class="clem-card">
-        <h2><?php echo esc_html__('Найденные ссылки на ресурсы из реестров', 'chekazoid-legal-entity-marks'); ?></h2>
+        <h2><?php echo esc_html__('Links Found to Listed Resources', 'chekazoid-legal-entity-marks'); ?></h2>
         <p>
-            <?php echo esc_html__('Найдено', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_total_flagged_links); ?></strong> <?php echo esc_html__('ссылок
-            в', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_total_flagged_posts); ?></strong> <?php echo esc_html__('статьях.
-            Из них подлежат удалению:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_removable_links); ?></strong>
-            <?php echo esc_html__('в', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_removable_posts); ?> <?php echo esc_html__('статьях.', 'chekazoid-legal-entity-marks'); ?>
+            <?php echo esc_html__('Found', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_total_flagged_links); ?></strong> <?php echo esc_html__('links in', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_total_flagged_posts); ?></strong> <?php echo esc_html__('articles. Eligible for removal:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo esc_html($clem_removable_links); ?></strong>
+            <?php echo esc_html__('in', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_removable_posts); ?> <?php echo esc_html__('articles.', 'chekazoid-legal-entity-marks'); ?>
             <?php if ($clem_removable_links < $clem_total_flagged_links) : ?>
-                <?php echo esc_html__('Остальные - ресурсы иноагентов, ссылаться на них не запрещено,
-                чистка их не тронет.', 'chekazoid-legal-entity-marks'); ?>
+                <?php echo esc_html__('The remaining links point to foreign agent resources and are excluded from cleanup.', 'chekazoid-legal-entity-marks'); ?>
             <?php endif; ?>
         </p>
 
@@ -230,7 +220,7 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
         <p>
             <button type="button" class="button clem-button-danger button-hero" id="clem-remove-all-links"
                     data-links="<?php echo esc_attr($clem_removable_links); ?>" data-posts="<?php echo esc_attr($clem_removable_posts); ?>">
-                <?php echo esc_html__('Удалить ссылки, подлежащие удалению (', 'chekazoid-legal-entity-marks'); ?><?php echo esc_html($clem_removable_links); ?>)
+                <?php echo esc_html__('Remove Eligible Links (', 'chekazoid-legal-entity-marks'); ?><?php echo esc_html($clem_removable_links); ?>)
             </button>
         </p>
         <?php endif; ?>
@@ -251,12 +241,12 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
         <table class="wp-list-table widefat fixed striped" style="margin-top:15px" id="clem-results-table">
             <thead>
                 <tr>
-                    <th style="width:250px"><?php echo esc_html__('Статья', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th><?php echo esc_html__('URL ссылки', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:200px"><?php echo esc_html__('Текст ссылки', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:150px"><?php echo esc_html__('Совпавший ресурс', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:120px"><?php echo esc_html__('Реестр', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:120px"><?php echo esc_html__('Действие', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:250px"><?php echo esc_html__('Article', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th><?php echo esc_html__('Link URL', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:200px"><?php echo esc_html__('Link Text', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:150px"><?php echo esc_html__('Matching Resource', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:120px"><?php echo esc_html__('Registry', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:120px"><?php echo esc_html__('Action', 'chekazoid-legal-entity-marks'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -280,13 +270,13 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
                     <td>
                         <?php echo esc_html($clem_type_labels[$clem_row['registry'] ?: 'manual'] ?? $clem_row['registry']); ?>
                         <?php if (!$clem_row['removable']) : ?>
-                            <br><span style="color:#777;font-size:11px"><?php echo esc_html__('не удаляется', 'chekazoid-legal-entity-marks'); ?></span>
+                            <br><span style="color:#777;font-size:11px"><?php echo esc_html__('excluded from cleanup', 'chekazoid-legal-entity-marks'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td>
                         <?php if ($clem_is_first) : ?>
                         <button type="button" class="button button-small clem-remove-post-links"
-                                data-post-id="<?php echo esc_attr($clem_row['post_id']); ?>"><?php echo esc_html__('Удалить ссылки', 'chekazoid-legal-entity-marks'); ?></button>
+                                data-post-id="<?php echo esc_attr($clem_row['post_id']); ?>"><?php echo esc_html__('Remove Links', 'chekazoid-legal-entity-marks'); ?></button>
                         <?php endif; ?>
                     </td>
                 </tr>
@@ -296,8 +286,8 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
     </div>
     <?php elseif ($clem_scan_state && $clem_scan_state['status'] === 'complete') : ?>
     <div class="clem-card">
-        <h2><?php echo esc_html__('Результаты', 'chekazoid-legal-entity-marks'); ?></h2>
-        <p><?php echo esc_html__('Ссылок на ресурсы из реестров не найдено.', 'chekazoid-legal-entity-marks'); ?></p>
+        <h2><?php echo esc_html__('Results', 'chekazoid-legal-entity-marks'); ?></h2>
+        <p><?php echo esc_html__('No links to listed resources were found.', 'chekazoid-legal-entity-marks'); ?></p>
     </div>
     <?php endif; ?>
 </div>
@@ -305,44 +295,41 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
 <!-- Модалка: добавить/редактировать домен -->
 <div id="clem-site-modal" class="clem-modal" style="display:none">
     <div class="clem-modal-content">
-        <h2 id="clem-site-modal-title"><?php echo esc_html__('Добавить домен', 'chekazoid-legal-entity-marks'); ?></h2>
+        <h2 id="clem-site-modal-title"><?php echo esc_html__('Add Domain', 'chekazoid-legal-entity-marks'); ?></h2>
         <input type="hidden" id="clem-site-id" value="0">
         <table class="form-table">
             <tr>
-                <th><label for="clem-site-domain"><?php echo esc_html__('Домен или аккаунт', 'chekazoid-legal-entity-marks'); ?></label></th>
+                <th><label for="clem-site-domain"><?php echo esc_html__('Domain or Account', 'chekazoid-legal-entity-marks'); ?></label></th>
                 <td>
-                    <input type="text" id="clem-site-domain" class="regular-text" placeholder="<?php echo esc_attr__('example.org или t.me/doxajournal', 'chekazoid-legal-entity-marks'); ?>" required>
+                    <input type="text" id="clem-site-domain" class="regular-text" placeholder="<?php echo esc_attr__('example.org or t.me/doxajournal', 'chekazoid-legal-entity-marks'); ?>" required>
                     <p class="description">
-                        <?php echo esc_html__('Можно указать URL целиком. Для обычного сайта помечается весь домен,
-                        для телеграма, YouTube и соцсетей - только указанный аккаунт.', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('You can enter a full URL. For websites, the whole domain is flagged. For Telegram, YouTube, and other social platforms, only the specific account is flagged.', 'chekazoid-legal-entity-marks'); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th><label for="clem-site-registry"><?php echo esc_html__('Реестр', 'chekazoid-legal-entity-marks'); ?></label></th>
+                <th><label for="clem-site-registry"><?php echo esc_html__('Registry', 'chekazoid-legal-entity-marks'); ?></label></th>
                 <td>
                     <select id="clem-site-registry">
-                        <option value=""><?php echo esc_html__('Не указан', 'chekazoid-legal-entity-marks'); ?></option>
-                        <option value="inoagent"><?php echo esc_html__('Иностранные агенты', 'chekazoid-legal-entity-marks'); ?></option>
-                        <option value="extremist"><?php echo esc_html__('Экстремистские организации', 'chekazoid-legal-entity-marks'); ?></option>
-                        <option value="terrorist"><?php echo esc_html__('Террористические организации', 'chekazoid-legal-entity-marks'); ?></option>
-                        <option value="undesirable"><?php echo esc_html__('Нежелательные организации', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value=""><?php echo esc_html__('Unspecified', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value="inoagent"><?php echo esc_html__('Foreign Agents', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value="extremist"><?php echo esc_html__('Extremist Organizations', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value="terrorist"><?php echo esc_html__('Terrorist Organizations', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value="undesirable"><?php echo esc_html__('Undesirable Organizations', 'chekazoid-legal-entity-marks'); ?></option>
                     </select>
                     <p class="description">
-                        <?php echo esc_html__('От реестра зависит, убирать ли такие ссылки из текста.
-                        Без указания ссылки на домен считаются подлежащими удалению: раз внесли руками,
-                        значит, ссылаться на него не собираетесь.', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('The selected registry determines whether links can be removed. If you add a domain without selecting a registry, links to it are eligible for removal.', 'chekazoid-legal-entity-marks'); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th><label for="clem-site-label"><?php echo esc_html__('Название организации', 'chekazoid-legal-entity-marks'); ?></label></th>
+                <th><label for="clem-site-label"><?php echo esc_html__('Organization Name', 'chekazoid-legal-entity-marks'); ?></label></th>
                 <td><input type="text" id="clem-site-label" class="regular-text"></td>
             </tr>
         </table>
         <p>
-            <button type="button" class="button button-primary" id="clem-save-site"><?php echo esc_html__('Сохранить', 'chekazoid-legal-entity-marks'); ?></button>
-            <button type="button" class="button" id="clem-cancel-site"><?php echo esc_html__('Отмена', 'chekazoid-legal-entity-marks'); ?></button>
+            <button type="button" class="button button-primary" id="clem-save-site"><?php echo esc_html__('Save', 'chekazoid-legal-entity-marks'); ?></button>
+            <button type="button" class="button" id="clem-cancel-site"><?php echo esc_html__('Cancel', 'chekazoid-legal-entity-marks'); ?></button>
             <span id="clem-site-status-msg" class="clem-inline-status"></span>
         </p>
     </div>
@@ -351,13 +338,13 @@ $clem_scan_state = get_transient(CLEM_Link_Scanner::SCAN_STATE_KEY);
 <!-- Модалка: массовый импорт -->
 <div id="clem-import-modal" class="clem-modal" style="display:none">
     <div class="clem-modal-content">
-        <h2><?php echo esc_html__('Массовый импорт доменов', 'chekazoid-legal-entity-marks'); ?></h2>
-        <p class="description"><?php echo esc_html__('По одному домену на строку. Формат:', 'chekazoid-legal-entity-marks'); ?> <code><?php echo esc_html__('домен | Название организации', 'chekazoid-legal-entity-marks'); ?></code> <?php echo esc_html__('(название необязательно).', 'chekazoid-legal-entity-marks'); ?></p>
-        <textarea id="clem-import-domains" rows="10" class="large-text" placeholder="<?php echo esc_attr__('example.org | Организация X
+        <h2><?php echo esc_html__('Bulk Import Domains', 'chekazoid-legal-entity-marks'); ?></h2>
+        <p class="description"><?php echo esc_html__('Enter one domain per line. Use this format:', 'chekazoid-legal-entity-marks'); ?> <code><?php echo esc_html__('domain | Organization Name', 'chekazoid-legal-entity-marks'); ?></code> <?php echo esc_html__('(the name is optional).', 'chekazoid-legal-entity-marks'); ?></p>
+        <textarea id="clem-import-domains" rows="10" class="large-text" placeholder="<?php echo esc_attr__('example.org | Organization X
 another-site.com', 'chekazoid-legal-entity-marks'); ?>"></textarea>
         <p>
-            <button type="button" class="button button-primary" id="clem-do-import"><?php echo esc_html__('Импортировать', 'chekazoid-legal-entity-marks'); ?></button>
-            <button type="button" class="button" id="clem-cancel-import"><?php echo esc_html__('Отмена', 'chekazoid-legal-entity-marks'); ?></button>
+            <button type="button" class="button button-primary" id="clem-do-import"><?php echo esc_html__('Import', 'chekazoid-legal-entity-marks'); ?></button>
+            <button type="button" class="button" id="clem-cancel-import"><?php echo esc_html__('Cancel', 'chekazoid-legal-entity-marks'); ?></button>
             <span id="clem-import-status-msg" class="clem-inline-status"></span>
         </p>
     </div>

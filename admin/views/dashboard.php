@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
 <div class="wrap">
-    <h1><?php echo esc_html__('Маркировка иноагентов и запрещённых организаций', 'chekazoid-legal-entity-marks'); ?></h1>
+    <h1><?php echo esc_html__('Marking for Foreign Agents and Listed Organizations', 'chekazoid-legal-entity-marks'); ?></h1>
 
     <?php
     $clem_rescan_state  = clem_plugin()->rescan->status();
@@ -17,38 +17,33 @@
     ?>
         <div class="notice notice-info inline" style="margin:0 0 16px">
             <p>
-                <strong><?php echo esc_html__('Идёт проверка архива после обновления реестров.', 'chekazoid-legal-entity-marks'); ?></strong>
-                <?php echo esc_html__('Просмотрено', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_rescan_state['offset']; ?>
-                <?php echo esc_html__('из', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_rescan_state['total']; ?>
+                <strong><?php echo esc_html__('Scanning the archive after a registry update.', 'chekazoid-legal-entity-marks'); ?></strong>
+                <?php echo esc_html__('Reviewed', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_rescan_state['offset']; ?>
+                <?php echo esc_html__('of', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_rescan_state['total']; ?>
                 (<?php echo (int) $clem_rescan_state['percent']; ?>%).
                 <?php if ($clem_cron_off) : ?>
-                    <br><strong><?php echo esc_html__('Планировщик не подаёт признаков жизни', 'chekazoid-legal-entity-marks'); ?></strong><?php echo esc_html__(': задачи
-                    не выполнялись больше двух часов. Запустите проверку кнопкой ниже
-                    или настройте системный cron на выполнение задач WordPress.', 'chekazoid-legal-entity-marks'); ?>
+                    <br><strong><?php echo esc_html__('The scheduler may be stalled', 'chekazoid-legal-entity-marks'); ?></strong><?php echo esc_html__(': no jobs have run in more than two hours. Start the scan below or configure system cron to run WordPress jobs.', 'chekazoid-legal-entity-marks'); ?>
                 <?php elseif ($clem_next_run) : ?>
-                    <?php echo esc_html__('Следующая порция:', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html(date_i18n('H:i:s', $clem_next_run + (int) (get_option('gmt_offset') * HOUR_IN_SECONDS))); ?><?php echo esc_html__('.
-                    Работа идёт частями в фоне, страницу можно закрыть.', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Next batch:', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html(date_i18n('H:i:s', $clem_next_run + (int) (get_option('gmt_offset') * HOUR_IN_SECONDS))); ?><?php echo esc_html__('. The scan runs in the background. You can close this page.', 'chekazoid-legal-entity-marks'); ?>
                     <?php if ($clem_cron_last) : ?>
-                        <?php echo esc_html__('Планировщик работает, последняя задача:', 'chekazoid-legal-entity-marks'); ?>
-                        <?php echo esc_html(human_time_diff($clem_cron_last) . __(' назад', 'chekazoid-legal-entity-marks')); ?>.
+                        <?php echo esc_html__('The scheduler is running. Last job:', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html(human_time_diff($clem_cron_last) . __(' ago', 'chekazoid-legal-entity-marks')); ?>.
                     <?php endif; ?>
                 <?php else : ?>
-                    <?php echo esc_html__('Задача в расписании не найдена, запустите проверку вручную.', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('No scheduled job was found. Start the scan manually.', 'chekazoid-legal-entity-marks'); ?>
                 <?php endif; ?>
                 <?php
                 // Попытки идут, а счётчик стоит: запуск не доживает до конца.
                 // Чаще всего это нехватка памяти на большом материале
                 $clem_attempts = (int) ($clem_rescan_state['attempts'] ?? 0);
                 if ($clem_attempts >= 3 && (int) $clem_rescan_state['offset'] === 0) : ?>
-                    <br><strong><?php echo esc_html__('Попыток было', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_attempts); ?><?php echo esc_html__(', а прогресса нет.', 'chekazoid-legal-entity-marks'); ?></strong>
-                    <?php echo esc_html__('Похоже, проверка обрывается на первой же порции: обычно это нехватка
-                    памяти. Помогает увеличение', 'chekazoid-legal-entity-marks'); ?> <code>WP_MEMORY_LIMIT</code><?php echo esc_html__(', а до того
-                    маркировка продолжает работать по прежним результатам.', 'chekazoid-legal-entity-marks'); ?>
+                    <br><strong><?php echo esc_html__('Attempts:', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_attempts); ?><?php echo esc_html__(', with no progress.', 'chekazoid-legal-entity-marks'); ?></strong>
+                    <?php echo esc_html__('The scan appears to stop at the first batch, usually due to insufficient memory. Try increasing', 'chekazoid-legal-entity-marks'); ?> <code>WP_MEMORY_LIMIT</code><?php echo esc_html__('. Marking continues to use the previous scan results in the meantime.', 'chekazoid-legal-entity-marks'); ?>
                 <?php endif; ?>
             </p>
             <p>
                 <button type="button" class="button button-primary" id="clem-btn-rescan">
-                    <?php echo esc_html__('Проверить архив сейчас', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Scan Archive Now', 'chekazoid-legal-entity-marks'); ?>
                 </button>
                 <span id="clem-rescan-status" class="clem-inline-status"></span>
             </p>
@@ -60,39 +55,37 @@
         && ($clem_update_report['trigger'] ?? '') !== 'registry-update') : ?>
         <div class="notice notice-success inline" style="margin:0 0 16px">
             <p>
-                <strong><?php echo esc_html__('Проверка архива завершена', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_update_report['at']); ?>.</strong>
-                <?php echo esc_html__('Просмотрено материалов:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['posts_scanned']; ?><?php echo esc_html__(',
-                из них с упоминаниями:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_matches']; ?>.
+                <strong><?php echo esc_html__('Archive scan completed', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_update_report['at']); ?>.</strong>
+                <?php echo esc_html__('Posts reviewed:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['posts_scanned']; ?><?php echo esc_html__(', with mentions in:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_matches']; ?>.
                 <?php if ((int) $clem_update_report['links'] > 0) : ?>
-                    <?php echo esc_html__('Ссылок на ресурсы из реестров:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['links']; ?>
-                    <?php echo esc_html__('в', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_links']; ?> <?php echo esc_html__('материалах.', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Links to listed resources found in:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['links']; ?>
+                    <?php echo esc_html__('in', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_links']; ?> <?php echo esc_html__('posts.', 'chekazoid-legal-entity-marks'); ?>
                 <?php endif; ?>
-                <br><?php echo esc_html__('Кого принесло очередным обновлением реестров, будет показано здесь же
-                после ближайшего обновления.', 'chekazoid-legal-entity-marks'); ?>
+                <br><?php echo esc_html__('New mentions found after the next registry update will appear here.', 'chekazoid-legal-entity-marks'); ?>
             </p>
         </div>
     <?php elseif (!empty($clem_update_report['at'])) : ?>
         <div class="notice notice-<?php echo (int) $clem_update_report['mentioned'] > 0 ? 'warning' : 'success'; ?> inline"
              style="margin:0 0 16px">
             <p>
-                <strong><?php echo esc_html__('Проверка архива завершена', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_update_report['at']); ?>.</strong>
-                <?php echo esc_html__('Новых записей в реестрах:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['new_entities']; ?>.
+                <strong><?php echo esc_html__('Archive scan completed', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_update_report['at']); ?>.</strong>
+                <?php echo esc_html__('New registry entries:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['new_entities']; ?>.
                 <?php if ((int) $clem_update_report['mentioned'] > 0) : ?>
-                    <?php echo esc_html__('Из них встречаются на сайте:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo (int) $clem_update_report['mentioned']; ?></strong>
-                    <?php echo esc_html__('в', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['mentioned_in']; ?> <?php echo esc_html__('материалах.', 'chekazoid-legal-entity-marks'); ?>
-                    <a href="<?php echo esc_url($clem_report_url); ?>"><?php echo esc_html__('Посмотреть', 'chekazoid-legal-entity-marks'); ?></a>
+                    <?php echo esc_html__('Mentioned on this site:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo (int) $clem_update_report['mentioned']; ?></strong>
+                    <?php echo esc_html__('in', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['mentioned_in']; ?> <?php echo esc_html__('posts.', 'chekazoid-legal-entity-marks'); ?>
+                    <a href="<?php echo esc_url($clem_report_url); ?>"><?php echo esc_html__('View', 'chekazoid-legal-entity-marks'); ?></a>
                 <?php else : ?>
-                    <?php echo esc_html__('В материалах сайта ни одна из них не встречается.', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('None of the new entries appear in the site\'s articles.', 'chekazoid-legal-entity-marks'); ?>
                 <?php endif; ?>
                 <?php if (!empty($clem_update_report['names'])) : ?>
-                    <br><span style="color:#666"><?php echo esc_html__('Новички:', 'chekazoid-legal-entity-marks'); ?>
+                    <br><span style="color:#666"><?php echo esc_html__('New entries:', 'chekazoid-legal-entity-marks'); ?>
                     <?php echo esc_html(implode(', ', array_slice($clem_update_report['names'], 0, 5))); ?><?php
-                        echo count($clem_update_report['names']) > 5 ? esc_html__(' и другие', 'chekazoid-legal-entity-marks') : ''; ?></span>
+                        echo count($clem_update_report['names']) > 5 ? esc_html__(' and others', 'chekazoid-legal-entity-marks') : ''; ?></span>
                 <?php endif; ?>
                 <?php if ((int) $clem_update_report['links'] > 0) : ?>
-                    <br><?php echo esc_html__('Ссылок на ресурсы из реестров:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo (int) $clem_update_report['links']; ?></strong>
-                    <?php echo esc_html__('в', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_links']; ?> <?php echo esc_html__('материалах.', 'chekazoid-legal-entity-marks'); ?>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=clem-banned-links')); ?>"><?php echo esc_html__('Посмотреть', 'chekazoid-legal-entity-marks'); ?></a>
+                    <br><?php echo esc_html__('Links to listed resources found in:', 'chekazoid-legal-entity-marks'); ?> <strong><?php echo (int) $clem_update_report['links']; ?></strong>
+                    <?php echo esc_html__('in', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_update_report['with_links']; ?> <?php echo esc_html__('posts.', 'chekazoid-legal-entity-marks'); ?>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=clem-banned-links')); ?>"><?php echo esc_html__('View', 'chekazoid-legal-entity-marks'); ?></a>
                 <?php endif; ?>
             </p>
         </div>
@@ -101,8 +94,8 @@
     <div class="clem-dashboard-grid">
         <?php
         $clem_counts     = clem_plugin()->entities->count_by_type();
-        $clem_last_fetch = get_option('clem_last_fetch_time', __('никогда', 'chekazoid-legal-entity-marks'));
-        $clem_version    = get_option('clem_list_version', __('не задана', 'chekazoid-legal-entity-marks'));
+        $clem_last_fetch = get_option('clem_last_fetch_time', __('never', 'chekazoid-legal-entity-marks'));
+        $clem_version    = get_option('clem_list_version', __('not set', 'chekazoid-legal-entity-marks'));
         $error      = get_option('clem_last_fetch_error', '');
 
         global $wpdb;
@@ -124,23 +117,23 @@
         ?>
 
         <div class="clem-card">
-            <h2><?php echo esc_html__('Реестры', 'chekazoid-legal-entity-marks'); ?></h2>
+            <h2><?php echo esc_html__('Registries', 'chekazoid-legal-entity-marks'); ?></h2>
             <table class="widefat striped">
                 <thead>
                     <tr>
-                        <th><?php echo esc_html__('Тип', 'chekazoid-legal-entity-marks'); ?></th>
-                        <th><?php echo esc_html__('Активных', 'chekazoid-legal-entity-marks'); ?></th>
-                        <th><?php echo esc_html__('Исключённых', 'chekazoid-legal-entity-marks'); ?></th>
+                        <th><?php echo esc_html__('Type', 'chekazoid-legal-entity-marks'); ?></th>
+                        <th><?php echo esc_html__('Active', 'chekazoid-legal-entity-marks'); ?></th>
+                        <th><?php echo esc_html__('Delisted', 'chekazoid-legal-entity-marks'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php
                     $clem_types = [
-                        'inoagent'    => __('Иностранные агенты', 'chekazoid-legal-entity-marks'),
-                        'extremist'   => __('Экстремистские орг.', 'chekazoid-legal-entity-marks'),
-                        'terrorist'   => __('Террористические орг.', 'chekazoid-legal-entity-marks'),
-                        'undesirable' => __('Нежелательные орг.', 'chekazoid-legal-entity-marks'),
-                        'fedsfm_person' => __('Физлица: Росфинмониторинг', 'chekazoid-legal-entity-marks'),
+                        'inoagent'    => __('Foreign Agents', 'chekazoid-legal-entity-marks'),
+                        'extremist'   => __('Extremist Orgs.', 'chekazoid-legal-entity-marks'),
+                        'terrorist'   => __('Terrorist Orgs.', 'chekazoid-legal-entity-marks'),
+                        'undesirable' => __('Undesirable Orgs.', 'chekazoid-legal-entity-marks'),
+                        'fedsfm_person' => __('Individuals (Rosfinmonitoring)', 'chekazoid-legal-entity-marks'),
                     ];
                     $clem_total_active = 0;
                     foreach ($clem_types as $clem_key => $clem_label) :
@@ -155,7 +148,7 @@
                         </tr>
                     <?php endforeach; ?>
                     <tr>
-                        <td><strong><?php echo esc_html__('Итого', 'chekazoid-legal-entity-marks'); ?></strong></td>
+                        <td><strong><?php echo esc_html__('Total', 'chekazoid-legal-entity-marks'); ?></strong></td>
                         <td><strong><?php echo esc_html($clem_total_active); ?></strong></td>
                         <td></td>
                     </tr>
@@ -164,43 +157,42 @@
         </div>
 
         <div class="clem-card">
-            <h2><?php echo esc_html__('Статус', 'chekazoid-legal-entity-marks'); ?></h2>
+            <h2><?php echo esc_html__('Status', 'chekazoid-legal-entity-marks'); ?></h2>
             <ul class="clem-status-list">
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Статей с маркировкой:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Articles with marks:', 'chekazoid-legal-entity-marks'); ?></span>
                     <strong><?php echo esc_html($clem_marked_posts); ?></strong>
                 </li>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Ресурсов в реестре:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Listed resources:', 'chekazoid-legal-entity-marks'); ?></span>
                     <strong><?php echo esc_html($clem_banned_sites_count); ?></strong>
                 </li>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Статей со ссылками на них:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Articles linking to listed resources:', 'chekazoid-legal-entity-marks'); ?></span>
                     <strong><?php echo esc_html($clem_banned_links_posts); ?></strong>
                     <?php if ($clem_removable_posts !== $clem_banned_links_posts) : ?>
-                        <span style="color:#777"><?php echo esc_html__(', из них подлежат чистке:', 'chekazoid-legal-entity-marks'); ?>
+                        <span style="color:#777"><?php echo esc_html__(', with links eligible for removal:', 'chekazoid-legal-entity-marks'); ?>
                         <?php echo (int) $clem_removable_posts; ?></span>
                     <?php endif; ?>
                 </li>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Версия списков:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Registry version:', 'chekazoid-legal-entity-marks'); ?></span>
                     <code><?php echo esc_html($clem_version); ?></code>
                 </li>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Последнее обновление:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Last updated:', 'chekazoid-legal-entity-marks'); ?></span>
                     <?php echo esc_html($clem_last_fetch); ?>
                 </li>
                 <?php
                 $clem_health = (array) get_option('clem_channel_health', []);
                 if (!empty($clem_health['checked_at'])) : ?>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Канал реестров:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Registry service:', 'chekazoid-legal-entity-marks'); ?></span>
                     <?php if (!empty($clem_health['ok'])) : ?>
-                        <?php echo esc_html__('доступен', 'chekazoid-legal-entity-marks'); ?><?php if (!empty($clem_health['last_snapshot'])) : ?><?php echo esc_html__(',
-                        срез от', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html(date_i18n('d.m.Y',
+                        <?php echo esc_html__('available', 'chekazoid-legal-entity-marks'); ?><?php if (!empty($clem_health['last_snapshot'])) : ?><?php echo esc_html__(', snapshot from', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html(date_i18n('d.m.Y',
                             strtotime($clem_health['last_snapshot']))); ?><?php endif; ?>
                     <?php else : ?>
-                        <span style="color:#b32d2e"><?php echo esc_html__('недоступен', 'chekazoid-legal-entity-marks'); ?></span>
+                        <span style="color:#b32d2e"><?php echo esc_html__('unavailable', 'chekazoid-legal-entity-marks'); ?></span>
                         <?php echo esc_html($clem_health['error']); ?>
                     <?php endif; ?>
                 </li>
@@ -209,16 +201,15 @@
                     $clem_people_state = (array) get_option(CLEM_People::STATE, []);
                     $clem_people_success = (array) get_option(CLEM_People::SUCCESS, []); ?>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Физлица Росфинмониторинга:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Rosfinmonitoring list of individuals:', 'chekazoid-legal-entity-marks'); ?></span>
                     <?php if (!empty($clem_people_state['error'])) : ?>
                         <span class="clem-error"><?php echo esc_html($clem_people_state['error']); ?></span>
                     <?php elseif (!empty($clem_people_state['running'])) : ?>
-                        <?php echo esc_html__('загружаются в фоне:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_people_state['offset']; ?> <?php echo esc_html__('из', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_people_state['total']; ?> <?php echo esc_html__('ФИО', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('loading in the background:', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_people_state['offset']; ?> <?php echo esc_html__('of', 'chekazoid-legal-entity-marks'); ?> <?php echo (int) $clem_people_state['total']; ?> <?php echo esc_html__('full names', 'chekazoid-legal-entity-marks'); ?>
                     <?php elseif (!empty($clem_people_success['synced_at'])) : ?>
-                        <?php echo esc_html__('загружены', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_people_success['synced_at']); ?><?php echo esc_html__(',
-                        срез от', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_people_success['fetched_at']); ?>
+                        <?php echo esc_html__('loaded', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_people_success['synced_at']); ?><?php echo esc_html__(', snapshot from', 'chekazoid-legal-entity-marks'); ?> <?php echo esc_html($clem_people_success['fetched_at']); ?>
                     <?php else : ?>
-                        <?php echo esc_html__('ещё не загружены', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('not yet loaded', 'chekazoid-legal-entity-marks'); ?>
                     <?php endif; ?>
                 </li>
                 <?php endif; ?>
@@ -226,22 +217,22 @@
                 // Откуда пришли данные: важно, когда официальный реестр молчит
                 $clem_sources = (array) get_option('clem_last_fetch_sources', []);
                 $clem_src_names = [
-                    'official' => __('официальный реестр', 'chekazoid-legal-entity-marks'),
-                    'mirror'   => __('зеркало перечня', 'chekazoid-legal-entity-marks'),
-                    'channel'  => __('канал реестров', 'chekazoid-legal-entity-marks'),
-                    'local'    => __('локальные данные', 'chekazoid-legal-entity-marks'),
-                    'bundled'  => __('встроенный перечень', 'chekazoid-legal-entity-marks'),
-                    'retained' => __('прежний подтверждённый список', 'chekazoid-legal-entity-marks'),
-                    'none'     => __('данных нет', 'chekazoid-legal-entity-marks'),
+                    'official' => __('official registry', 'chekazoid-legal-entity-marks'),
+                    'mirror'   => __('registry mirror', 'chekazoid-legal-entity-marks'),
+                    'channel'  => __('registry service', 'chekazoid-legal-entity-marks'),
+                    'local'    => __('local data', 'chekazoid-legal-entity-marks'),
+                    'bundled'  => __('bundled registry', 'chekazoid-legal-entity-marks'),
+                    'retained' => __('last verified list', 'chekazoid-legal-entity-marks'),
+                    'none'     => __('no data', 'chekazoid-legal-entity-marks'),
                 ];
                 $clem_non_official = array_filter($clem_sources, static function ($v) {
                     return $v !== 'official';
                 });
                 if (!empty($clem_sources)) : ?>
                 <li>
-                    <span class="clem-label"><?php echo esc_html__('Источник данных:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('Data source:', 'chekazoid-legal-entity-marks'); ?></span>
                     <?php if (empty($clem_non_official)) : ?>
-                        <?php echo esc_html__('официальные реестры', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('official registries', 'chekazoid-legal-entity-marks'); ?>
                     <?php else : ?>
                         <?php $clem_parts = [];
                         foreach ($clem_non_official as $type => $clem_src) {
@@ -257,7 +248,7 @@
                 if (!empty($clem_diagnostics)) : ?>
                 <li>
                     <details>
-                        <summary><?php echo esc_html__('Диагностика источников', 'chekazoid-legal-entity-marks'); ?></summary>
+                        <summary><?php echo esc_html__('Source Diagnostics', 'chekazoid-legal-entity-marks'); ?></summary>
                         <?php foreach ($clem_diagnostics as $type => $clem_reasons) : ?>
                         <p>
                             <strong><?php echo esc_html(CLEM_Importer::REGISTRY_LABELS[$type] ?? $type); ?>:</strong>
@@ -269,7 +260,7 @@
                 <?php endif; ?>
                 <?php if ($error && clem_plugin()->channel->is_enabled()) : ?>
                 <li class="clem-error">
-                    <span class="clem-label"><?php echo esc_html__('Последнее обновление прошло не полностью:', 'chekazoid-legal-entity-marks'); ?></span>
+                    <span class="clem-label"><?php echo esc_html__('The last update was incomplete:', 'chekazoid-legal-entity-marks'); ?></span>
                     <?php echo esc_html($error); ?>
                 </li>
                 <?php endif; ?>
@@ -277,38 +268,38 @@
         </div>
 
         <div class="clem-card">
-            <h2><?php echo esc_html__('Быстрые действия', 'chekazoid-legal-entity-marks'); ?></h2>
+            <h2><?php echo esc_html__('Quick Actions', 'chekazoid-legal-entity-marks'); ?></h2>
             <p>
                 <button type="button" class="button button-primary" id="clem-btn-fetch"
                         <?php disabled(!clem_plugin()->channel->is_enabled()); ?>>
-                    <?php echo esc_html__('Обновить реестры', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Update Registries', 'chekazoid-legal-entity-marks'); ?>
                 </button>
                 <span id="clem-fetch-status" class="clem-inline-status"></span>
                 <?php if (!clem_plugin()->channel->is_enabled()) : ?>
                     <a href="<?php echo esc_url(admin_url('admin.php?page=clem-settings#clem-channel-url')); ?>">
-                        <?php echo esc_html__('Подключить канал обновлений', 'chekazoid-legal-entity-marks'); ?>
+                        <?php echo esc_html__('Enable Registry Service', 'chekazoid-legal-entity-marks'); ?>
                     </a>
                 <?php endif; ?>
             </p>
             <p>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=clem-scanner')); ?>" class="button">
-                    <?php echo esc_html__('Запустить сканер', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Run Scanner', 'chekazoid-legal-entity-marks'); ?>
                 </a>
             </p>
             <p>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=clem-banned-links')); ?>" class="button">
-                    <?php echo esc_html__('Проверить ссылки', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Scan Links', 'chekazoid-legal-entity-marks'); ?>
                 </a>
             </p>
             <p>
                 <button type="button" class="button" id="clem-btn-purge">
-                    <?php echo esc_html__('Очистить кеш', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Clear Cache', 'chekazoid-legal-entity-marks'); ?>
                 </button>
                 <span id="clem-purge-status" class="clem-inline-status"></span>
             </p>
             <p>
                 <button type="button" class="button" id="clem-btn-rescan-start">
-                    <?php echo esc_html__('Проверить архив', 'chekazoid-legal-entity-marks'); ?>
+                    <?php echo esc_html__('Scan Archive', 'chekazoid-legal-entity-marks'); ?>
                 </button>
                 <span id="clem-rescan-start-status" class="clem-inline-status"></span>
             </p>

@@ -2,9 +2,9 @@
 /**
  * Plugin Name: Chekazoid Legal Entity Marks
  * Plugin URI:  https://github.com/chekazoid/legal-entity-marks
- * Description: Маркировка и отслеживание упоминаний иноагентов, экстремистских, террористических и нежелательных организаций. Сноски и дисклеймеры для СМИ, отчёт по упоминаниям и ссылкам для остальных сайтов.
- * Version:     1.16.1
- * Author:      Алексей Шляпужников
+ * Description: Mark and monitor mentions of foreign agents and extremist, terrorist, and undesirable organizations. Add footnotes and disclosures, and report mentions and links.
+ * Version:     1.16.3
+ * Author:      Alexey Shliapuzhnikov
  * Author URI:  https://shliapuzhnikov.com
  * License:     GPL-2.0+
  * Text Domain: chekazoid-legal-entity-marks
@@ -15,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('CLEM_VERSION', '1.16.1');
+define('CLEM_VERSION', '1.16.3');
 define('CLEM_FILE', __FILE__);
 define('CLEM_DIR', plugin_dir_path(__FILE__));
 define('CLEM_URL', plugin_dir_url(__FILE__));
@@ -31,19 +31,22 @@ function clem_plugin() {
 }
 
 function clem_startup_error() {
+    // WordPress 6.1-6.7 needs the bundled path registered for ZIP and offline installs.
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Keep bundled translations available before WordPress 6.8.
+    load_plugin_textdomain('chekazoid-legal-entity-marks', false, dirname(plugin_basename(CLEM_FILE)) . '/languages');
     if (version_compare(PHP_VERSION, '7.4', '<') || version_compare(get_bloginfo('version'), '6.1', '<')) {
-        return __('Для Chekazoid Legal Entity Marks нужны PHP 7.4 и WordPress 6.1 или более новые версии.', 'chekazoid-legal-entity-marks');
+        return __('Chekazoid Legal Entity Marks requires PHP 7.4 or later and WordPress 6.1 or later.', 'chekazoid-legal-entity-marks');
     }
     if (!extension_loaded('mbstring')) {
-        return __('Для Chekazoid Legal Entity Marks требуется расширение PHP mbstring.', 'chekazoid-legal-entity-marks');
+        return __('Chekazoid Legal Entity Marks requires the PHP mbstring extension.', 'chekazoid-legal-entity-marks');
     }
     if (class_exists('LEM_Plugin', false)) {
-        return __('Деактивируйте прежнюю версию Legal Entity Marks перед переходом на Chekazoid Legal Entity Marks.', 'chekazoid-legal-entity-marks');
+        return __('Deactivate the older Legal Entity Marks plugin before switching to Chekazoid Legal Entity Marks.', 'chekazoid-legal-entity-marks');
     }
     require_once CLEM_DIR . 'includes/class-lem-registry-sync.php';
     require_once CLEM_DIR . 'includes/class-lem-migration.php';
     if (!CLEM_Migration::run()) {
-        return __('Не удалось перенести данные Legal Entity Marks. Проверьте доступ к базе и наличие таблиц с обоими префиксами.', 'chekazoid-legal-entity-marks');
+        return __('Legal Entity Marks data could not be migrated. Check database access and confirm that tables with both prefixes are present.', 'chekazoid-legal-entity-marks');
     }
     return '';
 }

@@ -5,11 +5,11 @@
         var btn = this, out = document.getElementById('clem-register-status');
         var cfg = window.clemAdmin || {};
         var email = (document.getElementById('clem-register-email') || {}).value || '';
-        if (!confirm(__( "Отправить автору плагина адрес сайта, его название, версии и почту?\n", 'chekazoid-legal-entity-marks' )
-            + __( "Содержимое статей и результаты поиска не отправляются.", 'chekazoid-legal-entity-marks' ))) { return; }
+        if (!confirm(__( "Send the site's URL, title, versions, and email address to the plugin author?\n", 'chekazoid-legal-entity-marks' )
+            + __( "Article content and search results stay on this site.", 'chekazoid-legal-entity-marks' ))) { return; }
 
         btn.disabled = true;
-        out.textContent = __( "Отправляем...", 'chekazoid-legal-entity-marks' );
+        out.textContent = __( "Sending...", 'chekazoid-legal-entity-marks' );
         fetch(cfg.ajaxUrl, {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -18,9 +18,9 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
             btn.disabled = false;
-            out.textContent = d.success ? d.data.message : (d.data || __( "не получилось", 'chekazoid-legal-entity-marks' ));
+            out.textContent = d.success ? d.data.message : (d.data || __( "failed", 'chekazoid-legal-entity-marks' ));
         })
-        .catch(function () { btn.disabled = false; out.textContent = __( "Ошибка сети", 'chekazoid-legal-entity-marks' ); });
+        .catch(function () { btn.disabled = false; out.textContent = __( "Network Error", 'chekazoid-legal-entity-marks' ); });
     });
 
     /* Проверка канала реестров: токен наружу не отдаётся, только состояние */
@@ -28,7 +28,7 @@
         var btn = this, out = document.getElementById('clem-channel-status');
         var cfg = window.clemAdmin || {};
         btn.disabled = true;
-        out.textContent = __( "Проверяем...", 'chekazoid-legal-entity-marks' );
+        out.textContent = __( "Checking...", 'chekazoid-legal-entity-marks' );
         fetch(cfg.ajaxUrl, {
             method: 'POST',
             headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -37,9 +37,9 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
             btn.disabled = false;
-            out.textContent = d.success ? d.data.message : __( "Ошибка проверки", 'chekazoid-legal-entity-marks' );
+            out.textContent = d.success ? d.data.message : __( "Check failed", 'chekazoid-legal-entity-marks' );
         })
-        .catch(function () { btn.disabled = false; out.textContent = __( "Ошибка сети", 'chekazoid-legal-entity-marks' ); });
+        .catch(function () { btn.disabled = false; out.textContent = __( "Network Error", 'chekazoid-legal-entity-marks' ); });
     });
 
     /* Профиль сайта расставляет галочки сразу, не дожидаясь сохранения:

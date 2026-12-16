@@ -216,12 +216,12 @@ class CLEM_Link_Scanner {
     public function ajax_scan_init() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $banned = clem_plugin()->banned_sites->get_all_domains();
         if (empty($banned)) {
-            wp_send_json_error('Реестр ресурсов пуст. Добавьте домены перед сканированием.');
+            wp_send_json_error(__('The resource registry is empty. Add domains before scanning.', 'chekazoid-legal-entity-marks'));
         }
 
         global $wpdb;
@@ -252,12 +252,12 @@ class CLEM_Link_Scanner {
     public function ajax_scan_process() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $state = get_transient(self::SCAN_STATE_KEY);
         if (!$state || $state['status'] !== 'running') {
-            wp_send_json_error('Нет активного сканирования');
+            wp_send_json_error(__('There is no active scan', 'chekazoid-legal-entity-marks'));
         }
 
         global $wpdb;
@@ -315,7 +315,7 @@ class CLEM_Link_Scanner {
             wp_suspend_cache_addition(false);
             $state['offset'] = $offset + $processed;
             set_transient(self::SCAN_STATE_KEY, $state, HOUR_IN_SECONDS);
-            wp_send_json_error('Ошибка при сканировании ссылок: ' . $e->getMessage());
+            wp_send_json_error(__('An error occurred while scanning links: ', 'chekazoid-legal-entity-marks') . $e->getMessage());
         }
 
         wp_suspend_cache_addition(false);
@@ -335,7 +335,7 @@ class CLEM_Link_Scanner {
     public function ajax_scan_cancel() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $state = get_transient(self::SCAN_STATE_KEY);
@@ -353,13 +353,13 @@ class CLEM_Link_Scanner {
     public function ajax_remove_init() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $total = count(self::posts_with_removable());
 
         if ($total === 0) {
-            wp_send_json_error('Нет статей со ссылками, которые нужно убирать');
+            wp_send_json_error(__('No articles contain links eligible for removal', 'chekazoid-legal-entity-marks'));
         }
 
         $state = [
@@ -375,12 +375,12 @@ class CLEM_Link_Scanner {
     public function ajax_remove_process() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $state = get_transient(self::REMOVE_STATE_KEY);
         if (!$state || $state['status'] !== 'running') {
-            wp_send_json_error('Нет активного процесса удаления');
+            wp_send_json_error(__('Link removal is not running', 'chekazoid-legal-entity-marks'));
         }
 
         global $wpdb;
@@ -420,12 +420,12 @@ class CLEM_Link_Scanner {
     public function ajax_remove_post() {
         check_ajax_referer('clem_scan_nonce', 'nonce');
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Нет доступа');
+            wp_send_json_error(__('Access denied', 'chekazoid-legal-entity-marks'));
         }
 
         $post_id = absint(wp_unslash($_POST['post_id'] ?? 0));
         if ($post_id <= 0) {
-            wp_send_json_error('Неверный ID статьи');
+            wp_send_json_error(__('Invalid article ID', 'chekazoid-legal-entity-marks'));
         }
 
         $banned = clem_plugin()->banned_sites->get_all_domains();

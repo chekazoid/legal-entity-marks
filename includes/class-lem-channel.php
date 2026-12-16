@@ -73,7 +73,7 @@ class CLEM_Channel {
     }
 
     public static function disabled_message() {
-        return __('Чтобы обновлять реестры, разрешите запросы к каналу в настройках и сохраните изменения.', 'chekazoid-legal-entity-marks');
+        return __('To update the registries, allow service requests in Settings and save your changes.', 'chekazoid-legal-entity-marks');
     }
 
     public function base_url() {
@@ -125,7 +125,7 @@ class CLEM_Channel {
             return ['error' => self::disabled_message()];
         }
         if (!self::supports($type)) {
-            return ['error' => __('канал такой реестр не ведёт', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('the service does not maintain this registry', 'chekazoid-legal-entity-marks')];
         }
 
         $args = [
@@ -146,7 +146,7 @@ class CLEM_Channel {
         }
 
         if (is_wp_error($response)) {
-            return ['error' => __('соединение не удалось: ', 'chekazoid-legal-entity-marks') . $response->get_error_message()];
+            return ['error' => __('could not connect: ', 'chekazoid-legal-entity-marks') . $response->get_error_message()];
         }
 
         $code = wp_remote_retrieve_response_code($response);
@@ -156,7 +156,7 @@ class CLEM_Channel {
 
         $data = json_decode(wp_remote_retrieve_body($response), true);
         if (!is_array($data) || empty($data)) {
-            return ['error' => __('канал вернул неожиданный ответ', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('the service returned an unexpected response', 'chekazoid-legal-entity-marks')];
         }
 
         if (($data['registry'] ?? '') !== $type || ($data['complete'] ?? false) !== true
@@ -164,7 +164,7 @@ class CLEM_Channel {
             || $data['count'] !== count($data['entries']) || !$data['entries']
             || !is_string($data['version'] ?? null) || $data['version'] === ''
             || !is_string($data['fetched_at'] ?? null) || !strtotime($data['fetched_at'])) {
-            return ['error' => __('канал не подтвердил полноту и версию списка', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('the service did not confirm the list version or completeness', 'chekazoid-legal-entity-marks')];
         }
         return ['entries' => $data['entries'], 'count' => $data['count'], 'meta' => [
             'source' => 'channel', 'complete' => true, 'count' => $data['count'],
@@ -176,7 +176,7 @@ class CLEM_Channel {
     /** Физлица загружаются отдельно: только по выбору пользователя и с токеном. */
     public function fetch_people_page($offset, $version = '') {
         if (!$this->is_enabled() || !$this->has_token()) {
-            return ['error' => __('Для физических лиц нужен включённый канал и его токен.', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('The list of individuals requires an enabled service and a token.', 'chekazoid-legal-entity-marks')];
         }
         $url = add_query_arg(['limit' => 500, 'offset' => (int) $offset, 'version' => $version],
             $this->base_url() . 'fedsfm/people');
@@ -186,7 +186,7 @@ class CLEM_Channel {
             'headers' => array_merge($this->stats_headers(), ['Authorization' => 'Bearer ' . $this->token()]),
         ]);
         if (is_wp_error($response)) {
-            return ['error' => __('Канал физических лиц недоступен: ', 'chekazoid-legal-entity-marks') . $response->get_error_message(), 'retry' => true];
+            return ['error' => __('The service for the list of individuals is unavailable: ', 'chekazoid-legal-entity-marks') . $response->get_error_message(), 'retry' => true];
         }
         $code = wp_remote_retrieve_response_code($response);
         if ($code !== 200) {
@@ -198,7 +198,7 @@ class CLEM_Channel {
             || !is_int($data['offset'] ?? null) || !is_int($data['total'] ?? null)
             || !is_string($data['version'] ?? null) || $data['version'] === ''
             || !is_string($data['fetched_at'] ?? null)) {
-            return ['error' => __('Канал вернул неподходящий формат перечня физических лиц.', 'chekazoid-legal-entity-marks')];
+            return ['error' => __('The service returned the list of individuals in an unsupported format.', 'chekazoid-legal-entity-marks')];
         }
         return $data;
     }
@@ -216,15 +216,19 @@ class CLEM_Channel {
 
         switch ((int) $code) {
             case 401:
-                return __('канал требует токен для этого реестра: укажите его в настройках', 'chekazoid-legal-entity-marks') . $detail;
+                return __('this registry requires a token. Enter one in Settings', 'chekazoid-legal-entity-marks') . $detail;
             case 403:
-                return __('токен не признан или отозван: нужен новый', 'chekazoid-legal-entity-marks') . $detail;
+                return __('the token is invalid or has been revoked. Enter a new token', 'chekazoid-legal-entity-marks') . $detail;
             case 404:
-                return __('в канале нет такого реестра', 'chekazoid-legal-entity-marks') . $detail;
+                return __('this registry is not available from the service', 'chekazoid-legal-entity-marks') . $detail;
             case 429:
-                return __('слишком частые запросы к каналу, попробуйте позже', 'chekazoid-legal-entity-marks') . $detail;
+                return __('too many requests to the service. Try again later', 'chekazoid-legal-entity-marks') . $detail;
             default:
-                return "канал ответил HTTP $code" . $detail;
+                return sprintf(
+                    /* translators: %d: HTTP response code. */
+                    __('The service returned HTTP %d', 'chekazoid-legal-entity-marks'),
+                    $code
+                ) . $detail;
         }
     }
 
@@ -265,19 +269,19 @@ class CLEM_Channel {
         ]);
 
         if (is_wp_error($response)) {
-            return ['ok' => false, 'message' => __('соединение не удалось: ', 'chekazoid-legal-entity-marks') . $response->get_error_message()];
+            return ['ok' => false, 'message' => __('could not connect: ', 'chekazoid-legal-entity-marks') . $response->get_error_message()];
         }
 
         $code = wp_remote_retrieve_response_code($response);
         if ($code === 404) {
-            return ['ok' => false, 'message' => __('сервер пока не принимает регистрации, попробуйте позже', 'chekazoid-legal-entity-marks')];
+            return ['ok' => false, 'message' => __('the server is not accepting registrations. Try again later', 'chekazoid-legal-entity-marks')];
         }
         if ($code < 200 || $code >= 300) {
             return ['ok' => false, 'message' => self::explain_code($code, wp_remote_retrieve_body($response))];
         }
 
         update_option('clem_registered_at', current_time('mysql'), false);
-        return ['ok' => true, 'message' => __('сайт зарегистрирован', 'chekazoid-legal-entity-marks')];
+        return ['ok' => true, 'message' => __('site registered', 'chekazoid-legal-entity-marks')];
     }
 
     /**

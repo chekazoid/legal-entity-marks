@@ -242,12 +242,12 @@ class CLEM_Plugin {
     /** Translatable labels without function calls in class constants. */
     public static function get_presets() {
         $presets = self::PRESETS;
-        $presets['media']['label'] = __('СМИ', 'chekazoid-legal-entity-marks');
-        $presets['media']['hint'] = __('Маркируются все четыре реестра, как требует закон о СМИ.', 'chekazoid-legal-entity-marks');
-        $presets['nonmedia']['label'] = __('Не СМИ', 'chekazoid-legal-entity-marks');
-        $presets['nonmedia']['hint'] = __('Маркируются экстремистские и террористические. Нежелательные только отслеживаются: упоминания и ссылки видны в отчёте, но меток на сайте нет. Иноагенты не затрагиваются.', 'chekazoid-legal-entity-marks');
-        $presets['manual']['label'] = __('Вручную', 'chekazoid-legal-entity-marks');
-        $presets['manual']['hint'] = __('Отмечайте галочками сами.', 'chekazoid-legal-entity-marks');
+        $presets['media']['label'] = __('Media Outlet', 'chekazoid-legal-entity-marks');
+        $presets['media']['hint'] = __('Enable marking for all four registries under the media rules.', 'chekazoid-legal-entity-marks');
+        $presets['nonmedia']['label'] = __('Other Website', 'chekazoid-legal-entity-marks');
+        $presets['nonmedia']['hint'] = __('Mark extremist and terrorist organizations. Monitor undesirable organizations so mentions and links appear in the report without marks on the site. Leave foreign agents disabled.', 'chekazoid-legal-entity-marks');
+        $presets['manual']['label'] = __('Manual', 'chekazoid-legal-entity-marks');
+        $presets['manual']['hint'] = __('Select which categories to mark or monitor.', 'chekazoid-legal-entity-marks');
         return $presets;
     }
 

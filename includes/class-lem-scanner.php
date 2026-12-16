@@ -224,9 +224,15 @@ class CLEM_Scanner {
         }
         $key = ($entity['id'] ?? '') . '|' . ($entity['type'] ?? '') . '|' . $entity['name']
             . '|' . $variant . '|' . (int) !empty($settings['match_word_forms'])
-            . '|' . ($settings['surname_mode'] ?? 'confirmed');
+            . '|' . ($settings['surname_mode'] ?? 'confirmed') . '|' . (int) !empty($entity['is_manual']);
         if (array_key_exists($key, self::$pattern_cache)) {
             return self::$pattern_cache[$key];
+        }
+
+        // Import already rejects these rows. Older installations may still have them.
+        if (empty($entity['is_person']) && empty($entity['is_manual']) && self::is_junk_name($entity['name'])) {
+            self::$pattern_cache[$key] = null;
+            return null;
         }
 
         if (($entity['type'] ?? '') === 'fedsfm_person') {
@@ -640,6 +646,28 @@ class CLEM_Scanner {
                 && substr_count($alias, '«') === substr_count($alias, '»')
                 && substr_count($alias, '"') % 2 === 0;
         }));
+    }
+
+    /**
+     * Название - это не организация, а обрывок описания со страницы Минюста.
+     *
+     * Парсер берёт абзацы подряд, поэтому в реестр экстремистских попадают
+     * куски вроде «эмблема Партии представляет собой...» или сноска
+     * «Организация исключена в связи с ликвидацией...».
+     */
+    public static function is_junk_name($name) {
+        $n = trim((string) $name);
+        if ($n === '') {
+            return true;
+        }
+        $starts = '/^(Организация исключена|Организация ликвидирована|Решение[мс]?\s|Признан[оаы]?\s|Указанн|Согласно\s|В соответствии\s|в соответствии\s|Деятельность организации призна|[Ээ]мблема|[Фф]лаг\s|Символика|а также\s|при этом\s|кроме того)/u';
+        if (preg_match($starts, $n)) {
+            return true;
+        }
+        if (preg_match('/(представляет собой|имеет свои символы|по основаниям, предусмотренным)/u', $n)) {
+            return true;
+        }
+        return false;
     }
 
     private static function search_aliases($entity) {
@@ -1238,7 +1266,7 @@ class CLEM_Scanner {
             wp_suspend_cache_addition(false);
             $state['offset'] = $offset + $processed;
             set_transient(self::SCAN_STATE_KEY, $state, HOUR_IN_SECONDS);
-            wp_send_json_error('Ошибка при сканировании: ' . $e->getMessage());
+            wp_send_json_error(__('An error occurred while scanning: ', 'chekazoid-legal-entity-marks') . $e->getMessage());
         }
 
         wp_suspend_cache_addition(false);

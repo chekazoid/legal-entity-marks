@@ -176,7 +176,7 @@ class CLEM_Frontend {
             if ($rest > 0) {
                 $html .= '<p style="margin:4px 0 4px 14px">'
                     /* translators: 1: remaining registry entries, 2: grammatical form of the word for entries. */
-                    . esc_html(sprintf(__('и ещё %1$d %2$s реестра с этим названием', 'chekazoid-legal-entity-marks'),
+                    . esc_html(sprintf('и ещё %1$d %2$s реестра с этим названием',
                         $rest, self::plural_records($rest)))
                     . '</p>';
             }
@@ -284,6 +284,7 @@ class CLEM_Frontend {
         }
     }
 
+    // Registry disclosures are shown in Russian regardless of the WordPress locale.
     public static function disclaimer_text($entity) {
         if (!empty($entity['status_text'])) {
             return $entity['status_text'];
@@ -300,23 +301,23 @@ class CLEM_Frontend {
 
         switch ($entity['type']) {
             case 'fedsfm_person':
-                return $name . __(', включён(-а) в перечень Росфинмониторинга организаций и физических лиц, ', 'chekazoid-legal-entity-marks')
-                    . __('в отношении которых имеются сведения об их причастности к экстремистской деятельности или терроризму', 'chekazoid-legal-entity-marks');
+                return $name . ', включён(-а) в перечень Росфинмониторинга организаций и физических лиц, '
+                    . 'в отношении которых имеются сведения об их причастности к экстремистской деятельности или терроризму';
             case 'inoagent':
                 if ($entity['is_person']) {
-                    return $name . __(', признанный(-ая) в РФ иностранным агентом', 'chekazoid-legal-entity-marks');
+                    return $name . ', признанный(-ая) в РФ иностранным агентом';
                 }
-                return $name . __(', признанная в РФ иностранным агентом', 'chekazoid-legal-entity-marks');
+                return $name . ', признанная в РФ иностранным агентом';
             // Без тире: wptexturize превращает « - » в среднее тире,
             // а такая типографика читается как признак автогенерации.
             // Название идёт первым: в реестре оно обычно уже содержит
             // слово «организация», и подстановка перед ним ломает падеж.
             case 'extremist':
-                return $name . __(', деятельность которой признана экстремистской и запрещена на территории РФ', 'chekazoid-legal-entity-marks');
+                return $name . ', деятельность которой признана экстремистской и запрещена на территории РФ';
             case 'terrorist':
-                return $name . __(', признанная террористической и запрещённая на территории РФ организация', 'chekazoid-legal-entity-marks');
+                return $name . ', признанная террористической и запрещённая на территории РФ организация';
             case 'undesirable':
-                return $name . __(', признанная нежелательной на территории РФ организация', 'chekazoid-legal-entity-marks');
+                return $name . ', признанная нежелательной на территории РФ организация';
             default:
                 return $name;
         }
@@ -334,23 +335,23 @@ class CLEM_Frontend {
         if ($date === '') {
             $tail = '';
         } elseif ($is_person) {
-            $tail = __(' (исключён(-а) из реестра ', 'chekazoid-legal-entity-marks') . $date . ')';
+            $tail = ' (исключён(-а) из реестра ' . $date . ')';
         } else {
-            $tail = __(' (исключена из реестра ', 'chekazoid-legal-entity-marks') . $date . ')';
+            $tail = ' (исключена из реестра ' . $date . ')';
         }
 
         switch ($entity['type']) {
             case 'inoagent':
                 if ($is_person) {
-                    return $name . __(', ранее признанный(-ая) в РФ иностранным агентом', 'chekazoid-legal-entity-marks') . $tail;
+                    return $name . ', ранее признанный(-ая) в РФ иностранным агентом' . $tail;
                 }
-                return $name . __(', ранее признанная в РФ иностранным агентом', 'chekazoid-legal-entity-marks') . $tail;
+                return $name . ', ранее признанная в РФ иностранным агентом' . $tail;
             case 'extremist':
-                return $name . __(', деятельность которой ранее была признана экстремистской', 'chekazoid-legal-entity-marks') . $tail;
+                return $name . ', деятельность которой ранее была признана экстремистской' . $tail;
             case 'terrorist':
-                return $name . __(', ранее признанная террористической организация', 'chekazoid-legal-entity-marks') . $tail;
+                return $name . ', ранее признанная террористической организация' . $tail;
             case 'undesirable':
-                return $name . __(', ранее признанная нежелательной на территории РФ организация', 'chekazoid-legal-entity-marks') . $tail;
+                return $name . ', ранее признанная нежелательной на территории РФ организация' . $tail;
             default:
                 return $name;
         }
@@ -361,12 +362,12 @@ class CLEM_Frontend {
         $n10  = $n % 10;
         $n100 = $n % 100;
         if ($n10 === 1 && $n100 !== 11) {
-            return __('запись', 'chekazoid-legal-entity-marks');
+            return 'запись';
         }
         if ($n10 >= 2 && $n10 <= 4 && ($n100 < 12 || $n100 > 14)) {
-            return __('записи', 'chekazoid-legal-entity-marks');
+            return 'записи';
         }
-        return __('записей', 'chekazoid-legal-entity-marks');
+        return 'записей';
     }
 
     /** Прямые кавычки в названии заменяем на ёлочки (см. disclaimer_text). */

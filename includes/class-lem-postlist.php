@@ -28,10 +28,10 @@ class CLEM_Postlist {
 
     private function options() {
         return [
-            'marked'  => __('С маркировкой', 'chekazoid-legal-entity-marks'),
-            'tracked' => __('С отслеживаемыми упоминаниями', 'chekazoid-legal-entity-marks'),
-            'links'   => __('Со ссылками на ресурсы из реестров', 'chekazoid-legal-entity-marks'),
-            'none'    => __('Без находок', 'chekazoid-legal-entity-marks'),
+            'marked'  => __('With Marks', 'chekazoid-legal-entity-marks'),
+            'tracked' => __('With Monitored Mentions', 'chekazoid-legal-entity-marks'),
+            'links'   => __('With Links to Listed Resources', 'chekazoid-legal-entity-marks'),
+            'none'    => __('No Matches', 'chekazoid-legal-entity-marks'),
         ];
     }
 
@@ -42,7 +42,7 @@ class CLEM_Postlist {
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin search/filter; sanitized input, no state changes.
         $current = sanitize_text_field(wp_unslash($_GET[self::QUERY_VAR] ?? ''));
         echo '<select name="' . esc_attr(self::QUERY_VAR) . '">';
-        echo '<option value="">' . esc_html__('Маркировка: любая', 'chekazoid-legal-entity-marks') . '</option>';
+        echo '<option value="">' . esc_html__('Marking: Any', 'chekazoid-legal-entity-marks') . '</option>';
         foreach ($this->options() as $key => $label) {
             printf('<option value="%s"%s>%s</option>',
                 esc_attr($key), selected($current, $key, false), esc_html($label));
@@ -95,7 +95,7 @@ class CLEM_Postlist {
     }
 
     public function add_column($columns) {
-        $columns['clem_marks'] = __('Маркировка', 'chekazoid-legal-entity-marks');
+        $columns['clem_marks'] = __('Marking', 'chekazoid-legal-entity-marks');
         return $columns;
     }
 
@@ -144,13 +144,13 @@ class CLEM_Postlist {
 
         $out = [];
         if ($marked) {
-            $out[] = __('меток: ', 'chekazoid-legal-entity-marks') . $marked;
+            $out[] = __('marked: ', 'chekazoid-legal-entity-marks') . $marked;
         }
         if ($tracked) {
-            $out[] = __('<span style="color:#996800">без меток: ', 'chekazoid-legal-entity-marks') . $tracked . '</span>';
+            $out[] = __('<span style="color:#996800">unmarked: ', 'chekazoid-legal-entity-marks') . $tracked . '</span>';
         }
         if ($links_n) {
-            $out[] = __('<span style="color:#b32d2e">ссылок: ', 'chekazoid-legal-entity-marks') . $links_n . '</span>';
+            $out[] = __('<span style="color:#b32d2e">links: ', 'chekazoid-legal-entity-marks') . $links_n . '</span>';
         }
         echo wp_kses_post($out ? implode('<br>', $out) : '<span style="color:#999">-</span>');
     }

@@ -4,30 +4,25 @@ $clem_rules = clem_plugin()->brands->get_rules();
 settings_errors('clem_brands');
 ?>
 <div class="wrap">
-    <h1><?php echo esc_html__('Бренды СМИ', 'chekazoid-legal-entity-marks'); ?></h1>
+    <h1><?php echo esc_html__('Media Brands', 'chekazoid-legal-entity-marks'); ?></h1>
 
     <p class="description" style="max-width:820px">
-        <?php echo esc_html__('В реестре Минюста издания записаны юридическими названиями («Интернет-издание "Вёрстка Медиа"»),
-        а в статьях их называют брендом («Вёрстки»). Здесь задаётся соответствие. Список предзаполнен
-        очевидными случаями, вы можете его дополнять и править под свою редакцию.', 'chekazoid-legal-entity-marks'); ?>
+        <?php echo esc_html__('The Ministry of Justice lists media outlets by their legal names, such as "Online Publication Verstka Media." Articles often use a brand name such as "Verstka." Use these rules to map brands to registry names. You can edit the built-in rules and add your own.', 'chekazoid-legal-entity-marks'); ?>
     </p>
 
     <table class="widefat" style="max-width:820px;margin-bottom:12px">
         <tbody>
             <tr>
-                <td><strong><?php echo esc_html__('Искать в названии', 'chekazoid-legal-entity-marks'); ?></strong></td>
-                <td><?php echo esc_html__('Кусок официального названия из реестра, по которому находится запись.
-                    Если справа стоит', 'chekazoid-legal-entity-marks'); ?> <em><?php echo esc_html__('0 записей', 'chekazoid-legal-entity-marks'); ?></em><?php echo esc_html__(', правило не работает: текст не совпадает с реестром.', 'chekazoid-legal-entity-marks'); ?></td>
+                <td><strong><?php echo esc_html__('Search in Name', 'chekazoid-legal-entity-marks'); ?></strong></td>
+                <td><?php echo esc_html__('Enter a part of the official name to match a registry entry. A count of', 'chekazoid-legal-entity-marks'); ?> <em><?php echo esc_html__('0 entries', 'chekazoid-legal-entity-marks'); ?></em><?php echo esc_html__('means the rule matches no registry entries.', 'chekazoid-legal-entity-marks'); ?></td>
             </tr>
             <tr>
-                <td><strong><?php echo esc_html__('Обычные алиасы', 'chekazoid-legal-entity-marks'); ?></strong></td>
-                <td><?php echo esc_html__('Ловятся и с кавычками, и без. Годятся для различимых имён: DOXA, Медуза, Радио Свобода.', 'chekazoid-legal-entity-marks'); ?></td>
+                <td><strong><?php echo esc_html__('General Aliases', 'chekazoid-legal-entity-marks'); ?></strong></td>
+                <td><?php echo esc_html__('Matches quoted and unquoted names. Use these for distinctive brands such as DOXA, Meduza, and Radio Liberty.', 'chekazoid-legal-entity-marks'); ?></td>
             </tr>
             <tr>
-                <td><strong><?php echo esc_html__('Только в кавычках', 'chekazoid-legal-entity-marks'); ?></strong></td>
-                <td><?php echo esc_html__('Ловятся, только если написаны в кавычках. Для брендов-обычных слов:
-                    издание «Холод» пометится, «на улице холод» нет. Падежи внутри кавычек
-                    подхватываются сами: «Вёрстки», «Вёрстке».', 'chekazoid-legal-entity-marks'); ?></td>
+                <td><strong><?php echo esc_html__('Quoted Only', 'chekazoid-legal-entity-marks'); ?></strong></td>
+                <td><?php echo esc_html__('Matches names in quotation marks. Use this for brand names that are common words, such as "Kholod" (Russian for "cold"). Inflected forms of names such as "Verstka" are matched in quotes.', 'chekazoid-legal-entity-marks'); ?></td>
             </tr>
         </tbody>
     </table>
@@ -38,13 +33,13 @@ settings_errors('clem_brands');
         <table class="wp-list-table widefat fixed striped">
             <thead>
                 <tr>
-                    <th style="width:22%"><?php echo esc_html__('Искать в названии', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:20%"><?php echo esc_html__('Обычные алиасы', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:20%"><?php echo esc_html__('Только в кавычках', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th><?php echo esc_html__('Заметка', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:80px"><?php echo esc_html__('Записей', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:60px"><?php echo esc_html__('Вкл.', 'chekazoid-legal-entity-marks'); ?></th>
-                    <th style="width:60px"><?php echo esc_html__('Удалить', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:22%"><?php echo esc_html__('Search in Name', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:20%"><?php echo esc_html__('General Aliases', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:20%"><?php echo esc_html__('Quoted Only', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th><?php echo esc_html__('Note', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:80px"><?php echo esc_html__('Entries', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:60px"><?php echo esc_html__('Enabled', 'chekazoid-legal-entity-marks'); ?></th>
+                    <th style="width:60px"><?php echo esc_html__('Delete', 'chekazoid-legal-entity-marks'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -58,12 +53,12 @@ settings_errors('clem_brands');
                     <td>
                         <input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][aliases]"
                                value="<?php echo esc_attr(implode(', ', $clem_rule['aliases'])); ?>"
-                               placeholder="<?php echo esc_attr__('через запятую', 'chekazoid-legal-entity-marks'); ?>">
+                               placeholder="<?php echo esc_attr__('separated by commas', 'chekazoid-legal-entity-marks'); ?>">
                     </td>
                     <td>
                         <input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][quoted]"
                                value="<?php echo esc_attr(implode(', ', $clem_rule['quoted'])); ?>"
-                               placeholder="<?php echo esc_attr__('через запятую', 'chekazoid-legal-entity-marks'); ?>">
+                               placeholder="<?php echo esc_attr__('separated by commas', 'chekazoid-legal-entity-marks'); ?>">
                     </td>
                     <td>
                         <input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][note]"
@@ -71,11 +66,11 @@ settings_errors('clem_brands');
                         <input type="text" style="width:100%;margin-top:4px"
                                name="clem_brand[<?php echo esc_html($clem_i); ?>][status]"
                                value="<?php echo esc_attr($clem_rule['status']); ?>"
-                               placeholder="<?php echo esc_attr__('своя формулировка сноски (необязательно)', 'chekazoid-legal-entity-marks'); ?>">
+                               placeholder="<?php echo esc_attr__('custom footnote wording (optional)', 'chekazoid-legal-entity-marks'); ?>">
                     </td>
                     <td style="text-align:center">
                         <?php if ($clem_hits === 0) : ?>
-                            <strong style="color:#b32d2e" title="<?php echo esc_attr__('Правило ничего не находит в реестре', 'chekazoid-legal-entity-marks'); ?>">0</strong>
+                            <strong style="color:#b32d2e" title="<?php echo esc_attr__('This rule matches no registry entries', 'chekazoid-legal-entity-marks'); ?>">0</strong>
                         <?php else : ?>
                             <?php echo (int) $clem_hits; ?>
                         <?php endif; ?>
@@ -93,14 +88,14 @@ settings_errors('clem_brands');
                 <?php // три пустые строки для новых правил
                 for ($clem_n = 0; $clem_n < 3; $clem_n++) : $clem_i = count($clem_rules) + $clem_n; ?>
                 <tr>
-                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][match]" placeholder="<?php echo esc_attr__('кусок названия из реестра', 'chekazoid-legal-entity-marks'); ?>"></td>
-                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][aliases]" placeholder="<?php echo esc_attr__('через запятую', 'chekazoid-legal-entity-marks'); ?>"></td>
-                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][quoted]" placeholder="<?php echo esc_attr__('через запятую', 'chekazoid-legal-entity-marks'); ?>"></td>
+                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][match]" placeholder="<?php echo esc_attr__('portion of the registry name', 'chekazoid-legal-entity-marks'); ?>"></td>
+                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][aliases]" placeholder="<?php echo esc_attr__('separated by commas', 'chekazoid-legal-entity-marks'); ?>"></td>
+                    <td><input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][quoted]" placeholder="<?php echo esc_attr__('separated by commas', 'chekazoid-legal-entity-marks'); ?>"></td>
                     <td>
                         <input type="text" style="width:100%" name="clem_brand[<?php echo esc_html($clem_i); ?>][note]">
                         <input type="text" style="width:100%;margin-top:4px"
                                name="clem_brand[<?php echo esc_html($clem_i); ?>][status]"
-                               placeholder="<?php echo esc_attr__('своя формулировка сноски (необязательно)', 'chekazoid-legal-entity-marks'); ?>">
+                               placeholder="<?php echo esc_attr__('custom footnote wording (optional)', 'chekazoid-legal-entity-marks'); ?>">
                     </td>
                     <td></td>
                     <td style="text-align:center"><input type="checkbox" name="clem_brand[<?php echo esc_html($clem_i); ?>][enabled]" value="1" checked></td>
@@ -110,10 +105,9 @@ settings_errors('clem_brands');
             </tbody>
         </table>
 
-        <?php submit_button(__('Сохранить и применить', 'chekazoid-legal-entity-marks')); ?>
+        <?php submit_button(__('Save and Apply', 'chekazoid-legal-entity-marks')); ?>
         <p class="description">
-            <?php echo esc_html__('После сохранения запустите пересканирование в разделе «Сканер»: алиасы влияют на то,
-            что находит сканер.', 'chekazoid-legal-entity-marks'); ?>
+            <?php echo esc_html__('Rescan your articles on the Scanner page after saving. Aliases affect which mentions are found.', 'chekazoid-legal-entity-marks'); ?>
         </p>
     </form>
 </div>
