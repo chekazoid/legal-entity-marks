@@ -2,9 +2,9 @@
 Contributors: shliapuzhnikov
 Tags: editorial, registry, compliance, media, russian
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.16.3
+Stable tag: 1.16.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ The [Russian manual](https://github.com/chekazoid/legal-entity-marks/blob/main/d
 4. Resource list with search, pagination and explicit link removal controls.
 
 == Changelog ==
+
+= 1.16.4 =
+* Optional warning in the classic and block editors when saving an article with unreviewed mentions. Drafts are checked as well.
+* Allow manual marking of full-name matches from Rosfinmonitoring while the people list is in Monitor Only mode.
+* Clarify how to obtain and configure a token for the optional people list.
 
 = 1.16.3 =
 * Ignore registry notes stored as organization names when scanning articles and displaying saved matches. This prevents false marks on names mentioned in those notes, including titles of laws.
