@@ -133,7 +133,7 @@ try {
     ob_start();
     $postlist->render_column('clem_marks', $post_id);
     $column = ob_get_clean();
-    $assert('Post list counts the explicitly confirmed mark', strpos($column, 'меток: 1') !== false);
+    $assert('Post list counts the explicitly confirmed mark', strpos($column, __('marked: ', 'chekazoid-legal-entity-marks') . '1') !== false);
     ob_start();
     $meta->render(get_post($sport_id));
     $editor = ob_get_clean();
@@ -170,6 +170,38 @@ try {
     $assert('A deliberate editor asterisk survives saved mention validation',
         count($confirmed) === 1 && !empty($confirmed[0]['editor_asterisk'])
         && CLEM_Scanner::is_current_mention($stored_confirmation, $settings));
+
+    $settings['editor_review_warning'] = true;
+    $settings['fedsfm_people_mode'] = 'track';
+    $plugin->update_settings($settings);
+    $person_name = 'Тестов Проверкин Иванович';
+    $entity_ids['person'] = (int) $plugin->entities->insert([
+        'name' => $person_name, 'type' => 'fedsfm_person', 'is_person' => 1,
+    ]);
+    $assert('Synthetic full-name record saved', $entity_ids['person'] > 0);
+    $draft_body = '<p>' . $agent['name'] . ' и ' . $person_name . ' опубликовали отчёт.</p>';
+    $_POST = [];
+    $draft_id = wp_insert_post(wp_slash(['post_title' => $tag . ' draft', 'post_content' => $draft_body,
+        'post_type' => 'post', 'post_status' => 'draft']), true);
+    $assert('Draft saved on normal WordPress entry point', !is_wp_error($draft_id) && $draft_id > 0);
+    $post_ids[] = $draft_id;
+    $pending = $meta->pending_mentions($draft_id);
+    $assert('Draft save finds undecided organisation and full name', count($pending) === 2
+        && in_array($agent['name'], $pending, true) && in_array($person_name, $pending, true));
+    $assert('Classic editor redirects to review warning after saving', strpos($meta->review_redirect('post.php', $draft_id), 'clem_review=1') !== false);
+    $save($draft_id, [$entity_ids['agent'] => 'exclude', $entity_ids['person'] => 'force']);
+    $assert('Explicitly excluded and forced mentions no longer warn', $meta->pending_mentions($draft_id) === []);
+    $_POST = [];
+    wp_update_post(['ID' => $draft_id, 'post_status' => 'publish']);
+    $assert('A manually confirmed person receives a public mark in monitor-only mode',
+        substr_count($render($draft_id, $draft_body), 'class="clem-ref"') === 1);
+    wp_update_post(wp_slash(['ID' => $draft_id, 'post_content' => '<p>' . $second['name'] . ' и Тестов сообщили.</p>']));
+    $assert('New undecided mention triggers warning while surname alone does not', $meta->pending_mentions($draft_id) === [$second['name']]);
+    $settings['editor_review_warning'] = false;
+    $plugin->update_settings($settings);
+    $assert('Disabled warning adds no post-save redirect', $meta->review_redirect('post.php', $draft_id) === 'post.php');
+    $settings['fedsfm_people_mode'] = 'off';
+    $plugin->update_settings($settings);
 
     $assert('A whole shared platform cannot be registered as a resource',
         !$plugin->banned_sites->insert(['domain' => 'max.ru', 'registry' => 'undesirable']));

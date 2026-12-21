@@ -78,10 +78,15 @@ check('Ручная звёздочка не обходит полное ФИО',
 $overrides=['excluded'=>[],'forced'=>[901]];
 $match=['id'=>901,'type'=>'fedsfm_person','full_name_match'=>true];
 check('Полное ФИО маркируется в выбранном режиме', CLEM_Frontend::should_mark($match,settings('mark'),$overrides));
-check('Отслеживание не маркируется даже при ручном force', !CLEM_Frontend::should_mark($match,settings('track'),$overrides));
+check('Ручное подтверждение маркирует полное ФИО в режиме отслеживания', CLEM_Frontend::should_mark($match,settings('track'),$overrides));
+check('В режиме отслеживания автоматической метки нет', !CLEM_Frontend::should_mark($match,settings('track'),['excluded'=>[],'forced'=>[]]));
+check('Ручное исключение снимает метку', !CLEM_Frontend::should_mark($match,settings('mark'),['excluded'=>[901],'forced'=>[]]));
 check('Выключение убирает старые метки даже при ручном force', !CLEM_Frontend::should_mark($match,settings('off'),$overrides));
+$inactive = $match + ['is_active'=>0];
+check('Исключённое физлицо нельзя промаркировать вручную', !CLEM_Frontend::should_mark($inactive,settings('track'),$overrides));
 $match['full_name_match']=false;
 check('Частичное совпадение нельзя принудительно промаркировать', !CLEM_Frontend::should_mark($match,settings('mark'),$overrides));
+check('Частичное совпадение нельзя промаркировать в отслеживании', !CLEM_Frontend::should_mark($match,settings('track'),$overrides));
 $old = $person; $old['type']='inoagent';
 check('Поиск иноагентов по имени и фамилии сохранён', hit('Иван Иванов',$old,settings('off')));
 check('Новая формулировка описывает включение в перечень', strpos(CLEM_Frontend::disclaimer_text($person),'включён(-а) в перечень Росфинмониторинга')!==false);

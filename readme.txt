@@ -23,6 +23,7 @@ Features:
 * Optional matching limited to quotations, links and embedded posts for foreign agents.
 * Name matching with grammatical forms, aliases and safeguards for ambiguous surnames.
 * Per-article overrides and a report with filters and CSV export.
+* Optional editorial warning after saving a draft or article when monitored mentions need review.
 * Detection of links to listed resources, including individual accounts on shared platforms. Link removal is a separate, explicit editorial action.
 * Background registry updates and archive scans in batches, with progress and source diagnostics.
 * Optional people list from Rosfinmonitoring through the Observer service. It is disabled by default and requires a service token. All recorded parts of a person's name must match. Surname-only matches and initials are insufficient. Identical full names still require editorial review.
@@ -67,7 +68,7 @@ The plugin never sends visitor records, article text, article URLs or detected m
 2. Activate the plugin.
 3. Open the Marking menu (shown as "Маркировка" in the Russian interface) and select the categories and editorial profile appropriate for the site.
 4. For online updates, review the service information and enable the Observer connection in settings. Scan the archive and check the report before enabling broad marking rules.
-5. Leave the optional people list off unless it is needed. To use it, configure an Observer token and choose monitoring or marking explicitly.
+5. Leave the optional people list off unless it is needed. Request a token from the service operator (the plugin author for the default Observer service), enter it in Marking > Settings > Registry Service, and choose monitoring or marking explicitly. Monitoring permits per-article manual marking.
 
 Statistics and site registration are optional. They do not need to be enabled to use the plugin.
 

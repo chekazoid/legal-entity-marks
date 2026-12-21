@@ -1745,8 +1745,8 @@ msgstr ""
 msgid "Never Mark"
 msgstr ""
 
-#: includes/class-lem-metabox.php:140
-msgid "\"Automatic\" follows the plugin settings. A manual choice applies only to this article. For the four main registries, \"Always Mark\" also works when monitoring is enabled and automatic marking is off."
+#: includes/class-lem-metabox.php:216
+msgid "\"Automatic\" follows the plugin settings. A manual choice applies only to this article. \"Always Mark\" also works when monitoring is enabled and automatic marking is off."
 msgstr ""
 
 #: includes/class-lem-metabox.php:143
@@ -2132,4 +2132,32 @@ msgstr ""
 
 #: admin/js/settings.js:40
 msgid "Check failed"
+msgstr ""
+
+#: admin/views/settings.php:488
+msgid "Editorial Marking Warning"
+msgstr ""
+
+#: admin/views/settings.php:493
+msgid "Warn about unreviewed mentions when an editor saves an article."
+msgstr ""
+
+#: admin/views/settings.php:495
+msgid "Includes drafts and tracked registries. Mentions already marked or explicitly dismissed do not trigger the warning."
+msgstr ""
+
+#: admin/views/settings.php:113
+msgid "Request a token from the service operator (the plugin author for the default service) and enter it in the Token field under Registry Service below. In Monitor Only mode, you can still mark individual mentions manually in the article editor."
+msgstr ""
+
+#: includes/class-lem-metabox.php:122
+msgid "This article may contain mentions that require marking. Check the Marking panel:"
+msgstr ""
+
+#: includes/class-lem-metabox.php:123
+msgid "More mentions are listed in the Marking panel."
+msgstr ""
+
+#: includes/class-lem-metabox.php:124
+msgid "Could not check the marking warning. Open the Marking panel to review the saved article."
 msgstr ""

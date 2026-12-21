@@ -232,7 +232,7 @@ class CLEM_Frontend {
             && empty($match['date_excluded']) && empty($match['is_manual'])) { return false; }
         if (isset($match['is_active']) && !$match['is_active']
             && (empty($settings['mark_excluded']) || $type === 'fedsfm_person')) { return false; }
-        if ($type === 'fedsfm_person' && (($settings['fedsfm_people_mode'] ?? 'off') !== 'mark'
+        if ($type === 'fedsfm_person' && (!in_array($settings['fedsfm_people_mode'] ?? 'off', ['track', 'mark'], true)
             || empty($match['full_name_match']))) {
             return false;
         }
@@ -243,7 +243,8 @@ class CLEM_Frontend {
 
         // registries - имя до 1.9.0, могло прийти из стороннего кода
         $mark = (array) ($settings['mark_registries'] ?? $settings['registries'] ?? []);
-        $automatic = in_array($type, $mark, true);
+        $automatic = in_array($type, $mark, true)
+            && ($type !== 'fedsfm_person' || ($settings['fedsfm_people_mode'] ?? 'off') === 'mark');
         if ($id > 0 && in_array($id, $overrides['forced'], true)
             && ($automatic || in_array($type, (array) ($settings['track_registries'] ?? []), true))) {
             return true;

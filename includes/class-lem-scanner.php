@@ -7,6 +7,7 @@ class CLEM_Scanner {
 
     public function __construct() {
         add_action('transition_post_status', [$this, 'on_post_publish'], 20, 3);
+        add_action('wp_after_insert_post', [$this, 'on_editor_save'], 20, 2);
         add_action('wp_ajax_clem_scan_init', [$this, 'ajax_scan_init']);
         add_action('wp_ajax_clem_scan_process', [$this, 'ajax_scan_process']);
         add_action('wp_ajax_clem_scan_cancel', [$this, 'ajax_scan_cancel']);
@@ -1127,6 +1128,23 @@ class CLEM_Scanner {
             return;
         }
         $this->scan_post($post->ID);
+    }
+
+    /** Scan drafts and other explicit editorial saves when review warnings are enabled. */
+    public function on_editor_save($post_id, $post) {
+        $settings = clem_plugin()->get_settings();
+        if (empty($settings['editor_review_warning'])
+            || !in_array($post->post_type, $settings['post_types'], true)
+            || !in_array($post->post_status, ['draft', 'pending', 'future', 'private', 'publish'], true)
+            || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
+            || wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)
+            || !current_user_can('edit_others_posts') || !current_user_can('edit_post', $post_id)) {
+            return;
+        }
+        if ($post->post_status === 'publish' && $settings['auto_scan_on_publish']) {
+            return; // the regular publication hook has already scanned the post
+        }
+        $this->scan_post($post_id);
     }
 
     /* ------------------------------------------------------------------

@@ -338,6 +338,7 @@ class CLEM_Admin {
             $settings['cron_interval'] = sanitize_text_field(wp_unslash($_POST['clem_cron_interval']));
         }
         $settings['auto_scan_on_publish'] = !empty($_POST['clem_auto_scan']);
+        $settings['editor_review_warning'] = !empty($_POST['clem_editor_review_warning']);
 
         // Профиль сайта и реестры
         $preset = sanitize_text_field(wp_unslash($_POST['clem_preset'] ?? 'manual'));

@@ -16,6 +16,9 @@ class CLEM_Metabox {
     public function __construct() {
         add_action('add_meta_boxes', [$this, 'register']);
         add_action('save_post', [$this, 'save'], 10, 2);
+        add_filter('redirect_post_location', [$this, 'review_redirect'], 10, 2);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_review']);
+        add_action('wp_ajax_clem_editor_review', [$this, 'ajax_review']);
     }
 
     /**
@@ -48,12 +51,100 @@ class CLEM_Metabox {
         }
     }
 
+    private function review_enabled($post) {
+        $settings = clem_plugin()->get_settings();
+        return $post && !empty($settings['editor_review_warning'])
+            && in_array($post->post_type, $settings['post_types'], true)
+            && self::user_can_manage($post->ID);
+    }
+
+    /** Load only the registry entries actually found in this article. */
+    private function current_matches(array $matches, $settings) {
+        $active = [];
+        foreach (clem_plugin()->entities->get_for_marking_ids(array_column($matches, 'id')) as $entity) {
+            $active[(int) $entity['id']] = $entity;
+        }
+        $current = [];
+        foreach ($matches as $match) {
+            $id = (int) $match['id'];
+            if (!isset($active[$id])) {
+                continue;
+            }
+            $match = array_merge($match, $active[$id]);
+            if (!in_array($match['type'], $settings['track_registries'], true)
+                || !CLEM_Scanner::is_current_mention($match, $settings)
+                || ($match['type'] === 'fedsfm_person' && empty($match['full_name_match']))) {
+                continue;
+            }
+            $current[$id] = $match;
+        }
+        return $current;
+    }
+
+    public function pending_mentions($post_id) {
+        $meta = json_decode((string) get_post_meta($post_id, CLEM_META_KEY, true), true);
+        $settings = clem_plugin()->get_settings();
+        $overrides = CLEM_Frontend::get_overrides($post_id);
+        $names = [];
+        foreach ($this->current_matches($meta['entities'] ?? [], $settings) as $id => $match) {
+            if (in_array($id, $overrides['excluded'], true)
+                || CLEM_Frontend::should_mark($match, $settings, $overrides)) {
+                continue;
+            }
+            $names[] = $match['name'];
+        }
+        return $names;
+    }
+
+    public function review_redirect($location, $post_id) {
+        if ($this->review_enabled(get_post($post_id)) && $this->pending_mentions($post_id)) {
+            return add_query_arg('clem_review', '1', $location);
+        }
+        return $location;
+    }
+
+    public function enqueue_review($hook) {
+        global $post;
+        if (!in_array($hook, ['post.php', 'post-new.php'], true) || !$this->review_enabled($post)) {
+            return;
+        }
+        $screen = get_current_screen();
+        $block_editor = $screen && $screen->is_block_editor();
+        $handle = 'clem-editor-review';
+        wp_enqueue_script($handle, CLEM_URL . 'admin/js/editor-review.js', $block_editor ? ['wp-data'] : [], CLEM_VERSION, true);
+        $config = [
+            'blockEditor' => $block_editor,
+            'postId' => (int) $post->ID,
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('clem_editor_review'),
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag set by the post-save redirect.
+            'initial' => isset($_GET['clem_review']) ? $this->pending_mentions($post->ID) : [],
+            'message' => __('This article may contain mentions that require marking. Check the Marking panel:', 'chekazoid-legal-entity-marks'),
+            'more' => __('More mentions are listed in the Marking panel.', 'chekazoid-legal-entity-marks'),
+            'failure' => __('Could not check the marking warning. Open the Marking panel to review the saved article.', 'chekazoid-legal-entity-marks'),
+        ];
+        wp_add_inline_script($handle, 'window.clemEditorReview = ' . wp_json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';', 'before');
+    }
+
+    public function ajax_review() {
+        check_ajax_referer('clem_editor_review', 'nonce');
+        $post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $post = $post_id ? get_post($post_id) : null;
+        if (!$this->review_enabled($post)) {
+            wp_send_json_error(null, 403);
+        }
+        ob_start();
+        $this->render($post);
+        $html = ob_get_clean();
+        wp_send_json_success(['names' => $this->pending_mentions($post_id), 'html' => $html]);
+    }
+
     public function render($post) {
         $raw      = get_post_meta($post->ID, CLEM_META_KEY, true);
         $meta     = $raw ? json_decode($raw, true) : [];
         $entities = $meta['entities'] ?? [];
 
-        wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
+        wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD, false);
         // Маркер того, что блок был на странице: иначе снятие всех галочек
         // неотличимо от сохранения из Gutenberg, где метабокса нет.
         echo '<input type="hidden" name="clem_overrides_present" value="1">';
@@ -68,11 +159,6 @@ class CLEM_Metabox {
 
         $settings     = clem_plugin()->get_settings();
         $overrides    = CLEM_Frontend::get_overrides($post->ID);
-        $entities_db  = clem_plugin()->entities->get_all_active();
-        $active_ids   = [];
-        foreach ($entities_db as $e) {
-            $active_ids[(int) $e['id']] = $e;
-        }
 
         $labels = [
             'inoagent'    => __('foreign agent', 'chekazoid-legal-entity-marks'),
@@ -86,17 +172,7 @@ class CLEM_Metabox {
         $no_overrides = ['excluded' => [], 'forced' => []];
         $shown        = 0;
 
-        foreach ($entities as $match) {
-            $id = (int) $match['id'];
-            if (!isset($active_ids[$id])) {
-                continue; // сущность исключена из реестра, маркировка не ставится
-            }
-            $match = array_merge($match, $active_ids[$id]);
-            if (!CLEM_Scanner::is_current_mention($match, $settings)) { continue; }
-            if (!in_array($match['type'], $settings['track_registries'], true)) {
-                continue; // реестр не маркируется и не отслеживается
-            }
-
+        foreach ($this->current_matches($entities, $settings) as $id => $match) {
             $state = 'auto';
             if (in_array($id, $overrides['excluded'], true)) {
                 $state = 'exclude';
@@ -137,7 +213,7 @@ class CLEM_Metabox {
             return;
         }
 
-        echo '<p class="description">' . esc_html__('"Automatic" follows the plugin settings. A manual choice applies only to this article. For the four main registries, "Always Mark" also works when monitoring is enabled and automatic marking is off.', 'chekazoid-legal-entity-marks') . '</p>';
+        echo '<p class="description">' . esc_html__('"Automatic" follows the plugin settings. A manual choice applies only to this article. "Always Mark" also works when monitoring is enabled and automatic marking is off.', 'chekazoid-legal-entity-marks') . '</p>';
 
         if (!empty($settings['inoagent_context_only'])) {
             echo '<p class="description">' . esc_html__('Foreign agents are marked only in quotes, links, and embedded posts because that rule is enabled in Settings.', 'chekazoid-legal-entity-marks') . '</p>';

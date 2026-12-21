@@ -2021,15 +2021,9 @@ msgstr "Всегда помечать"
 msgid "Never Mark"
 msgstr "Не помечать"
 
-#: includes/class-lem-metabox.php:140
-msgid ""
-"\"Automatic\" follows the plugin settings. A manual choice applies only to "
-"this article. For the four main registries, \"Always Mark\" also works when "
-"monitoring is enabled and automatic marking is off."
-msgstr ""
-"«Автоматически» подчиняется общим правилам плагина. Ручной выбор действует "
-"только в этой статье. Для четырёх основных реестров «Всегда помечать» "
-"работает и при включённом отслеживании без автоматической маркировки."
+#: includes/class-lem-metabox.php:216
+msgid "\"Automatic\" follows the plugin settings. A manual choice applies only to this article. \"Always Mark\" also works when monitoring is enabled and automatic marking is off."
+msgstr "«Автоматически» подчиняется общим правилам плагина. Ручной выбор действует только в этой статье. «Всегда помечать» работает и при включённом отслеживании без автоматической маркировки."
 
 #: includes/class-lem-metabox.php:143
 msgid ""
@@ -2440,3 +2434,31 @@ msgstr "Проверяем..."
 #: admin/js/settings.js:40
 msgid "Check failed"
 msgstr "Ошибка проверки"
+
+#: admin/views/settings.php:488
+msgid "Editorial Marking Warning"
+msgstr "Предупреждение о маркировке"
+
+#: admin/views/settings.php:493
+msgid "Warn about unreviewed mentions when an editor saves an article."
+msgstr "Предупреждать о непроверенных упоминаниях при сохранении статьи."
+
+#: admin/views/settings.php:495
+msgid "Includes drafts and tracked registries. Mentions already marked or explicitly dismissed do not trigger the warning."
+msgstr "Включая черновики и отслеживаемые реестры. Упоминания, которые уже маркируются или явно исключены редактором, не вызывают предупреждение."
+
+#: admin/views/settings.php:113
+msgid "Request a token from the service operator (the plugin author for the default service) and enter it in the Token field under Registry Service below. In Monitor Only mode, you can still mark individual mentions manually in the article editor."
+msgstr "Запросите токен у оператора канала (у автора плагина для канала по умолчанию) и введите его в поле «Токен» раздела «Канал реестров» ниже. В режиме «Только отслеживать» отдельные упоминания можно помечать вручную в редакторе статьи."
+
+#: includes/class-lem-metabox.php:122
+msgid "This article may contain mentions that require marking. Check the Marking panel:"
+msgstr "В этой статье найдены упоминания, которые могут требовать маркировки. Проверьте раздел «Маркировка»:"
+
+#: includes/class-lem-metabox.php:123
+msgid "More mentions are listed in the Marking panel."
+msgstr "Остальные упоминания перечислены в разделе «Маркировка»."
+
+#: includes/class-lem-metabox.php:124
+msgid "Could not check the marking warning. Open the Marking panel to review the saved article."
+msgstr "Не удалось получить предупреждение о маркировке. Откройте раздел «Маркировка» и проверьте сохранённую статью."

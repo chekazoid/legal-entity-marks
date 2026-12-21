@@ -273,6 +273,7 @@ class CLEM_Plugin {
             'disclaimer_border'     => '#f88c00',
             'cron_interval'         => 'weekly',
             'auto_scan_on_publish'  => true,
+            'editor_review_warning' => false,
             'preset'                => 'media',
             'mark_registries'       => self::PRESETS['media']['mark'],
             'fedsfm_people_mode'    => 'off',

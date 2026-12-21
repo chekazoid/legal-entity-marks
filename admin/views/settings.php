@@ -110,6 +110,9 @@ $clem_all_post_types = get_post_types(['public' => true], 'objects');
                         <?php echo esc_html__('Optional list of individuals from Observer. It is disabled by default for all site profiles. To download it, enable the registry service and enter a token. The list loads in background batches, followed by a scan of the article archive.', 'chekazoid-legal-entity-marks'); ?>
                     </p>
                     <p class="description" style="max-width:700px">
+                        <?php echo esc_html__('Request a token from the service operator (the plugin author for the default service) and enter it in the Token field under Registry Service below. In Monitor Only mode, you can still mark individual mentions manually in the article editor.', 'chekazoid-legal-entity-marks'); ?>
+                    </p>
+                    <p class="description" style="max-width:700px">
                         <?php echo esc_html__('Matches require a full name, including a patronymic if listed. Surnames alone, initials, and partial names are excluded. Editors should verify matches because different people can share the same full name.', 'chekazoid-legal-entity-marks'); ?>
                     </p>
                     <?php
@@ -479,6 +482,17 @@ $clem_all_post_types = get_post_types(['public' => true], 'objects');
                                <?php checked($clem_settings['auto_scan_on_publish']); ?>>
                         <?php echo esc_html__('Automatically scan articles when they are published.', 'chekazoid-legal-entity-marks'); ?>
                     </label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php echo esc_html__('Editorial Marking Warning', 'chekazoid-legal-entity-marks'); ?></th>
+                <td>
+                    <label>
+                        <input type="checkbox" name="clem_editor_review_warning" value="1"
+                               <?php checked($clem_settings['editor_review_warning']); ?>>
+                        <?php echo esc_html__('Warn about unreviewed mentions when an editor saves an article.', 'chekazoid-legal-entity-marks'); ?>
+                    </label>
+                    <p class="description"><?php echo esc_html__('Includes drafts and tracked registries. Mentions already marked or explicitly dismissed do not trigger the warning.', 'chekazoid-legal-entity-marks'); ?></p>
                 </td>
             </tr>
         </table>
