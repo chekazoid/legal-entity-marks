@@ -2462,3 +2462,7 @@ msgstr "Остальные упоминания перечислены в раз
 #: includes/class-lem-metabox.php:124
 msgid "Could not check the marking warning. Open the Marking panel to review the saved article."
 msgstr "Не удалось получить предупреждение о маркировке. Откройте раздел «Маркировка» и проверьте сохранённую статью."
+
+#: admin/class-lem-admin.php:518
+msgid "Invalid registry type."
+msgstr "Неверный тип реестра."

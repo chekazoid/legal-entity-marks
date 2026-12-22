@@ -8,6 +8,7 @@ require_once CLEM_DIR . 'includes/class-lem-postlist.php';
 $plugin = clem_plugin();
 $original_settings = get_option('clem_settings');
 $original_overrides = $_POST;
+$original_get = $_GET;
 $original_query = $GLOBALS['wp_query'];
 $original_main_query = $GLOBALS['wp_the_query'];
 $original_post = $GLOBALS['post'] ?? null;
@@ -179,6 +180,14 @@ try {
         'name' => $person_name, 'type' => 'fedsfm_person', 'is_person' => 1,
     ]);
     $assert('Synthetic full-name record saved', $entity_ids['person'] > 0);
+    $_GET = ['type' => 'fedsfm_person', 's' => 'Проверкин'];
+    ob_start();
+    include CLEM_DIR . 'admin/views/entities.php';
+    $registry_page = ob_get_clean();
+    $assert('People category is selectable in registry filter and edit form', substr_count($registry_page, 'value="fedsfm_person"') === 2);
+    $assert('Registry filter displays the matching full name but excludes organisations',
+        strpos($registry_page, esc_html($person_name)) !== false && strpos($registry_page, esc_html($agent['name'])) === false);
+    $_GET = $original_get;
     $draft_body = '<p>' . $agent['name'] . ' и ' . $person_name . ' опубликовали отчёт.</p>';
     $_POST = [];
     $draft_id = wp_insert_post(wp_slash(['post_title' => $tag . ' draft', 'post_content' => $draft_body,
@@ -227,6 +236,7 @@ try {
     echo "Editor marking integration checks passed: $checks\n";
 } finally {
     $_POST = $original_overrides;
+    $_GET = $original_get;
     $GLOBALS['wp_query'] = $original_query;
     $GLOBALS['wp_the_query'] = $original_main_query;
     $GLOBALS['post'] = $original_post;

@@ -42,6 +42,7 @@ $clem_type_labels = [
             <option value="extremist" <?php selected($clem_type_filter, 'extremist'); ?>><?php echo esc_html__('Extremist Org.', 'chekazoid-legal-entity-marks'); ?></option>
             <option value="terrorist" <?php selected($clem_type_filter, 'terrorist'); ?>><?php echo esc_html__('Terrorist Org.', 'chekazoid-legal-entity-marks'); ?></option>
             <option value="undesirable" <?php selected($clem_type_filter, 'undesirable'); ?>><?php echo esc_html__('Undesirable Org.', 'chekazoid-legal-entity-marks'); ?></option>
+            <option value="fedsfm_person" <?php selected($clem_type_filter, 'fedsfm_person'); ?>><?php echo esc_html($clem_type_labels['fedsfm_person']); ?></option>
         </select>
         <input type="search" name="s" value="<?php echo esc_attr($search); ?>" placeholder="<?php echo esc_attr__('Search...', 'chekazoid-legal-entity-marks'); ?>">
         <button type="submit" class="button"><?php echo esc_html__('Filter', 'chekazoid-legal-entity-marks'); ?></button>
@@ -114,6 +115,7 @@ $clem_type_labels = [
                         <option value="extremist"><?php echo esc_html__('Extremist Org.', 'chekazoid-legal-entity-marks'); ?></option>
                         <option value="terrorist"><?php echo esc_html__('Terrorist Org.', 'chekazoid-legal-entity-marks'); ?></option>
                         <option value="undesirable"><?php echo esc_html__('Undesirable Org.', 'chekazoid-legal-entity-marks'); ?></option>
+                        <option value="fedsfm_person"><?php echo esc_html($clem_type_labels['fedsfm_person']); ?></option>
                     </select>
                 </td>
             </tr>

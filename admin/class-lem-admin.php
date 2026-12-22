@@ -514,6 +514,12 @@ class CLEM_Admin {
         if (empty($data['name'])) {
             wp_send_json_error(__('Enter a name', 'chekazoid-legal-entity-marks'));
         }
+        if (!in_array($data['type'], CLEM_Plugin::REGISTRY_TYPES, true)) {
+            wp_send_json_error(__('Invalid registry type.', 'chekazoid-legal-entity-marks'));
+        }
+        if ($data['type'] === 'fedsfm_person') {
+            $data['is_person'] = 1;
+        }
 
         if ($id > 0) {
             clem_plugin()->entities->update($id, $data);
