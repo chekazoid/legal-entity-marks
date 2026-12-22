@@ -3,7 +3,7 @@
  * Plugin Name: Chekazoid Legal Entity Marks
  * Plugin URI:  https://github.com/chekazoid/legal-entity-marks
  * Description: Mark and monitor mentions of foreign agents and extremist, terrorist, and undesirable organizations. Add footnotes and disclosures, and report mentions and links.
- * Version:     1.16.4
+ * Version:     1.16.5
  * Author:      Alexey Shliapuzhnikov
  * Author URI:  https://shliapuzhnikov.com
  * License:     GPL-2.0+
@@ -15,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('CLEM_VERSION', '1.16.4');
+define('CLEM_VERSION', '1.16.5');
 define('CLEM_FILE', __FILE__);
 define('CLEM_DIR', plugin_dir_path(__FILE__));
 define('CLEM_URL', plugin_dir_url(__FILE__));

@@ -4,7 +4,7 @@ Tags: editorial, registry, compliance, media, russian
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.16.4
+Stable tag: 1.16.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,7 +82,7 @@ Footnotes are generated when content is displayed. Explicit link removal changes
 
 = Can I mark an individual article with automatic marking turned off? =
 
-For one of the four main registries, enable monitoring and leave automatic marking off. In the article editor, choose Always mark for a verified match and save the article. This choice applies to that article only.
+Enable monitoring and leave automatic marking off. In the article editor, choose Always mark for a verified match and save the article. This choice applies to that article only. Matches from the Rosfinmonitoring people list require all recorded name parts, including the patronymic if present.
 
 = Does it send articles to Observer? =
 
@@ -116,6 +116,10 @@ The [Russian manual](https://github.com/chekazoid/legal-entity-marks/blob/main/d
 4. Resource list with search, pagination and explicit link removal controls.
 
 == Changelog ==
+
+= 1.16.5 =
+* Add the Individuals (Rosfinmonitoring) category to the registry filter and entry editor.
+* Validate registry types when saving entries and clarify that all recorded name parts are required for Rosfinmonitoring matches.
 
 = 1.16.4 =
 * Optional warning in the classic and block editors when saving an article with unreviewed mentions. Drafts are checked as well.
